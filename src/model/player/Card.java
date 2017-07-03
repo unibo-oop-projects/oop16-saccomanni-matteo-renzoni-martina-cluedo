@@ -1,4 +1,4 @@
-package model.board;
+package model.player;
 
 import java.util.List;
 

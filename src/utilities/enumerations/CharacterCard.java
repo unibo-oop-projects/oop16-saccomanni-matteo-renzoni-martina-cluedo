@@ -3,7 +3,7 @@ package utilities.enumerations;
 import java.util.Arrays;
 import java.util.List;
 
-import model.board.Card;
+import model.player.Card;
 
 /**
  * Enumeration of the characters cards.

@@ -1,11 +1,10 @@
 package model;
 
 import java.util.List;
-import java.util.Map;
 
 import model.player.Player;
-import utilities.enumerations.CharacterCard;
-import utilities.enumerations.TypeOfPlayer;
+import model.player.Position;
+import utilities.enumerations.RoomCard;
 
 /**
  * Model interface in MVC pattern. It contains the main methods of the logic of
@@ -14,14 +13,11 @@ import utilities.enumerations.TypeOfPlayer;
 public interface Model {
 
     /**
-     * Setups everything in order to start a new game.
+     * Returns the current player (the one playing the current turn).
      * 
-     * @param players
-     *            A map containing the list of players (each player represents a
-     *            character) and the type of player (if it's controlled by a
-     *            human or by an AI)
+     * @return the current player.
      */
-    void startGame(Map<CharacterCard, TypeOfPlayer> players);
+    Player getCurrentPlayer();
 
     /**
      * Returns all the players of the current game.
@@ -29,5 +25,37 @@ public interface Model {
      * @return the players of the current game.
      */
     List<Player> getPlayers();
+
+    /**
+     * Ends a player turn and change the current player to the next one.
+     */
+    void endTurn();
+
+    /**
+     * Rolls the dices.
+     * 
+     * @return the result of the dices launch
+     */
+    int rollDices();
+
+    /**
+     * Returns a list of the reachable rooms from the current position.
+     * 
+     * @param steps
+     *            the number of steps the player can do from his current
+     *            position
+     * @return a list of the reachable rooms from the current position.
+     */
+    List<RoomCard> getReachableRooms(int steps);
+
+    /**
+     * Moves the player into the desired room. If the player can't reach it, he
+     * will be placed in the nearest cell on the board he could reach.
+     * 
+     * @param destinationRoom
+     *            the room where the player want to reach
+     * @return the new position of the player
+     */
+    Position movePlayer(RoomCard destinationRoom);
 
 }
