@@ -1,104 +1,112 @@
 package application;
 
-import java.io.IOException;
-import java.util.Optional;
-//import utilities.UserLogin;
-//import utilities.enumeration.AudioTrack;
-//import utilities.enumeration.Turn;
-//import model.Model;
-//import model.ModelImpl;
-//import view.View;
-//import view.ViewImpl;
 
 /**
  * Class Controller.
  * This class use Singleton pattern.
  *
  */
-public final class Controller {
-
+public final class Controller implements ViewObserver {
     private static final Controller SINGLETON = new Controller();
-    private boolean control;
-    private final BackgroundMusic playSong;
-    //private static final String DOOR = "./res/door.wav";      servirà per i suoni del gioco
-    
-
     
     /**
      * Constructor.
      */
     private Controller() {
-        this.playSong = new BackgroundMusic();
-
+        
     }
-
-
+    
     /**
-     * Method that return an instance of Controller.
+     * Method that return the only one instance of Controller.
      * @return instance of Controller.
      */
     public static Controller getController() {
         return SINGLETON;
     }
 
-
-    public void rollDice() {   
+    @Override
+    public void rollDice() {
+        // TODO Auto-generated method stub
+        
     }
-    
-    
+
+    @Override
+    public void chooseRoom() {
+        // TODO Auto-generated method stub
+        
+    }
+
+    @Override
     public void quit() {
-    }
-
-    
-    public void restart() {
-       
-    }
-
-    public void resume() {
-       
-    }
-
-    public void play() {
-       
-    }
-
-
-    public void giveUp() {
+        // TODO Auto-generated method stub
         
     }
 
+    @Override
+    public void endTurn() {
+        // TODO Auto-generated method stub
+        
+    }
 
+    @Override
+    public void accuse() {
+        // TODO Auto-generated method stub
+        
+    }
+
+    @Override
+    public void guess() {
+        // TODO Auto-generated method stub
+        
+    }
+
+    @Override
+    public void saveNotes() {
+        // TODO Auto-generated method stub
+        
+    }
+
+    @Override
     public void startMusic() {
-       
+        // TODO Auto-generated method stub
+        
     }
 
+    @Override
     public void stopMusic() {
+        // TODO Auto-generated method stub
         
     }
 
-
-    public void setVolume() {
+    @Override
+    public void setVolume(float volume) {
+        // TODO Auto-generated method stub
         
     }
 
-
-    public void gameFinished(){
+    @Override
+    public void gameFinished() {
+        // TODO Auto-generated method stub
         
     }
 
-    
-    public void changeMusic() {
-        
-    }
-
-
-    /**
-     * Start the view.
-     */
+    @Override
     public void start() {
-        /*this.control = true;
-        this.view.start();*/
+        // TODO Auto-generated method stub
+        
     }
 
+    @Override
+    public void resume() {
+        // TODO Auto-generated method stub
+        
+    }
+
+    @Override
+    public void giveUp() {
+        // TODO Auto-generated method stub
+        
+    }
+   
 
 }

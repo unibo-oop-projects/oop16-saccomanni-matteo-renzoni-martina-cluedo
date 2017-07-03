@@ -7,93 +7,68 @@ package application;
  */
 public interface ViewObserver {
 
-
             /**
              * Roll the dice.
              */
-            void roll();
-
+            void rollDice();
             /**
              * Choose a Room.
              */
             void chooseRoom();
-
             /**
              * Quit game.
              */
             void quit();
-
             /**
              * End your turn.
              */
             void endTurn();
-
             /**
              * Do a formal accuse.
              */
             void accuse();
-
             /**
              * Try to guess the solution.
              */
             void guess();
-
             /**
              * Save the notes about a character.
              */
             void saveNotes();
 
             /**
-             * Reset all game.
-             */
-            void restart();
-
-            /**
-             * Manage the game pause.
-             */
-            void pause();
-
-            /**
-             * Resume the game.
-             */
-            void resume();
-
-            /**
-             * Starts new game.
-             */
-            void play();
-
-            /**
              * Start the music.
              */
             void startMusic();
-
-            /**
-             * Changes of the music.
-            */
-            void changeMusic();
-
             /**
              * Stops the background music.
              */
             void stopMusic();
-
             /**
              * Sets the volume of music.
+             * @param volume
+             *          the volume of music to set
              */
-            void setVolume();
-
-
+            void setVolume(float volume);
             /**
              * Notify if the game is finish.
              */
             void gameFinished();
 
-
             /**
-             * Starts the clip of snakes or ladders.
+             * Start a new game.
              */
-            void startClipJump();
+            void start();
+            
+            /**
+             * Resume a game.
+             */
+            void resume();
+            /**
+             * Close the game and show the first scenery.
+             */
+            void giveUp();
+
 
 
 }

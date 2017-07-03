@@ -21,8 +21,8 @@ public final class Application {
     }
 
     /**
-     * Main method.
-     * @param args ignored.
+     * Main method of the program.
+     * @param args default.
      */
     public static void main(final String[] args) {
         final Application application = new Application();
