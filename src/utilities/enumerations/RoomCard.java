@@ -3,7 +3,7 @@ package utilities.enumerations;
 import java.util.Arrays;
 import java.util.List;
 
-import model.player.Card;
+import model.cards.Card;
 
 /**
  * Enumeration of the room cards.

@@ -1,4 +1,4 @@
-package model.player;
+package model.cards;
 
 import java.util.List;
 
