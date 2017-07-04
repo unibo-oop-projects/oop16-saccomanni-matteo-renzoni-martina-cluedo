@@ -5,35 +5,22 @@ import java.util.Set;
 import utilities.enumerations.RoomCard;
 
 /**
- * This class represents the game board. A board is composed of rooms, and both
- * are a set of cells.
+ * This class implements the Board interface. This class is immutable and a
+ * BoardImpl object be generated using a BoardBuilder.
  */
 public final class BoardImpl implements Board {
 
+    private final int heigth;
+    private final int width;
     private final Map<RoomCard, Set<Cell>> rooms;
     private final Map<Position, Cell> board;
 
-    //package level access (visibility)
-    BoardImpl(final Map<RoomCard, Set<Cell>> rooms, final Map<Position, Cell> board) {
+    // package level access (visibility)
+    BoardImpl(final int heigth, final int width, final Map<RoomCard, Set<Cell>> rooms,
+            final Map<Position, Cell> board) {
+        this.heigth = heigth;
+        this.width = width;
         this.rooms = rooms;
         this.board = board;
-    }
-
-    /**
-     * Creates an immutable instance of BoardImpl. It uses Builder template.
-     */
-    public static class Builder {
-
-        private Map<RoomCard, Set<Cell>> rooms;
-        private Map<Position, Cell> board;
-
-        /**
-         * Builds the BoardImpl object.
-         * 
-         * @return the new instance of BoardImpl already initialized.
-         */
-        public BoardImpl build() {
-            return null;
-        }
     }
 }
