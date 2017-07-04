@@ -6,9 +6,9 @@ import utilities.enumerations.CharacterCard;
 import utilities.enumerations.TypeOfPlayer;
 
 /**
- * This class initialize a new game or load a previous one.
+ * Singleton that initializes a new game or load a previous one.
  */
-public interface GameFactoryInterface {
+public class GameInit {
 
     /**
      * Setups everything in order to start a new game.
@@ -19,7 +19,9 @@ public interface GameFactoryInterface {
      *            human or by an AI)
      * @return a model already initialized
      */
-    Model initGame(Map<CharacterCard, TypeOfPlayer> players);
+    public Model initGame(final Map<CharacterCard, TypeOfPlayer> players) {
+        return null;
+    }
 
     /**
      * Setups everything in order to load a previously saved game.
@@ -29,5 +31,7 @@ public interface GameFactoryInterface {
      *            internal state
      * @return a model already initialized
      */
-    Model loadGame(ModelMemento memento);
+    public Model loadGame(final ModelMemento memento) {
+        return null;
+    }
 }
