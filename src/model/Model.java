@@ -3,10 +3,10 @@ package model;
 import java.util.List;
 import java.util.Optional;
 
+import model.board.Position;
 import model.cards.Card;
 import model.cards.Solution;
 import model.player.Player;
-import model.player.Position;
 import utilities.enumerations.RoomCard;
 
 /**
@@ -77,7 +77,7 @@ public interface Model {
      * solution of the game) the player wins, otherwise the player is out.
      * 
      * @param possibleSolution
-     *          The proposed solution: a triple of cards, one of each type
+     *            The proposed solution: a triple of cards, one of each type
      * @return true if the solution is correct, false otherwise
      */
     boolean checkSolution(Solution possibleSolution);
@@ -86,5 +86,12 @@ public interface Model {
      * It quits the game. Everything is reverted to its initial condition.
      */
     void endGame();
+
+    /**
+     * Returns the AIManager singleton.
+     * 
+     * @return the AIManager singleton
+     */
+    AIManagerInterface getAIManager();
 
 }

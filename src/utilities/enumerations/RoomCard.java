@@ -28,7 +28,7 @@ public enum RoomCard implements Card {
     /**
      * Conservatory card.
      */
-    CONSERVATORY("Conservatory"),
+    GREENHOUSE("Greenhouse"),
 
     /**
      * Lounge card.

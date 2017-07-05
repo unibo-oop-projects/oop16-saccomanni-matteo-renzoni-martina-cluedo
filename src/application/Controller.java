@@ -79,7 +79,7 @@ public final class Controller implements ViewObserver {
     }
 
     @Override
-    public void setVolume(float volume) {
+    public void setVolume(final float volume) {
         // TODO Auto-generated method stub
         
     }

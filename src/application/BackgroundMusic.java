@@ -1,13 +1,5 @@
 package application;
 
-import java.io.BufferedInputStream;
-import java.io.IOException;
-
-import javax.sound.sampled.AudioSystem;
-import javax.sound.sampled.Clip;
-import javax.sound.sampled.FloatControl;
-import javax.sound.sampled.LineUnavailableException;
-import javax.sound.sampled.UnsupportedAudioFileException;
 
 /**
  * Class which extends the Abstract class about the music 
@@ -15,24 +7,36 @@ import javax.sound.sampled.UnsupportedAudioFileException;
  */
 public class BackgroundMusic extends AbstractMusic {
 
+    /**
+     * Constructor.
+     */ 
+    public BackgroundMusic() {
+
+    }
+
     @Override
     public void stop() {
-        // TODO Auto-generated method stub
-        
+
     }
 
     @Override
     public float getCurrent() {
-        // TODO Auto-generated method stub
         return 0;
+
     }
 
     @Override
-    public void setVolume(float volume) {
-        // TODO Auto-generated method stub
-        
+    public void setVolume(final float volume) {
+
     }
 
-   
+    /**
+     * Start the music.
+     * @param path
+     *          the path of song to play.
+     */
+    public void start(final String path) {
+        
+    }
 
 }
