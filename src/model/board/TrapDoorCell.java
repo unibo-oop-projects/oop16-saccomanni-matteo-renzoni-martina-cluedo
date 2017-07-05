@@ -3,7 +3,7 @@ package model.board;
 import utilities.enumerations.CellType;
 
 /**
- * Cell containg a trap-door.
+ * Cell containing a trap-door.
  */
 public class TrapDoorCell extends CellDecorator {
 

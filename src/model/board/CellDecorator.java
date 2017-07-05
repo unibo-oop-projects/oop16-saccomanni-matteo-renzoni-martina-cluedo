@@ -1,7 +1,7 @@
 package model.board;
 
 import utilities.enumerations.CellType;
-import utilities.enumerations.RoomCard;
+import utilities.enumerations.Room;
 
 /**
  * This abstract class uses the Decorator pattern. It permits to add new
@@ -30,7 +30,7 @@ public abstract class CellDecorator implements Cell {
     }
 
     @Override
-    public RoomCard getRoom() {
+    public Room getRoom() {
         return this.decorated.getRoom();
     }
 

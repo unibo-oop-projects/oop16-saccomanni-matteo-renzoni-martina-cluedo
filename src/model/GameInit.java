@@ -13,7 +13,7 @@ import model.board.Board;
 import model.board.BoardBuilder;
 import utilities.enumerations.BoardType;
 import utilities.enumerations.CharacterCard;
-import utilities.enumerations.RoomCard;
+import utilities.enumerations.Room;
 import utilities.enumerations.TypeOfPlayer;
 
 /**
@@ -61,7 +61,7 @@ public final class GameInit {
 
         // Board initialization
         final BoardBuilder builder = new BoardBuilder();
-        builder.setHeigth(selectedBoard.getHeigth()).setWidth(selectedBoard.getWidth());
+        builder.setWidth(selectedBoard.getWidth()).setHeigth(selectedBoard.getHeight());
         try (BufferedReader reader = new BufferedReader(
                 new InputStreamReader(GameInit.class.getResourceAsStream(selectedBoard.getBoardInitFile())))) {
             String line = reader.readLine();
@@ -69,7 +69,7 @@ public final class GameInit {
                 final String[] roomDesc = line.split(":");
                 final Set<Integer> cells = Arrays.asList(roomDesc[1].split(",")).stream().map(Integer::parseInt)
                         .collect(Collectors.toSet());
-                builder.addRoom(RoomCard.valueOf(roomDesc[0]), cells);
+                builder.addRoom(Room.valueOf(roomDesc[0]), cells);
                 line = reader.readLine();
             }
             while (line != null && !line.equals("###")) { // Read doors

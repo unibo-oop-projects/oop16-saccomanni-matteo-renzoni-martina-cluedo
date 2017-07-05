@@ -1,7 +1,7 @@
 package model.board;
 
 import utilities.enumerations.CellType;
-import utilities.enumerations.RoomCard;
+import utilities.enumerations.Room;
 
 /**
  * This interface represents a cell of the game board.
@@ -20,7 +20,7 @@ public interface Cell {
      * 
      * @return the room the cell belongs to
      */
-    RoomCard getRoom();
+    Room getRoom();
 
     /**
      * Returns the type of the cell.

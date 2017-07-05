@@ -26,7 +26,7 @@ public enum RoomCard implements Card {
     HALL("Hall"),
 
     /**
-     * Conservatory card.
+     * Greenhouse card.
      */
     GREENHOUSE("Greenhouse"),
 
@@ -51,14 +51,9 @@ public enum RoomCard implements Card {
     LIBRARY("Library"),
 
     /**
-     * Biliard room card.
+     * Billiard room card.
      */
-    BILIARD_ROOM("Biliard Room"),
-
-    /**
-     * Hallway (connects the rooms). Not really a card.
-     */
-    HALLWAY("Hallway");
+    BILLIARD_ROOM("Billiard Room");
 
     private final String name;
 
@@ -72,14 +67,16 @@ public enum RoomCard implements Card {
     }
 
     @Override
-    public List<Card> getValues() {
-        final List<Card> list = Arrays.asList(RoomCard.values());
-        list.remove(HALLWAY);
-        return list;
-    }
-
-    @Override
     public TypesOfCard getCardType() {
         return TypesOfCard.ROOM;
+    }
+
+    /**
+     * Returns all the room cards.
+     * 
+     * @return a list of the room cards.
+     */
+    public static List<RoomCard> getRoomCards() {
+        return Arrays.asList(RoomCard.values());
     }
 }

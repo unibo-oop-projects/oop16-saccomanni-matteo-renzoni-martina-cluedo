@@ -1,7 +1,7 @@
 package model.board;
 
 import utilities.enumerations.CellType;
-import utilities.enumerations.RoomCard;
+import utilities.enumerations.Room;
 
 /**
  * The implementation of the interface Cell.
@@ -9,7 +9,7 @@ import utilities.enumerations.RoomCard;
 public class SimpleCell implements Cell {
 
     private final Position coords;
-    private final RoomCard room;
+    private final Room room;
     private boolean occupaied;
 
     /**
@@ -20,7 +20,7 @@ public class SimpleCell implements Cell {
      * @param room
      *            the room the cell belongs to
      */
-    public SimpleCell(final Position coords, final RoomCard room) {
+    public SimpleCell(final Position coords, final Room room) {
         this.coords = coords;
         this.room = room;
         this.occupaied = false;
@@ -32,7 +32,7 @@ public class SimpleCell implements Cell {
     }
 
     @Override
-    public RoomCard getRoom() {
+    public Room getRoom() {
         return this.room;
     }
 
