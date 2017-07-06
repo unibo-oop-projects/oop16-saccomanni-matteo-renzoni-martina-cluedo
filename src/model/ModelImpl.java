@@ -16,15 +16,27 @@ import utilities.enumerations.RoomCard;
 public class ModelImpl implements Model {
 
     private final Board gameBoard;
+    private final List<Player> players;
+    private final Solution solution;
+    private int currentPlayer;
+    private boolean gameEnded;
 
     /**
      * Creates the ModelImpl object.
      * 
      * @param gameBoard
-     *            the board of the game.
+     *            the board of the game
+     * @param players
+     *            the players of the game
+     * @param solution
+     *            the solution of the game
      */
-    public ModelImpl(final Board gameBoard) {
+    public ModelImpl(final Board gameBoard, final List<Player> players, final Solution solution) {
         this.gameBoard = gameBoard;
+        this.players = players;
+        this.solution = solution;
+        this.currentPlayer = 0;
+        this.gameEnded = false;
     }
 
     @Override

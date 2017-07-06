@@ -61,7 +61,7 @@ public enum CharacterCard implements Card {
      * 
      * @return a list of the character cards.
      */
-    public static List<CharacterCard> getRoomCards() {
+    public static List<CharacterCard> getCharacterCards() {
         return Arrays.asList(CharacterCard.values());
     }
 }

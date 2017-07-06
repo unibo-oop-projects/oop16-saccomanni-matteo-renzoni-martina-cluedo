@@ -1,7 +1,13 @@
 package model.board;
 
+import java.util.Collections;
+import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
+import java.util.stream.Collectors;
+
+import utilities.enumerations.CellType;
 import utilities.enumerations.Room;
 
 /**
@@ -21,5 +27,27 @@ public final class BoardImpl implements Board {
         this.width = width;
         this.rooms = rooms;
         this.board = board;
+    }
+
+    @Override
+    public int getHeight() {
+        return this.height;
+    }
+
+    @Override
+    public int getWidth() {
+        return this.width;
+    }
+
+    @Override
+    public Optional<Cell> getEmptyRoomTile(final Room room) {
+        final List<Cell> cells = rooms.get(room).stream()
+                .filter(t -> (t.getType() == CellType.SIMPLE && !t.isOccupied())).collect(Collectors.toList());
+        if (!cells.isEmpty()) {
+            Collections.shuffle(cells);
+            return Optional.of(cells.get(0));
+        } else {
+            return Optional.empty();
+        }
     }
 }
