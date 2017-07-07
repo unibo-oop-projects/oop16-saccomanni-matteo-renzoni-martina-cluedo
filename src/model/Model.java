@@ -3,6 +3,7 @@ package model;
 import java.util.List;
 import java.util.Optional;
 
+
 import model.board.Position;
 import model.cards.Card;
 import model.cards.Solution;
@@ -93,5 +94,4 @@ public interface Model {
      * @return the AIManager singleton
      */
     AIManagerInterface getAIManager();
-
 }

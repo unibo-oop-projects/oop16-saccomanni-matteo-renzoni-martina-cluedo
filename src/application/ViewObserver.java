@@ -1,5 +1,11 @@
 package application;
 
+import java.util.List;
+
+import utilities.enumerations.CharacterCard;
+import utilities.enumerations.RoomCard;
+import utilities.enumerations.TypeOfPlayer;
+import utilities.enumerations.WeaponCard;
 
 /**
  * Controller Interface.
@@ -8,13 +14,11 @@ package application;
 public interface ViewObserver {
 
             /**
-             * Roll the dice.
-             */
-            void rollDice();
-            /**
              * Choose a Room.
+             * @param selectedRoom
+             *          the room where you want to go or the one you want to approach
              */
-            void chooseRoom();
+            void chooseRoom(RoomCard selectedRoom);
             /**
              * Quit game.
              */
@@ -22,19 +26,31 @@ public interface ViewObserver {
             /**
              * End your turn.
              */
-            void endTurn();
+            void endTurnClick();
             /**
              * Do a formal accuse.
+             * @param s
+             *          figure the Room where is the Character in the moment of the accuse which is supposed to be the solution.
+             * @param a 
+             *          figure the Weapon which is supposed to be the solution.
+             * @param p
+             *          figure the Character which is supposed to be the killer.
              */
-            void accuse();
+            void accuseClick(RoomCard s, WeaponCard a, CharacterCard p);
             /**
-             * Try to guess the solution.
+             * Hypothesis of solution.
+             * @param s
+             *          figure the Room where is the Character in the moment of the hypothesis.
+             * @param a 
+             *          figure the Weapon on which you want to investigate.
+             * @param p
+             *          figure the Character on which you want to investigate.
              */
-            void guess();
+            void guessClick(RoomCard s, WeaponCard a, CharacterCard p);
             /**
              * Save the notes about a character.
              */
-            void saveNotes();
+            //void saveNotes(); //inutile, metodo non usato dalla view, solo controller
 
             /**
              * Start the music.
@@ -53,13 +69,15 @@ public interface ViewObserver {
             /**
              * Notify if the game is finish.
              */
-            void gameFinished();
+            //void gameFinished(); //inutile, metodo non usato dalla view, solo controller
 
             /**
              * Start a new game.
+             * @param l
+             *          the list of player selected from the view.
              */
-            void start();
-            
+            void startClick(List<Pair<CharacterCard, TypeOfPlayer>> l);
+
             /**
              * Resume a game.
              */

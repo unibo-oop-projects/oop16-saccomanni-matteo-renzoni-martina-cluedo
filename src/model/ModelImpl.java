@@ -3,12 +3,14 @@ package model;
 import java.util.List;
 import java.util.Optional;
 
+
 import model.board.Board;
 import model.board.Position;
 import model.cards.Card;
 import model.cards.Solution;
 import model.player.Player;
 import utilities.enumerations.RoomCard;
+
 
 /**
  * Implementation of Model interface.
