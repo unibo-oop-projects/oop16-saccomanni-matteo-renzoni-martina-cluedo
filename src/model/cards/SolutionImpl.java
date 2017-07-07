@@ -1,5 +1,8 @@
 package model.cards;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import utilities.enumerations.CharacterCard;
 import utilities.enumerations.RoomCard;
 import utilities.enumerations.WeaponCard;
@@ -43,5 +46,14 @@ public class SolutionImpl implements Solution {
     @Override
     public RoomCard getRoom() {
         return room;
+    }
+
+    @Override
+    public List<Card> getCards() {
+        final List<Card> cards = new ArrayList<Card>();
+        cards.add(this.character);
+        cards.add(this.weapon);
+        cards.add(this.room);
+        return cards;
     }
 }

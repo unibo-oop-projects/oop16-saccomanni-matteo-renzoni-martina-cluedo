@@ -1,5 +1,7 @@
 package model.cards;
 
+import java.util.List;
+
 import utilities.enumerations.CharacterCard;
 import utilities.enumerations.RoomCard;
 import utilities.enumerations.WeaponCard;
@@ -30,4 +32,11 @@ public interface Solution {
      * @return the room card
      */
     RoomCard getRoom();
+
+    /**
+     * Returns all the cards of the solution.
+     * 
+     * @return the cards of the solution
+     */
+    List<Card> getCards();
 }
