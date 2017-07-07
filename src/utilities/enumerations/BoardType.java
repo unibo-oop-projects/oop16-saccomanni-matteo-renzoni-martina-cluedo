@@ -16,8 +16,8 @@ public enum BoardType {
 
     private final String boardInitFile;
 
-    BoardType(final int heigth, final int width, final String boardInitFile) {
-        this.height = heigth;
+    BoardType(final int height, final int width, final String boardInitFile) {
+        this.height = height;
         this.width = width;
         this.boardInitFile = boardInitFile;
     }
@@ -27,7 +27,7 @@ public enum BoardType {
      * 
      * @return the height of the game board
      */
-    public int getHeigth() {
+    public int getHeight() {
         return this.height;
     }
 

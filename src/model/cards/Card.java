@@ -1,7 +1,5 @@
 package model.cards;
 
-import java.util.List;
-
 import utilities.enumerations.TypesOfCard;
 
 /**
@@ -9,12 +7,6 @@ import utilities.enumerations.TypesOfCard;
  * a Weapon. It's implemented by all the card enumerations.
  */
 public interface Card {
-
-    /**
-     * Gets all the values (cards) of the enum.
-     * @return a list containg all the enum values.
-     */
-    List<Card> getValues();
 
     /**
      * Returns the name of a card.

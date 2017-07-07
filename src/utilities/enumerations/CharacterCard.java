@@ -52,12 +52,16 @@ public enum CharacterCard implements Card {
     }
 
     @Override
-    public List<Card> getValues() {
-        return Arrays.asList(RoomCard.values());
-    }
-
-    @Override
     public TypesOfCard getCardType() {
         return TypesOfCard.CHARACTER;
+    }
+
+    /**
+     * Returns all the character cards.
+     * 
+     * @return a list of the character cards.
+     */
+    public static List<CharacterCard> getCharacterCards() {
+        return Arrays.asList(CharacterCard.values());
     }
 }

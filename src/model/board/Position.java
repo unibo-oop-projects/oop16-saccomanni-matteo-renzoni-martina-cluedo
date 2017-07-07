@@ -5,4 +5,37 @@ package model.board;
  */
 public class Position {
 
+    private final int x;
+    private final int y;
+
+    /**
+     * Creates an instance of Position.
+     * 
+     * @param x
+     *            X coordinate
+     * @param y
+     *            Y coordinate
+     */
+    public Position(final int x, final int y) {
+        this.x = x;
+        this.y = y;
+    }
+
+    /**
+     * Returns the coordinate X.
+     * 
+     * @return the coordinate X
+     */
+    public int getX() {
+        return this.x;
+    }
+
+    /**
+     * Returns the coordinate Y.
+     * 
+     * @return the coordinate Y
+     */
+    public int getY() {
+        return y;
+    }
 }
