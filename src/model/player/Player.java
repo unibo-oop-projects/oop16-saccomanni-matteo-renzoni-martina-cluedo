@@ -1,10 +1,11 @@
 package model.player;
 
-import java.util.List;
+import java.util.Optional;
 
 import model.board.Cell;
 import model.board.Position;
 import model.cards.Card;
+import model.cards.Solution;
 import utilities.enumerations.CharacterCard;
 import utilities.enumerations.TypeOfPlayer;
 
@@ -51,6 +52,17 @@ public interface Player {
      * @return true if the player holds the card into his deck, false otherwise
      */
     boolean holdsCard(Card card);
+
+    /**
+     * Returns one of the requested cards (if the player owns one).
+     * 
+     * @param opponent
+     *            the player who asked to see a card
+     * @param cards
+     *            requested cards
+     * @return one of the requested cards (if the player owns one)
+     */
+    Optional<Card> showCard(Player opponent, Solution cards);
 
     /**
      * Changes player position.

@@ -1,6 +1,7 @@
 package model.cards;
 
-import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
 import utilities.enumerations.CharacterCard;
@@ -50,10 +51,6 @@ public class SolutionImpl implements Solution {
 
     @Override
     public List<Card> getCards() {
-        final List<Card> cards = new ArrayList<Card>();
-        cards.add(this.character);
-        cards.add(this.weapon);
-        cards.add(this.room);
-        return cards;
+        return Collections.unmodifiableList(Arrays.asList(this.character, this.weapon, this.room));
     }
 }

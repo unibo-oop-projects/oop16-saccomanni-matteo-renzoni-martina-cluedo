@@ -1,10 +1,18 @@
 package model.player;
 
 import java.util.List;
+import java.util.Optional;
+import java.util.Set;
+
+import com.google.common.collect.HashMultimap;
+import com.google.common.collect.Iterables;
+import com.google.common.collect.SetMultimap;
+import com.google.common.collect.Sets;
 
 import model.board.Cell;
 import model.board.Position;
 import model.cards.Card;
+import model.cards.Solution;
 import utilities.enumerations.CharacterCard;
 import utilities.enumerations.TypeOfPlayer;
 
@@ -17,6 +25,7 @@ public class PlayerImpl implements Player {
     private final TypeOfPlayer type;
     private Cell position;
     private final List<Card> cards;
+    private SetMultimap<CharacterCard, Card> shownCards;
 
     /**
      * Creates an instance of PlayerImpl.
@@ -37,6 +46,7 @@ public class PlayerImpl implements Player {
         this.type = type;
         this.position = initialPosition;
         this.cards = cards;
+        this.shownCards = HashMultimap.create();
     }
 
     @Override
@@ -67,5 +77,20 @@ public class PlayerImpl implements Player {
     @Override
     public void setPosition(final Cell newPosition) {
         this.position = newPosition;
+    }
+
+    @Override
+    public Optional<Card> showCard(final Player opponent, final Solution reqCards) {
+        final Set<Card> availableCards = Sets.intersection(Sets.newHashSet(this.cards),
+                this.shownCards.get(opponent.getName()));
+        final Set<Card> oldCards = Sets.intersection(availableCards, this.shownCards.get(opponent.getName()));
+        if (!oldCards.isEmpty()) {
+            return Optional.of(Iterables.getLast(oldCards));
+        }
+        if (!availableCards.isEmpty()) {
+            this.shownCards.put(opponent.getName(), Iterables.getLast(availableCards));
+            return Optional.of(Iterables.getLast(availableCards));
+        }
+        return Optional.empty();
     }
 }

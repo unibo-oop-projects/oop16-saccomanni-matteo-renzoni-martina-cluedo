@@ -1,8 +1,6 @@
 package model;
 
-import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Optional;
 import java.util.Random;
@@ -60,7 +58,6 @@ public class ModelImpl implements Model {
     @Override
     public void endTurn() {
         this.currentPlayer = (this.currentPlayer + 1) % players.size();
-        // TODO ALTRO? Memorizzare taccuino???
     }
 
     @Override
@@ -82,40 +79,34 @@ public class ModelImpl implements Model {
 
     @Override
     public Optional<Card> disproveSuspect(final Solution suspect) {
-        /*
-        for (int i = this.currentPlayer + 1; i == this.currentPlayer; i++) {
-            final List<Card> rejectedCards = new ArrayList<>();
-            suspect.getCards().forEach(c -> {
-                final Integer j = new Integer(i);
-                if (this.players.get(i).holdsCard(c)) {
-                    rejectedCards.add(c);
-                }
-            });
-            if (!rejectedCards.isEmpty()) {
-
+        for (int i = this.currentPlayer + 1; i == this.currentPlayer; i = (i + 1) % players.size()) {
+            final Optional<Card> result = this.players.get(i).showCard(getCurrentPlayer(), suspect);
+            if (result.isPresent()) {
+                return result;
             }
-            if (i == this.players.size()) {
-                i = 0;
-            }
-        }*/
+        }
         return Optional.empty();
     }
 
     @Override
     public boolean checkSolution(final Solution possibleSolution) {
-        // TODO Auto-generated method stub
-        return false;
+        boolean result = possibleSolution.equals(this.solution);
+        if (!result) {
+            // getCurrentPlayer() //HA PERSO LO CANCELLO
+        } else {
+            // GIOCO FINITO
+        }
+        return result;
     }
 
     @Override
     public void endGame() {
-        // TODO Auto-generated method stub
-
+        // TODO INIZIALIZZAZIONE TUTTO
+        this.gameEnded = true;
     }
 
     @Override
     public AIManagerInterface getAIManager() {
-        // TODO Auto-generated method stub
-        return null;
+        return AIManager.getInstance();
     }
 }
