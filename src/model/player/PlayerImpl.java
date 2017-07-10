@@ -1,10 +1,11 @@
 package model.player;
 
-import java.util.List;
+import java.util.Collections;
 import java.util.Optional;
 import java.util.Set;
 
 import com.google.common.collect.HashMultimap;
+import com.google.common.collect.ImmutableSet;
 import com.google.common.collect.Iterables;
 import com.google.common.collect.SetMultimap;
 import com.google.common.collect.Sets;
@@ -24,8 +25,10 @@ public class PlayerImpl implements Player {
     private final CharacterCard name;
     private final TypeOfPlayer type;
     private Cell position;
-    private final List<Card> cards;
-    private SetMultimap<CharacterCard, Card> shownCards;
+    private final ImmutableSet<Card> cards;
+    private final Set<Card> commonCards;
+    private final SetMultimap<CharacterCard, Card> shownCards;
+    private boolean outOfGame;
 
     /**
      * Creates an instance of PlayerImpl.
@@ -38,20 +41,24 @@ public class PlayerImpl implements Player {
      *            the position of the player on the board
      * @param cards
      *            player cards deck
+     * @param commonCards
+     *            cards known to all players
      */
     public PlayerImpl(final CharacterCard name, final TypeOfPlayer type, final Cell initialPosition,
-            final List<Card> cards) {
+            final Set<Card> cards, final Set<Card> commonCards) {
         super();
         this.name = name;
         this.type = type;
         this.position = initialPosition;
-        this.cards = cards;
+        this.cards = ImmutableSet.copyOf(cards);
+        this.commonCards = Sets.newHashSet(commonCards);
+        this.outOfGame = false;
         this.shownCards = HashMultimap.create();
     }
 
     @Override
     public void addCard(final Card card) {
-        this.cards.add(card);
+        this.commonCards.add(card);
     }
 
     @Override
@@ -81,8 +88,7 @@ public class PlayerImpl implements Player {
 
     @Override
     public Optional<Card> showCard(final Player opponent, final Solution reqCards) {
-        final Set<Card> availableCards = Sets.intersection(Sets.newHashSet(this.cards),
-                this.shownCards.get(opponent.getName()));
+        final Set<Card> availableCards = Sets.intersection(this.cards, this.shownCards.get(opponent.getName()));
         final Set<Card> oldCards = Sets.intersection(availableCards, this.shownCards.get(opponent.getName()));
         if (!oldCards.isEmpty()) {
             return Optional.of(Iterables.getLast(oldCards));
@@ -92,5 +98,20 @@ public class PlayerImpl implements Player {
             return Optional.of(Iterables.getLast(availableCards));
         }
         return Optional.empty();
+    }
+
+    @Override
+    public boolean isOut() {
+        return this.outOfGame;
+    }
+
+    @Override
+    public void gameOver() {
+        this.outOfGame = true;
+    }
+
+    @Override
+    public Set<Card> getCards() {
+        return Collections.unmodifiableSet(this.cards);
     }
 }

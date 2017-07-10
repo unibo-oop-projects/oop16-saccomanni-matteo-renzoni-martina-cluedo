@@ -1,9 +1,13 @@
 package model;
 
-import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 import java.util.Random;
+import java.util.Set;
+
+import com.google.common.collect.ImmutableList;
+import com.google.common.collect.Iterables;
+import com.google.common.base.Preconditions;
 
 import model.board.Board;
 import model.board.Position;
@@ -21,8 +25,8 @@ public class ModelImpl implements Model {
     private final List<Player> players;
     private final Solution solution;
     private int currentPlayer;
-    private boolean gameEnded;
-    private Random rand;
+    private boolean gameOver;
+    private final Random rand;
 
     private static final int MAX_LAUNCH_RESULT = 12;
 
@@ -41,27 +45,33 @@ public class ModelImpl implements Model {
         this.players = players;
         this.solution = solution;
         this.currentPlayer = 0;
-        this.gameEnded = false;
+        this.gameOver = false;
         this.rand = new Random();
     }
 
     @Override
     public Player getCurrentPlayer() {
+        checkState();
         return this.players.get(this.currentPlayer);
     }
 
     @Override
     public List<Player> getPlayers() {
-        return Collections.unmodifiableList(this.players);
+        return ImmutableList.copyOf(Iterables.filter(this.players, p -> !p.isOut()));
     }
 
     @Override
     public void endTurn() {
+        checkState();
         this.currentPlayer = (this.currentPlayer + 1) % players.size();
+        if (getCurrentPlayer().isOut()) {
+            endTurn();
+        }
     }
 
     @Override
     public int rollDices() {
+        checkState();
         return rand.nextInt(MAX_LAUNCH_RESULT + 1);
     }
 
@@ -79,7 +89,11 @@ public class ModelImpl implements Model {
 
     @Override
     public Optional<Card> disproveSuspect(final Solution suspect) {
-        for (int i = this.currentPlayer + 1; i == this.currentPlayer; i = (i + 1) % players.size()) {
+        checkState();
+        Preconditions.checkNotNull(suspect);
+        final List<Player> activePlayers = getPlayers();
+        final int startPos = activePlayers.indexOf(getCurrentPlayer());
+        for (int i = startPos + 1; i == startPos; i = (i + 1) % activePlayers.size()) {
             final Optional<Card> result = this.players.get(i).showCard(getCurrentPlayer(), suspect);
             if (result.isPresent()) {
                 return result;
@@ -90,23 +104,49 @@ public class ModelImpl implements Model {
 
     @Override
     public boolean checkSolution(final Solution possibleSolution) {
-        boolean result = possibleSolution.equals(this.solution);
+        checkState();
+        Preconditions.checkNotNull(possibleSolution);
+        final boolean result = possibleSolution.equals(this.solution);
         if (!result) {
-            // getCurrentPlayer() //HA PERSO LO CANCELLO
+            getCurrentPlayer().gameOver();
+            final Set<Card> playerCards = getCurrentPlayer().getCards();
+            getPlayers().forEach(p -> playerCards.forEach(c -> p.addCard(c)));
         } else {
-            // GIOCO FINITO
+            Iterables.filter(getPlayers(), p -> !p.equals(getCurrentPlayer())).forEach(p -> p.gameOver());
+        }
+        if (getPlayers().size() == 1) {
+            endGame();
         }
         return result;
     }
 
     @Override
     public void endGame() {
-        // TODO INIZIALIZZAZIONE TUTTO
-        this.gameEnded = true;
+        this.gameOver = true;
+        GameInit.getInstance().reset();
     }
 
     @Override
     public AIManagerInterface getAIManager() {
+        checkState();
         return AIManager.getInstance();
+    }
+
+    @Override
+    public boolean isGameOver() {
+        return this.gameOver;
+    }
+
+    @Override
+    public Optional<Player> getWinner() {
+        if (getPlayers().size() == 1) {
+            return Optional.of(getPlayers().get(0));
+        } else {
+            return Optional.empty();
+        }
+    }
+
+    private void checkState() {
+        Preconditions.checkState(this.gameOver, "game is over");
     }
 }

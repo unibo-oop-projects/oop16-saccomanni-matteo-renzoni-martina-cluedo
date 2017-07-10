@@ -83,9 +83,23 @@ public interface Model {
     boolean checkSolution(Solution possibleSolution);
 
     /**
-     * It quits the game. Everything is reverted to its initial condition.
+     * Quits the game.
      */
     void endGame();
+
+    /**
+     * Returns true if the game is over.
+     * 
+     * @return true if the game is over, false otherwise
+     */
+    boolean isGameOver();
+
+    /**
+     * Returns, if the game is over, the winner.
+     * 
+     * @return the winner of the game (if the game is over)
+     */
+    Optional<Player> getWinner();
 
     /**
      * Returns the AIManager singleton.

@@ -1,6 +1,7 @@
 package model.player;
 
 import java.util.Optional;
+import java.util.Set;
 
 import model.board.Cell;
 import model.board.Position;
@@ -43,6 +44,25 @@ public interface Player {
      * @return the current position of the player
      */
     Position getPosition();
+
+    /**
+     * Returns the cards of the player.
+     * 
+     * @return the cards of the player
+     */
+    Set<Card> getCards();
+
+    /**
+     * Returns true if the player is out of the game.
+     * 
+     * @return true if the player is out of the game, false otherwise
+     */
+    boolean isOut();
+
+    /**
+     * Called if the player lose the game, then the player is out.
+     */
+    void gameOver();
 
     /**
      * Returns true if the player holds the card into his deck.

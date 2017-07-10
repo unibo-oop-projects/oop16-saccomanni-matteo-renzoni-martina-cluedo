@@ -122,10 +122,10 @@ public final class GameInit {
             commonCards.add(allCards.remove(0));
         }
         players.forEach((k, v) -> {
-            final List<Card> playerCards = new ArrayList<>(commonCards);
-            playerCards.addAll(allCards.subList(0, cardsPerPlayer));
+            final Set<Card> playerCards = new HashSet<>(allCards.subList(0, cardsPerPlayer));
             allCards.removeAll(playerCards);
-            gamePlayers.add(new PlayerImpl(k, v, gameBoard.getEmptyRoomTile(Room.HALL).get(), playerCards));
+            gamePlayers
+                    .add(new PlayerImpl(k, v, gameBoard.getEmptyRoomTile(Room.HALL).get(), playerCards, commonCards));
         });
         Collections.shuffle(gamePlayers);
 
@@ -146,7 +146,11 @@ public final class GameInit {
         return null;
     }
 
-    private void reset() {
+    /**
+     * Restore the initial state. A new game can be created.
+     */
+    public void reset() {
         this.alreadyInitialized = false;
+        AIManager.getInstance().reset();
     }
 }
