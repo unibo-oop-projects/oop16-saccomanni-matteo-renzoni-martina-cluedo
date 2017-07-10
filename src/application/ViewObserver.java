@@ -1,7 +1,6 @@
 package application;
 
 import java.util.List;
-
 import utilities.enumerations.CharacterCard;
 import utilities.enumerations.RoomCard;
 import utilities.enumerations.TypeOfPlayer;
@@ -87,6 +86,17 @@ public interface ViewObserver {
              */
             void giveUp();
 
+            /**
+             * Save an unended game.
+             */
+            void saveClick();
+
+            /**
+             * To resume a game, after have selected a card.
+             * @param roomname
+             *          the selected room.
+             */
+            void resumeSelectedClick(String roomname);
 
 
 }

@@ -1,5 +1,6 @@
 package model;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Iterator;
@@ -20,7 +21,7 @@ import utilities.enumerations.RoomCard;
  * Implementation of Model interface.
  */
 public class ModelImpl implements Model {
-
+   
     private final Board gameBoard;
     private final List<Player> players;
     private final Solution solution;

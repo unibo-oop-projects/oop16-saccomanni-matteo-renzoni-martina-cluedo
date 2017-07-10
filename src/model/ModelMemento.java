@@ -5,5 +5,4 @@ package model;
  * serialized or loaded from a file.
  */
 public class ModelMemento {
-
 }
