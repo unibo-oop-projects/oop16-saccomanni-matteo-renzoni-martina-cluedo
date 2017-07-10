@@ -1,6 +1,7 @@
 package model.board;
 
 import java.util.Optional;
+import java.util.Set;
 
 import utilities.enumerations.Room;
 
@@ -34,4 +35,15 @@ public interface Board {
      */
     Optional<Cell> getEmptyRoomTile(Room room);
 
+    /**
+     * Returns a list of reachable rooms with the specified number of steps from
+     * the start position.
+     * 
+     * @param start
+     *            the start position
+     * @param steps
+     *            number of steps allowed to reach the destination room
+     * @return the list of reachable rooms from current position
+     */
+    Set<Room> getReachableRooms(Cell start, int steps);
 }

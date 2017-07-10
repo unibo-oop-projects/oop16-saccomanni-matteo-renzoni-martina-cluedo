@@ -7,7 +7,7 @@ import utilities.enumerations.CellType;
  */
 public class DoorCell extends CellDecorator {
 
-    private final Position destination;
+    private final Cell destination;
 
     /**
      * Creates a DoorCell.
@@ -17,7 +17,7 @@ public class DoorCell extends CellDecorator {
      * @param decorated
      *            the simple cell to be decorated
      */
-    protected DoorCell(final Position destination, final Cell decorated) {
+    protected DoorCell(final Cell destination, final Cell decorated) {
         super(decorated);
         this.destination = destination;
     }
@@ -32,7 +32,7 @@ public class DoorCell extends CellDecorator {
      * 
      * @return where the door leads
      */
-    public Position getDestination() {
+    public Cell getDestination() {
         return this.destination;
     }
 }

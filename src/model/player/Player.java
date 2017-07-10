@@ -38,12 +38,11 @@ public interface Player {
     TypeOfPlayer getType();
 
     /**
-     * Returns the current position of the player (X-Y coordinates) on the
-     * board.
+     * Returns the current position of the player on the board.
      * 
      * @return the current position of the player
      */
-    Position getPosition();
+    Cell getPosition();
 
     /**
      * Returns the cards of the player.

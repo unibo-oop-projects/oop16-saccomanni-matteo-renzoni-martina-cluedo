@@ -77,7 +77,7 @@ public class ModelImpl implements Model {
 
     @Override
     public List<RoomCard> getReachableRooms(final int steps) {
-        // TODO Auto-generated method stub
+        this.gameBoard.getReachableRooms(getCurrentPlayer().getPosition(), steps);
         return null;
     }
 

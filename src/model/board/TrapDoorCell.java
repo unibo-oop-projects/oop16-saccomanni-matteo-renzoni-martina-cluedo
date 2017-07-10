@@ -7,7 +7,7 @@ import utilities.enumerations.CellType;
  */
 public class TrapDoorCell extends CellDecorator {
 
-    private final Position destination;
+    private final Cell destination;
 
     /**
      * Creates a TrapDoorCell.
@@ -17,7 +17,7 @@ public class TrapDoorCell extends CellDecorator {
      * @param decorated
      *            the simple cell to be decorated
      */
-    protected TrapDoorCell(final Position destination, final Cell decorated) {
+    protected TrapDoorCell(final Cell destination, final Cell decorated) {
         super(decorated);
         this.destination = destination;
     }
@@ -32,7 +32,7 @@ public class TrapDoorCell extends CellDecorator {
      * 
      * @return where the trap-door leads
      */
-    public Position getDestination() {
+    public Cell getDestination() {
         return this.destination;
     }
 }

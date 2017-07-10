@@ -1,11 +1,15 @@
 package model.board;
 
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
+
+import com.google.common.collect.ImmutableSet;
+import com.google.common.collect.Iterables;
 
 import utilities.enumerations.CellType;
 import utilities.enumerations.Room;
@@ -19,14 +23,12 @@ public final class BoardImpl implements Board {
     private final int height;
     private final int width;
     private final Map<Room, Set<Cell>> rooms;
-    private final Map<Position, Cell> board;
 
     // package level access (visibility)
-    BoardImpl(final int height, final int width, final Map<Room, Set<Cell>> rooms, final Map<Position, Cell> board) {
+    BoardImpl(final int height, final int width, final Map<Room, Set<Cell>> rooms) {
         this.height = height;
         this.width = width;
         this.rooms = rooms;
-        this.board = board;
     }
 
     @Override
@@ -49,5 +51,45 @@ public final class BoardImpl implements Board {
         } else {
             return Optional.empty();
         }
+    }
+
+    @Override
+    public Set<Room> getReachableRooms(final Cell start, final int steps) {
+        Cell position = start;
+        int remainingSteps = steps;
+        final Set<Room> reachableRooms = new HashSet<>();
+        if (!start.getRoom().equals(Room.HALLWAY)) {
+            getTrapDoors(start.getRoom()) // Get directly connected rooms
+                    .forEach(t -> reachableRooms.add(((TrapDoorCell) t).getDestination().getRoom()));
+            for (final Cell d : getDoors(start.getRoom())) {
+                final Cell destination = ((DoorCell) d).getDestination();
+                if (destination.getRoom().equals(Room.HALLWAY)) {
+                    position = destination;
+                }
+                reachableRooms.add(destination.getRoom());
+            }
+            remainingSteps--; // Exit from room
+        }
+        for (final Room r : rooms.keySet()) {
+            for (final Cell d : getDoors(r)) {
+                if (distance(position.getPosition(), d.getPosition()) <= remainingSteps) {
+                    reachableRooms.add(r);
+                }
+            }
+        }
+        reachableRooms.remove(Room.HALLWAY);
+        return reachableRooms;
+    }
+
+    private int distance(final Position a, final Position b) {
+        return Math.abs(a.getX() - b.getX()) + Math.abs(a.getY() - b.getY());
+    }
+
+    private Set<Cell> getDoors(final Room room) {
+        return ImmutableSet.copyOf(Iterables.filter(this.rooms.get(room), r -> r.getType().equals(CellType.DOOR)));
+    }
+
+    private Set<Cell> getTrapDoors(final Room room) {
+        return ImmutableSet.copyOf(Iterables.filter(this.rooms.get(room), r -> r.getType().equals(CellType.TRAP_DOOR)));
     }
 }

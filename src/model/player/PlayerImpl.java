@@ -72,8 +72,8 @@ public class PlayerImpl implements Player {
     }
 
     @Override
-    public Position getPosition() {
-        return this.position.getPosition();
+    public Cell getPosition() {
+        return this.position;
     }
 
     @Override
