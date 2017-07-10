@@ -1,5 +1,6 @@
 package model;
 
+import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 import java.util.Random;
@@ -10,11 +11,12 @@ import com.google.common.collect.Iterables;
 import com.google.common.base.Preconditions;
 
 import model.board.Board;
+import model.board.Cell;
 import model.board.Position;
 import model.cards.Card;
 import model.cards.Solution;
 import model.player.Player;
-import utilities.enumerations.RoomCard;
+import utilities.enumerations.Room;
 
 /**
  * Implementation of Model interface.
@@ -76,15 +78,25 @@ public class ModelImpl implements Model {
     }
 
     @Override
-    public List<RoomCard> getReachableRooms(final int steps) {
-        this.gameBoard.getReachableRooms(getCurrentPlayer().getPosition(), steps);
-        return null;
+    public Set<Room> getReachableRooms(final int steps) {
+        return Collections.unmodifiableSet(this.gameBoard.getReachableRooms(getCurrentPlayer().getPosition(), steps));
     }
 
     @Override
-    public Position movePlayer(final RoomCard destinationRoom) {
-        // TODO Auto-generated method stub
-        return null;
+    public Position movePlayer(final Room destinationRoom, final int steps) {
+        getCurrentPlayer().getPosition().setFree();
+        if (getReachableRooms(steps).contains(destinationRoom)) {
+            final Optional<Cell> destination = this.gameBoard.getEmptyRoomTile(destinationRoom);
+            if (!destination.isPresent()) {
+                throw new IllegalStateException("The room is full");
+            } else {
+                getCurrentPlayer().setPosition(destination.get());
+                destination.get().setOccupied();
+                return destination.get().getPosition();
+            }
+        } else {
+            return this.gameBoard.getNearestCell(destinationRoom, getCurrentPlayer().getPosition(), steps).get().getPosition();
+        }
     }
 
     @Override

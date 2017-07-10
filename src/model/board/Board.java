@@ -46,4 +46,17 @@ public interface Board {
      * @return the list of reachable rooms from current position
      */
     Set<Room> getReachableRooms(Cell start, int steps);
+
+    /**
+     * Returns the cell closest to the desired room that the player can reach.
+     * 
+     * @param room
+     *            the room to get close
+     * @param start
+     *            the start position
+     * @param steps
+     *            number of steps allowed
+     * @return the cell closest to the desired room that the player can reach
+     */
+    Optional<Cell> getNearestCell(Room room, Cell start, int steps);
 }

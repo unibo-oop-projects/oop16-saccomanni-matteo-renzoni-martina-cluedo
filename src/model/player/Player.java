@@ -4,7 +4,6 @@ import java.util.Optional;
 import java.util.Set;
 
 import model.board.Cell;
-import model.board.Position;
 import model.cards.Card;
 import model.cards.Solution;
 import utilities.enumerations.CharacterCard;

@@ -10,6 +10,7 @@ import java.util.stream.Collectors;
 
 import com.google.common.collect.ImmutableSet;
 import com.google.common.collect.Iterables;
+import com.google.common.collect.Sets;
 
 import utilities.enumerations.CellType;
 import utilities.enumerations.Room;
@@ -91,5 +92,30 @@ public final class BoardImpl implements Board {
 
     private Set<Cell> getTrapDoors(final Room room) {
         return ImmutableSet.copyOf(Iterables.filter(this.rooms.get(room), r -> r.getType().equals(CellType.TRAP_DOOR)));
+    }
+
+    @Override
+    public Optional<Cell> getNearestCell(final Room room, final Cell start, final int steps) {
+        Cell currentPosition = start;
+        final Set<Cell> destination = Sets.newHashSet(
+                Iterables.filter(getDoors(room), d -> ((DoorCell) d).getDestination().getRoom().equals(Room.HALLWAY)));
+        final Cell destionationCell = Iterables.getLast(destination);
+        if (!start.getRoom().equals(Room.HALLWAY)) {
+            currentPosition = Iterables.getLast(Iterables.filter(getDoors(room),
+                    d -> ((DoorCell) d).getDestination().getRoom().equals(Room.HALLWAY)));
+        }
+        final Cell finalPosition = currentPosition;
+        final Set<Cell> rechableCells = Sets
+                .newHashSet(Iterables.filter(this.rooms.get(Room.HALLWAY), c -> !c.isOccupied()
+                        && distance(destionationCell.getPosition(), finalPosition.getPosition()) <= steps));
+        Cell nearestCell = null;
+        int bestDistance = Integer.MAX_VALUE;
+        for (final Cell c : rechableCells) {
+            if (distance(c.getPosition(), finalPosition.getPosition()) < bestDistance) {
+                bestDistance = distance(c.getPosition(), finalPosition.getPosition());
+                nearestCell = c;
+            }
+        }
+        return Optional.ofNullable(nearestCell);
     }
 }
