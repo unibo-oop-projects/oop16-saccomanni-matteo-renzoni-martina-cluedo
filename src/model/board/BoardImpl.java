@@ -21,6 +21,7 @@ import utilities.enumerations.Room;
  */
 public final class BoardImpl implements Board {
 
+    private static final long serialVersionUID = -6359597920098113420L;
     private final int height;
     private final int width;
     private final Map<Room, Set<Cell>> rooms;

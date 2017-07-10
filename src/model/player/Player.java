@@ -1,5 +1,6 @@
 package model.player;
 
+import java.io.Serializable;
 import java.util.Optional;
 import java.util.Set;
 
@@ -12,7 +13,7 @@ import utilities.enumerations.TypeOfPlayer;
 /**
  * This interface represents a player of the game.
  */
-public interface Player {
+public interface Player extends Serializable {
 
     /**
      * Adds a card to the player deck.

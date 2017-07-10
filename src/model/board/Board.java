@@ -1,5 +1,6 @@
 package model.board;
 
+import java.io.Serializable;
 import java.util.Optional;
 import java.util.Set;
 
@@ -10,7 +11,7 @@ import utilities.enumerations.Room;
  * both are a set of cells. This interface offers different methods to access
  * the various fields of the class.
  */
-public interface Board {
+public interface Board extends Serializable {
 
     /**
      * Returns the height of the board.

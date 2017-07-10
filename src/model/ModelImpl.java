@@ -41,14 +41,18 @@ public class ModelImpl implements Model {
      *            the players of the game
      * @param solution
      *            the solution of the game
+     * @param firstPlayer
+     *            the player that begins the game
      */
-    public ModelImpl(final Board gameBoard, final List<Player> players, final Solution solution) {
+    public ModelImpl(final Board gameBoard, final List<Player> players, final Solution solution,
+            final int firstPlayer) {
         this.gameBoard = gameBoard;
         this.players = players;
         this.solution = solution;
-        this.currentPlayer = 0;
+        this.currentPlayer = firstPlayer;
         this.gameOver = false;
         this.rand = new Random();
+        saveMemento();
     }
 
     @Override
@@ -69,6 +73,7 @@ public class ModelImpl implements Model {
         if (getCurrentPlayer().isOut()) {
             endTurn();
         }
+        saveMemento();
     }
 
     @Override
@@ -95,7 +100,8 @@ public class ModelImpl implements Model {
                 return destination.get().getPosition();
             }
         } else {
-            return this.gameBoard.getNearestCell(destinationRoom, getCurrentPlayer().getPosition(), steps).get().getPosition();
+            return this.gameBoard.getNearestCell(destinationRoom, getCurrentPlayer().getPosition(), steps).get()
+                    .getPosition();
         }
     }
 
@@ -160,5 +166,10 @@ public class ModelImpl implements Model {
 
     private void checkState() {
         Preconditions.checkState(this.gameOver, "game is over");
+    }
+
+    private void saveMemento() {
+        CareMementoTaker.getInstance()
+                .setMemento(new ModelMemento(this.gameBoard, this.players, this.solution, this.currentPlayer));
     }
 }

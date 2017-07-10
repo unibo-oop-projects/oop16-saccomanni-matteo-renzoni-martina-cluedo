@@ -1,5 +1,6 @@
 package model.cards;
 
+import java.io.Serializable;
 import java.util.List;
 
 import utilities.enumerations.CharacterCard;
@@ -10,7 +11,7 @@ import utilities.enumerations.WeaponCard;
  * This interface represents a solution: a triple composed of 1 CharacterCard, 1
  * RoomCard, 1 WeaponCard.
  */
-public interface Solution {
+public interface Solution extends Serializable {
 
     /**
      * Returns the character card.

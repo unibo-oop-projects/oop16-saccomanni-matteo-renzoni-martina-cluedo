@@ -21,6 +21,7 @@ import utilities.enumerations.TypeOfPlayer;
  */
 public class PlayerImpl implements Player {
 
+    private static final long serialVersionUID = 4720872327788276724L;
     private final CharacterCard name;
     private final TypeOfPlayer type;
     private Cell position;

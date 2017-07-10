@@ -8,6 +8,7 @@ import utilities.enumerations.Room;
  */
 public class SimpleCell implements Cell {
 
+    private static final long serialVersionUID = 8633241883126089505L;
     private final Position coords;
     private final Room room;
     private boolean occupaied;

@@ -7,6 +7,7 @@ import utilities.enumerations.CellType;
  */
 public class DoorCell extends CellDecorator {
 
+    private static final long serialVersionUID = 5090046916816010605L;
     private final Cell destination;
 
     /**

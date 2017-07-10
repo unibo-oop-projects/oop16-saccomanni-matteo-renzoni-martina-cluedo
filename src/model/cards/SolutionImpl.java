@@ -13,6 +13,7 @@ import utilities.enumerations.WeaponCard;
  */
 public class SolutionImpl implements Solution {
 
+    private static final long serialVersionUID = 1385620137344443291L;
     private final CharacterCard character;
     private final WeaponCard weapon;
     private final RoomCard room;

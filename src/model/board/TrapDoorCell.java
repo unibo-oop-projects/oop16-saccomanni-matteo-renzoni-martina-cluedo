@@ -7,6 +7,7 @@ import utilities.enumerations.CellType;
  */
 public class TrapDoorCell extends CellDecorator {
 
+    private static final long serialVersionUID = -4904068235258806258L;
     private final Cell destination;
 
     /**

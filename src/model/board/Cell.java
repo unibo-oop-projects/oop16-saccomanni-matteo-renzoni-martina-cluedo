@@ -1,12 +1,14 @@
 package model.board;
 
+import java.io.Serializable;
+
 import utilities.enumerations.CellType;
 import utilities.enumerations.Room;
 
 /**
  * This interface represents a cell of the game board.
  */
-public interface Cell {
+public interface Cell extends Serializable {
 
     /**
      * Returns the coordinates of the cell.
