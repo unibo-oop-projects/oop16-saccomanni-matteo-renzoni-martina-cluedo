@@ -181,7 +181,7 @@ public final class Controller implements ViewObserver {
                 ObjectOutputStream ostream = new ObjectOutputStream ( bstream );
                 ){
                  
-                 ostream . writeObject ( model.getMemento());
+                 ostream.writeObject(model.getMemento());
                  ostream.close();
         }
     }
