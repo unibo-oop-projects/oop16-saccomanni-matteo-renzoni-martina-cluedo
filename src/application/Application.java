@@ -15,8 +15,8 @@ public final class Application {
     /**
      * Start the application.
      */
-    private void startApplication() {
-        this.controller.start();
+    private void startApplication(final String[] args) {
+        this.controller.init(args);
     }
 
     /**
@@ -25,7 +25,7 @@ public final class Application {
     */
     public static void main(final String[] args) {
         final Application application = new Application();
-        application.startApplication();
+        application.startApplication(args);
     }
 
 }

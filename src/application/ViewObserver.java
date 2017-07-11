@@ -1,6 +1,6 @@
 package application;
 
-import java.util.List;
+import java.util.Map;
 import utilities.enumerations.CharacterCard;
 import utilities.enumerations.Room;
 import utilities.enumerations.RoomCard;
@@ -78,7 +78,7 @@ public interface ViewObserver {
              * @param l
              *          the list of player selected from the view.
              */
-            void startClick(List<Pair<CharacterCard, TypeOfPlayer>> l);
+            void startClick(Map<CharacterCard, TypeOfPlayer> m);
 
             /**
              * Resume a game.
