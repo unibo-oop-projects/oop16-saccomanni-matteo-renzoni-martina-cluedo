@@ -2,6 +2,7 @@ package application;
 
 import java.util.List;
 import utilities.enumerations.CharacterCard;
+import utilities.enumerations.Room;
 import utilities.enumerations.RoomCard;
 import utilities.enumerations.TypeOfPlayer;
 import utilities.enumerations.WeaponCard;
@@ -15,9 +16,11 @@ public interface ViewObserver {
             /**
              * Choose a Room.
              * @param selectedRoom
-             *          the room where you want to go or the one you want to approach
+             *          the room where you want to go or the one you want to approach.
+             * @param dado
+             *          how many cells you can do.
              */
-            void chooseRoom(RoomCard selectedRoom);
+            void chooseRoom(Room selectedRoom, int dado);
             /**
              * Quit game.
              */
