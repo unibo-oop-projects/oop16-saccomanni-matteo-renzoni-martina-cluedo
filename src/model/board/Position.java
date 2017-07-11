@@ -1,10 +1,13 @@
 package model.board;
 
+import java.io.Serializable;
+
 /**
  * This class represents a position in the form of X-Y coordinates.
  */
-public class Position {
+public class Position implements Serializable {
 
+    private static final long serialVersionUID = -4037504735369247635L;
     private final int x;
     private final int y;
 

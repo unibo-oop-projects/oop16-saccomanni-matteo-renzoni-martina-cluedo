@@ -10,6 +10,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Random;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -122,16 +123,16 @@ public final class GameInit {
             commonCards.add(allCards.remove(0));
         }
         players.forEach((k, v) -> {
-            final List<Card> playerCards = new ArrayList<>(commonCards);
-            playerCards.addAll(allCards.subList(0, cardsPerPlayer));
+            final Set<Card> playerCards = new HashSet<>(allCards.subList(0, cardsPerPlayer));
             allCards.removeAll(playerCards);
-            gamePlayers.add(new PlayerImpl(k, v, gameBoard.getEmptyRoomTile(Room.HALL).get(), playerCards));
+            gamePlayers
+                    .add(new PlayerImpl(k, v, gameBoard.getEmptyRoomTile(Room.HALL).get(), playerCards, commonCards));
         });
-        Collections.shuffle(gamePlayers);
 
-        final Model model = new ModelImpl(gameBoard, gamePlayers, gameSolution);
+        final Model model = new ModelImpl(gameBoard, gamePlayers, gameSolution,
+                new Random().nextInt(gamePlayers.size()));
         AIManager.getInstance().init(model);
-        return null;
+        return model;
     }
 
     /**
@@ -143,10 +144,17 @@ public final class GameInit {
      * @return a model already initialized
      */
     public Model loadGame(final ModelMemento memento) {
-        return null;
+        final Model model = new ModelImpl(memento.getGameBoard(), memento.getPlayers(), memento.getSolution(),
+                memento.getCurrentPlayer());
+        AIManager.getInstance().init(model);
+        return model;
     }
 
-    private void reset() {
+    /**
+     * Restore the initial state. A new game can be created.
+     */
+    public void reset() {
         this.alreadyInitialized = false;
+        AIManager.getInstance().reset();
     }
 }

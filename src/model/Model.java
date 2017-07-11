@@ -2,13 +2,14 @@ package model;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 
 import model.board.Position;
 import model.cards.Card;
 import model.cards.Solution;
 import model.player.Player;
-import utilities.enumerations.RoomCard;
+import utilities.enumerations.Room;
 
 /**
  * Model interface in MVC pattern. It contains the main methods of the logic of
@@ -50,7 +51,7 @@ public interface Model {
      *            position
      * @return a list of the reachable rooms from the current position.
      */
-    List<RoomCard> getReachableRooms(int steps);
+    Set<Room> getReachableRooms(int steps);
 
     /**
      * Moves the player into the desired room. If the player can't reach it, he
@@ -58,9 +59,12 @@ public interface Model {
      * 
      * @param destinationRoom
      *            the room where the player want to reach
+     * @param steps
+     *            the number of steps the player can do from his current
+     *            position
      * @return the new position of the player
      */
-    Position movePlayer(RoomCard destinationRoom);
+    Position movePlayer(Room destinationRoom, int steps);
 
     /**
      * Checks a suspect. If one of the other players have one of the cards
@@ -84,9 +88,23 @@ public interface Model {
     boolean checkSolution(Solution possibleSolution);
 
     /**
-     * It quits the game. Everything is reverted to its initial condition.
+     * Quits the game.
      */
     void endGame();
+
+    /**
+     * Returns true if the game is over.
+     * 
+     * @return true if the game is over, false otherwise
+     */
+    boolean isGameOver();
+
+    /**
+     * Returns, if the game is over, the winner.
+     * 
+     * @return the winner of the game (if the game is over)
+     */
+    Optional<Player> getWinner();
 
     /**
      * Returns the AIManager singleton.

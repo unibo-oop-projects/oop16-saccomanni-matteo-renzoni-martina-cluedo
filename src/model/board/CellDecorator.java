@@ -9,6 +9,7 @@ import utilities.enumerations.Room;
  */
 public abstract class CellDecorator implements Cell {
 
+    private static final long serialVersionUID = 4201653537669744494L;
     private final Cell decorated;
 
     /**

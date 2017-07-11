@@ -103,7 +103,7 @@ public class BoardBuilder {
             throw new IllegalArgumentException("Can't add door: doesn't connect 2 adjacent cells");
         }
 
-        final DoorCell doorCell = new DoorCell(destinationPosition, simpleCell);
+        final DoorCell doorCell = new DoorCell(board.get(destinationPosition), simpleCell);
         board.put(startPosition, doorCell);
         if (rooms.get(doorCell.getRoom()).remove(simpleCell)) {
             rooms.get(doorCell.getRoom()).add(doorCell);
@@ -136,7 +136,7 @@ public class BoardBuilder {
             throw new IllegalArgumentException("Can't add trap-door: start and destination cell in the same room");
         }
 
-        final TrapDoorCell trapDoorCell = new TrapDoorCell(destinationPosition, simpleCell);
+        final TrapDoorCell trapDoorCell = new TrapDoorCell(board.get(destinationPosition), simpleCell);
         board.put(startPosition, trapDoorCell);
         if (rooms.get(trapDoorCell.getRoom()).remove(simpleCell)) {
             rooms.get(trapDoorCell.getRoom()).add(trapDoorCell);
@@ -156,7 +156,7 @@ public class BoardBuilder {
         rooms.forEach((k, v) -> {
             checkRoomStructure(v);
         });
-        return new BoardImpl(this.height, this.width, this.rooms, this.board);
+        return new BoardImpl(this.height, this.width, this.rooms);
     }
 
     /**
