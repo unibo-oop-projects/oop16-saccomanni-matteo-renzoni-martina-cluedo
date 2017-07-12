@@ -126,5 +126,4 @@ public interface Player extends Serializable {
      * @return one of the requested cards (if the player owns one)
      */
     Optional<Card> showCard(Player opponent, Solution cards);
-
 }

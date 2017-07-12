@@ -67,8 +67,8 @@ public enum RoomCard implements Card {
     }
 
     @Override
-    public TypesOfCard getCardType() {
-        return TypesOfCard.ROOM;
+    public TypeOfCard getCardType() {
+        return TypeOfCard.ROOM;
     }
 
     /**

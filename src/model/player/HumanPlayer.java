@@ -13,19 +13,18 @@ import com.google.common.collect.ImmutableSet;
 import com.google.common.collect.Iterables;
 import com.google.common.collect.Sets;
 
+import model.GameInit;
 import model.board.Cell;
 import model.cards.Card;
 import model.cards.Solution;
 import utilities.Pair;
 import utilities.enumerations.CharacterCard;
-import utilities.enumerations.RoomCard;
 import utilities.enumerations.TypeOfPlayer;
-import utilities.enumerations.WeaponCard;
 
 /**
- * The implementation of Player interface.
+ * The implementation of Player interface. This class represents a Human player.
  */
-public class PlayerImpl implements Player {
+public class HumanPlayer implements Player {
 
     private static final long serialVersionUID = 4720872327788276724L;
 
@@ -41,6 +40,7 @@ public class PlayerImpl implements Player {
 
     private final HashMultimap<CharacterCard, Card> shownCards;
 
+
     /**
      * Creates an instance of PlayerImpl.
      * 
@@ -55,7 +55,7 @@ public class PlayerImpl implements Player {
      * @param commonCards
      *            cards known to all players
      */
-    public PlayerImpl(final CharacterCard name, final TypeOfPlayer type, final Cell initialPosition,
+    public HumanPlayer(final CharacterCard name, final TypeOfPlayer type, final Cell initialPosition,
             final Set<Card> cards, final Set<Card> commonCards) {
         this.name = name;
         this.type = type;
@@ -65,10 +65,8 @@ public class PlayerImpl implements Player {
         this.notes = "";
         this.history = new ArrayList<>();
 
-        final List<Card> allCards = new ArrayList<>(CharacterCard.getCharacterCards());
-        allCards.addAll(WeaponCard.getWeaponCards());
-        allCards.addAll(RoomCard.getRoomCards());
         this.hints = new HashMap<>();
+        final List<Card> allCards = GameInit.getAllCards();
         allCards.forEach(c -> this.hints.put(c, false));
         this.cards.forEach(c -> this.hints.put(c, true));
         this.commonCards.forEach(c -> this.hints.put(c, true));
@@ -140,12 +138,13 @@ public class PlayerImpl implements Player {
 
     @Override
     public boolean holdsCard(final Card card) {
-        return this.cards.contains(card);
+        return this.cards.contains(card)  || this.commonCards.contains(card);
     }
 
     @Override
     public Optional<Card> showCard(final Player opponent, final Solution reqCards) {
-        final Set<Card> availableCards = Sets.intersection(this.cards, this.shownCards.get(opponent.getName()));
+        final Set<Card> availableCards = Sets
+                .newHashSet(Iterables.filter(this.cards, c -> reqCards.getCards().contains(c)));
         final Set<Card> oldCards = Sets.intersection(availableCards, this.shownCards.get(opponent.getName()));
         if (!oldCards.isEmpty()) {
             return Optional.of(Iterables.getLast(oldCards));

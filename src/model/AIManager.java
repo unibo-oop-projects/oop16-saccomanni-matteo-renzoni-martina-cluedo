@@ -1,9 +1,13 @@
 package model;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 import model.cards.Solution;
+import model.player.AIPlayer;
 import utilities.enumerations.RoomCard;
+import utilities.enumerations.TypeOfPlayer;
 
 /**
  * Implementation of AIManagerInterface.
@@ -12,6 +16,7 @@ public final class AIManager implements AIManagerInterface {
 
     private static final AIManager SINGLETON = new AIManager();
     private Optional<Model> game;
+    private List<AIPlayer> aiPlayers;
 
     private AIManager() {
         this.game = Optional.empty();
@@ -34,6 +39,9 @@ public final class AIManager implements AIManagerInterface {
      */
     public void init(final Model game) {
         this.game = Optional.of(game);
+        this.aiPlayers = new ArrayList<>();
+        this.game.get().getPlayers().stream().filter(p -> p.getType().equals(TypeOfPlayer.AI))
+                .forEach(p -> this.aiPlayers.add((AIPlayer) p));
     }
 
     @Override
@@ -66,5 +74,4 @@ public final class AIManager implements AIManagerInterface {
     public void reset() {
         this.game = Optional.empty();
     }
-
 }

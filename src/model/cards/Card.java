@@ -1,6 +1,6 @@
 package model.cards;
 
-import utilities.enumerations.TypesOfCard;
+import utilities.enumerations.TypeOfCard;
 
 /**
  * This is the interface of a generic card that could be a Character, a Room or
@@ -18,5 +18,5 @@ public interface Card {
      * Returns the type of a card.
      * @return the card type (Character, Room or Weapon)
      */
-    TypesOfCard getCardType();
+    TypeOfCard getCardType();
 }
