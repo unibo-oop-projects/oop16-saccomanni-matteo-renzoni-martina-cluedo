@@ -151,8 +151,7 @@ public class ModelImpl implements Model {
 
     @Override
     public void removePlayer(final Player player) {
-        getCurrentPlayer().gameOver();
-        final Set<Card> playerCards = getCurrentPlayer().getCards();
-        getPlayers().forEach(p -> playerCards.forEach(c -> p.addCard(c)));
+        player.gameOver();
+        getPlayers().forEach(p -> p.addPlayerCards(player));
     }
 }

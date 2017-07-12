@@ -40,12 +40,13 @@ public interface Player extends Serializable {
     Set<Card> getCards();
 
     /**
-     * Adds a card to the player deck.
+     * Adds the cards of the specified player to the player deck. This method is
+     * called only when a player lose or retires.
      * 
-     * @param card
-     *            the card to be added
+     * @param player
+     *            player that left the game
      */
-    void addCard(Card card);
+    void addPlayerCards(Player player);
 
     /**
      * Returns the current position of the player on the board.

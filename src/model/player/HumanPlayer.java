@@ -12,6 +12,7 @@ import com.google.common.collect.HashMultimap;
 import com.google.common.collect.ImmutableSet;
 import com.google.common.collect.Iterables;
 import com.google.common.collect.Sets;
+import com.google.common.base.Preconditions;
 
 import model.GameInit;
 import model.board.Cell;
@@ -39,7 +40,6 @@ public class HumanPlayer implements Player {
     private boolean outOfGame;
 
     private final HashMultimap<CharacterCard, Card> shownCards;
-
 
     /**
      * Creates an instance of PlayerImpl.
@@ -87,12 +87,14 @@ public class HumanPlayer implements Player {
 
     @Override
     public Set<Card> getCards() {
-        return Collections.unmodifiableSet(this.cards);
+        return Sets.union(this.cards, this.commonCards);
     }
 
     @Override
-    public void addCard(final Card card) {
-        this.commonCards.add(card);
+    public void addPlayerCards(final Player player) {
+        Preconditions.checkState(player.isOut(), "Player doesn't left the game");
+        this.commonCards.addAll(player.getCards());
+        player.getCards().forEach(c -> this.hints.put(c, true));
     }
 
     @Override
@@ -138,7 +140,7 @@ public class HumanPlayer implements Player {
 
     @Override
     public boolean holdsCard(final Card card) {
-        return this.cards.contains(card)  || this.commonCards.contains(card);
+        return this.cards.contains(card) || this.commonCards.contains(card);
     }
 
     @Override
