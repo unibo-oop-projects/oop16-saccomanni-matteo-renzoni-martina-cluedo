@@ -8,6 +8,7 @@ import model.board.Position;
 import model.cards.Card;
 import model.cards.Solution;
 import model.player.Player;
+import utilities.Pair;
 import utilities.enumerations.Room;
 
 /**
@@ -33,7 +34,7 @@ public interface Model {
     /**
      * Ends a player turn and change the current player to the next one.
      */
-    void endTurn();
+    void nextTurn();
 
     /**
      * Rolls the dices.
@@ -74,7 +75,7 @@ public interface Model {
      *            The suspect of the player: triple of cards, one of each type
      * @return if possible, a card of another player that disprove the suspect
      */
-    Optional<Card> disproveSuspect(Solution suspect);
+    Optional<Pair<Player, Card>> disproveSuspect(Solution suspect);
 
     /**
      * Checks the indicated solution. If the solution is correct (match the
@@ -87,23 +88,18 @@ public interface Model {
     boolean checkSolution(Solution possibleSolution);
 
     /**
+     * Removes a player from the current game. This method is called in case the
+     * player lost the game or decided to retire.
+     * 
+     * @param player
+     *            the player to be removed
+     */
+    void removePlayer(Player player);
+
+    /**
      * Quits the game.
      */
     void endGame();
-
-    /**
-     * Returns true if the game is over.
-     * 
-     * @return true if the game is over, false otherwise
-     */
-    boolean isGameOver();
-
-    /**
-     * Returns, if the game is over, the winner.
-     * 
-     * @return the winner of the game (if the game is over)
-     */
-    Optional<Player> getWinner();
 
     /**
      * Returns the AIManager singleton.

@@ -16,6 +16,7 @@ import model.board.Position;
 import model.cards.Card;
 import model.cards.Solution;
 import model.player.Player;
+import utilities.Pair;
 import utilities.enumerations.Room;
 
 /**
@@ -67,11 +68,11 @@ public class ModelImpl implements Model {
     }
 
     @Override
-    public void endTurn() {
+    public void nextTurn() {
         checkState();
         this.currentPlayer = (this.currentPlayer + 1) % players.size();
         if (getCurrentPlayer().isOut()) {
-            endTurn();
+            nextTurn();
         }
         saveMemento();
     }
@@ -106,7 +107,7 @@ public class ModelImpl implements Model {
     }
 
     @Override
-    public Optional<Card> disproveSuspect(final Solution suspect) {
+    public Optional<Pair<Player, Card>> disproveSuspect(final Solution suspect) {
         checkState();
         Preconditions.checkNotNull(suspect);
         final List<Player> activePlayers = getPlayers();
@@ -114,7 +115,7 @@ public class ModelImpl implements Model {
         for (int i = startPos + 1; i == startPos; i = (i + 1) % activePlayers.size()) {
             final Optional<Card> result = this.players.get(i).showCard(getCurrentPlayer(), suspect);
             if (result.isPresent()) {
-                return result;
+                return Optional.of(new Pair<>(this.players.get(i), result.get()));
             }
         }
         return Optional.empty();
@@ -124,18 +125,7 @@ public class ModelImpl implements Model {
     public boolean checkSolution(final Solution possibleSolution) {
         checkState();
         Preconditions.checkNotNull(possibleSolution);
-        final boolean result = possibleSolution.equals(this.solution);
-        if (!result) {
-            getCurrentPlayer().gameOver();
-            final Set<Card> playerCards = getCurrentPlayer().getCards();
-            getPlayers().forEach(p -> playerCards.forEach(c -> p.addCard(c)));
-        } else {
-            Iterables.filter(getPlayers(), p -> !p.equals(getCurrentPlayer())).forEach(p -> p.gameOver());
-        }
-        if (getPlayers().size() == 1) {
-            endGame();
-        }
-        return result;
+        return possibleSolution.equals(this.solution);
     }
 
     @Override
@@ -150,20 +140,6 @@ public class ModelImpl implements Model {
         return AIManager.getInstance();
     }
 
-    @Override
-    public boolean isGameOver() {
-        return this.gameOver;
-    }
-
-    @Override
-    public Optional<Player> getWinner() {
-        if (getPlayers().size() == 1) {
-            return Optional.of(getPlayers().get(0));
-        } else {
-            return Optional.empty();
-        }
-    }
-
     private void checkState() {
         Preconditions.checkState(this.gameOver, "game is over");
     }
@@ -171,5 +147,12 @@ public class ModelImpl implements Model {
     private void saveMemento() {
         CareMementoTaker.getInstance()
                 .setMemento(new ModelMemento(this.gameBoard, this.players, this.solution, this.currentPlayer));
+    }
+
+    @Override
+    public void removePlayer(final Player player) {
+        getCurrentPlayer().gameOver();
+        final Set<Card> playerCards = getCurrentPlayer().getCards();
+        getPlayers().forEach(p -> playerCards.forEach(c -> p.addCard(c)));
     }
 }
