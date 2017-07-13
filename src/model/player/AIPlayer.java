@@ -1,11 +1,17 @@
 package model.player;
 
+import java.util.Collection;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Map;
 import java.util.Set;
 
+import com.google.common.collect.ArrayListMultimap;
 import com.google.common.collect.ArrayTable;
 import com.google.common.collect.HashMultimap;
 import com.google.common.collect.ImmutableTable;
+import com.google.common.collect.Iterables;
+import com.google.common.collect.ListMultimap;
 
 import model.GameInit;
 import model.board.Cell;
@@ -13,6 +19,7 @@ import model.cards.Card;
 import model.cards.Solution;
 import utilities.enumerations.CharacterCard;
 import utilities.enumerations.HoldingStatus;
+import utilities.enumerations.TypeOfCard;
 import utilities.enumerations.TypeOfPlayer;
 
 /**
@@ -111,7 +118,12 @@ public class AIPlayer extends HumanPlayer {
     public final void playerNoCard(final Card card, final CharacterCard player) {
         if (this.decks.get(card, player).equals(HoldingStatus.MAYBE)) {
             this.decks.put(card, player, HoldingStatus.HASNOT);
-            this.unknownClues.get(player).forEach(set -> set.remove(card));
+            this.unknownClues.get(player).forEach(set -> {
+                set.remove(card);
+                if (set.isEmpty()) {
+                    throw new IllegalStateException("It's impossibile that this set becomes empty!");
+                }
+            });
         } else if (this.decks.get(card, player).equals(HoldingStatus.HAS)) {
             throw new IllegalStateException("The player was previously marked to have this card!");
         }
@@ -136,5 +148,75 @@ public class AIPlayer extends HumanPlayer {
             }
         });
         this.unknownClues.put(player.getName(), cards);
+    }
+
+    /**
+     * Processes the clues previously collected to make better decisions later.
+     */
+    public void updateClueData() {
+        Boolean modified = false;
+        for (final CharacterCard player : this.decks.columnKeyList()) {
+            final Collection<HoldingStatus> playerValues = this.decks.column(player).values();
+            final long hasCount = playerValues.stream().filter(v -> v.equals(HoldingStatus.HAS)).count();
+            final long maybeCount = playerValues.stream().filter(v -> v.equals(HoldingStatus.MAYBE)).count();
+            // Knowing the number of cards of each player, after having excluded
+            // many possible cards, it's possible to identify other player cards
+            if (maybeCount != 0 && hasCount + maybeCount == getCards().size()) {
+                this.decks.rowKeyList().forEach(card -> {
+                    if (this.decks.get(card, player).equals(HoldingStatus.MAYBE)) {
+                        playerHasCard(card, player);
+                    }
+                });
+                modified = true;
+            }
+        }
+        if (modified || updateUknownClues()) {
+            updateClueData();
+        }
+        updateHint();
+    }
+
+    private boolean updateUknownClues() {
+        for (final Map.Entry<CharacterCard, Set<Card>> entry : this.unknownClues.entries()) {
+            // The given clue isn't unknown anymore
+            if (entry.getValue().size() == 1) {
+                this.playerHasCard(Iterables.getLast(entry.getValue()), entry.getKey());
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private void updateHint() {
+        // First it updates the hints map by marking true the cards that aren't
+        // in the solution
+        final Map<Card, Boolean> hints = new HashMap<>();
+        this.decks.rowKeyList().forEach(card -> {
+            if (this.decks.row(card).containsValue(HoldingStatus.HAS)) {
+                hints.put(card, true);
+            } else {
+                hints.put(card, false);
+            }
+        });
+        this.setNotes(hints, "");
+
+        // Then checks if there's only one card for each type of cards that no
+        // one still owns. If yes, that card is part of the solution
+        boolean modified = false;
+        final ListMultimap<TypeOfCard, Card> uknownCards = ArrayListMultimap.create();
+        hints.entrySet().stream().filter(entry -> entry.getValue().equals(false)).forEach(entry -> {
+            uknownCards.put(entry.getKey().getCardType(), entry.getKey());
+        });
+        for (final TypeOfCard typeOfCard : uknownCards.keySet()) {
+            if (uknownCards.get(typeOfCard).size() == 1
+                    && this.decks.row(uknownCards.get(typeOfCard).get(0)).containsValue(HoldingStatus.MAYBE)) {
+                this.decks.columnKeyList()
+                        .forEach(player -> this.playerNoCard(uknownCards.get(typeOfCard).get(0), player));
+                modified = true;
+            }
+        }
+        if (modified) {
+            updateClueData();
+        }
     }
 }
