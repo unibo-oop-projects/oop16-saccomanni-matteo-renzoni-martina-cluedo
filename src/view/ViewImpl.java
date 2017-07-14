@@ -4,6 +4,13 @@ import java.util.List;
 import java.util.Set;
 
 import javafx.application.Application;
+import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.layout.GridPane;
 import javafx.stage.Stage;
 import model.player.Player;
 import utilities.enumerations.Room;
@@ -12,17 +19,13 @@ import utilities.enumerations.Room;
  * Class which implements the View Interface. 
  * 
  */
-public class ViewImpl extends Application implements View {
+public class ViewImpl implements View {
 
     @Override
     public void init(final String[] args) {
-        launch(args);
-     }
-
-    @Override
-    public void start(final Stage primaryStage) throws Exception {
-        // TODO Auto-generated method stub
+        Application.launch(MenuScene.class);
     }
+
 
     @Override
     public String getNotes() {
