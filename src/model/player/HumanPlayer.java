@@ -20,6 +20,8 @@ import model.cards.Card;
 import model.cards.Solution;
 import utilities.Pair;
 import utilities.enumerations.CharacterCard;
+import utilities.enumerations.Room;
+import utilities.enumerations.RoomCard;
 import utilities.enumerations.TypeOfPlayer;
 
 /**
@@ -36,6 +38,7 @@ public class HumanPlayer implements Player {
     private final Set<Card> commonCards;
     private final Map<Card, Boolean> hints;
     private String notes;
+    private Room lastSuspectRoom;
     private final List<String> history;
     private boolean outOfGame;
 
@@ -64,6 +67,7 @@ public class HumanPlayer implements Player {
         this.commonCards = Sets.newHashSet(commonCards);
         this.notes = "";
         this.history = new ArrayList<>();
+        this.lastSuspectRoom = Room.HALLWAY;
 
         this.hints = new HashMap<>();
         final List<Card> allCards = GameInit.getAllCards();
@@ -105,6 +109,17 @@ public class HumanPlayer implements Player {
     @Override
     public void setPosition(final Cell newPosition) {
         this.position = newPosition;
+    }
+
+    @Override
+    public boolean canSuspect() {
+        return !this.getPosition().getRoom().equals(this.lastSuspectRoom)
+                && !this.getPosition().getRoom().equals(Room.HALLWAY);
+    }
+
+    @Override
+    public void setLastSuspectRoom(final RoomCard room) {
+        this.lastSuspectRoom = Room.valueOf(room.name());
     }
 
     @Override

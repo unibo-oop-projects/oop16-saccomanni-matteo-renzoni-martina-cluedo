@@ -1,10 +1,13 @@
 package model.player;
 
+import java.util.Arrays;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 import com.google.common.collect.ArrayListMultimap;
 import com.google.common.collect.ArrayTable;
@@ -32,6 +35,7 @@ public class AIPlayer extends HumanPlayer {
 
     private final HashMultimap<CharacterCard, Set<Card>> unknownClues;
     private final ArrayTable<Card, CharacterCard, HoldingStatus> decks;
+    private final Map<TypeOfCard, Card> solution;
 
     /**
      * Creates an instance of PlayerImpl.
@@ -52,6 +56,7 @@ public class AIPlayer extends HumanPlayer {
     public AIPlayer(final CharacterCard name, final TypeOfPlayer type, final Cell initialPosition,
             final Set<Card> cards, final Set<Card> commonCards, final Set<CharacterCard> players) {
         super(name, type, initialPosition, cards, commonCards);
+        this.solution = new HashMap<>();
         this.unknownClues = HashMultimap.create();
         this.decks = ArrayTable.create(GameInit.getAllCards(), players);
         this.decks.rowKeyList().forEach(card -> {
@@ -151,6 +156,54 @@ public class AIPlayer extends HumanPlayer {
     }
 
     /**
+     * Returns true if the player knows the game solution.
+     * 
+     * @return true if the player knows the game solution
+     */
+    public boolean hasSolution() {
+        updateClueData();
+        return this.solution.keySet().containsAll(Arrays.asList(TypeOfCard.values()));
+    }
+
+    /**
+     * Returns the found solution of the game.
+     * 
+     * @return the found solution of the game.
+     */
+    public Map<TypeOfCard, Card> getSolution() {
+        return Collections.unmodifiableMap(this.solution);
+    }
+
+    /**
+     * Returns a set of cards of a certain type that no other player owns.
+     * 
+     * @param type
+     *            the type of card
+     * @return a set of cards of a certain type that no other player owns
+     */
+    public Set<Card> getSafeCards(final TypeOfCard type) {
+        final Set<Card> cards = this.getCards().stream().filter(c -> c.getCardType().equals(type))
+                .collect(Collectors.toSet());
+        if (this.solution.containsKey(type)) {
+            cards.add(this.solution.get(type));
+        }
+        return cards;
+    }
+
+    /**
+     * Returns a set of cards of a certain type whose holder is unknown yet.
+     * 
+     * @param type
+     *            the type of card
+     * @return a set of cards of a certain type whose holder is unknown yet
+     */
+    public Set<Card> getUnknownCards(final TypeOfCard type) {
+        return getNotes().getX().entrySet().stream()
+                .filter(entry -> entry.getKey().getCardType().equals(type) && !entry.getValue())
+                .map(entry -> entry.getKey()).collect(Collectors.toSet());
+    }
+
+    /**
      * Processes the clues previously collected to make better decisions later.
      */
     public void updateClueData() {
@@ -170,10 +223,24 @@ public class AIPlayer extends HumanPlayer {
                 modified = true;
             }
         }
+        updateHint();
+        // Then checks if there's only one card for each type of cards that no
+        // one still owns. If yes, that card is part of the solution
+        final ListMultimap<TypeOfCard, Card> uknownCards = ArrayListMultimap.create();
+        this.getNotes().getX().entrySet().stream().filter(entry -> entry.getValue().equals(false)).forEach(entry -> {
+            uknownCards.put(entry.getKey().getCardType(), entry.getKey());
+        });
+        for (final TypeOfCard typeOfCard : uknownCards.keySet()) {
+            final Card solutionCard = uknownCards.get(typeOfCard).get(0);
+            if (uknownCards.get(typeOfCard).size() == 1
+                    && this.decks.row(solutionCard).containsValue(HoldingStatus.MAYBE)) {
+                this.decks.columnKeyList().forEach(player -> this.playerNoCard(solutionCard, player));
+                modified = true;
+            }
+        }
         if (modified || updateUknownClues()) {
             updateClueData();
         }
-        updateHint();
     }
 
     private boolean updateUknownClues() {
@@ -188,7 +255,7 @@ public class AIPlayer extends HumanPlayer {
     }
 
     private void updateHint() {
-        // First it updates the hints map by marking true the cards that aren't
+        // It updates the hints map by marking true the cards that aren't
         // in the solution
         final Map<Card, Boolean> hints = new HashMap<>();
         this.decks.rowKeyList().forEach(card -> {
@@ -196,27 +263,11 @@ public class AIPlayer extends HumanPlayer {
                 hints.put(card, true);
             } else {
                 hints.put(card, false);
+                if (!this.decks.row(card).containsValue(HoldingStatus.MAYBE)) {
+                    this.solution.put(card.getCardType(), card);
+                }
             }
         });
         this.setNotes(hints, "");
-
-        // Then checks if there's only one card for each type of cards that no
-        // one still owns. If yes, that card is part of the solution
-        boolean modified = false;
-        final ListMultimap<TypeOfCard, Card> uknownCards = ArrayListMultimap.create();
-        hints.entrySet().stream().filter(entry -> entry.getValue().equals(false)).forEach(entry -> {
-            uknownCards.put(entry.getKey().getCardType(), entry.getKey());
-        });
-        for (final TypeOfCard typeOfCard : uknownCards.keySet()) {
-            if (uknownCards.get(typeOfCard).size() == 1
-                    && this.decks.row(uknownCards.get(typeOfCard).get(0)).containsValue(HoldingStatus.MAYBE)) {
-                this.decks.columnKeyList()
-                        .forEach(player -> this.playerNoCard(uknownCards.get(typeOfCard).get(0), player));
-                modified = true;
-            }
-        }
-        if (modified) {
-            updateClueData();
-        }
     }
 }
