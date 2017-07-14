@@ -6,6 +6,7 @@ import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
+import java.io.IOException;
 import java.io.InputStream;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
@@ -32,6 +33,7 @@ import utilities.enumerations.RoomCard;
 import utilities.enumerations.TypeOfPlayer;
 import utilities.enumerations.WeaponCard;
 import view.View;
+import view.ViewImpl;
 import utilities.enumerations.BoardType;
 
 /**
@@ -41,7 +43,7 @@ import utilities.enumerations.BoardType;
  */
 public final class Controller implements ViewObserver {
     private static final Controller SINGLETON = new Controller();
-    private final  Model model;
+    private  Model model;
     private final ModelMemento meme;
     private boolean vittoria = false;
     private  View view;
@@ -89,8 +91,13 @@ public final class Controller implements ViewObserver {
      *           list of players selected fro the view.
      */
     public void newGame(final Map<CharacterCard, TypeOfPlayer> m) {
-        model= GameInit.getInstance().initGame(m);
-        this.playGame();
+        try {
+            model= GameInit.getInstance().initGame(m);
+            this.playGame();
+        } catch (IOException e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        }
     }
 
     @Override
@@ -106,13 +113,14 @@ public final class Controller implements ViewObserver {
         // dopo la quit, l'utente vede se vuole uscire senza salvare o se salvare, 
         //se vuole salvare qui dentro si fa il salvataggio
         //si serializza tutta la classe memento
-        try (
+        try {
                 OutputStream file = new FileOutputStream ( "Cluedo_"+ Instant.now() ); //nome fittizzio alla partita
                 OutputStream bstream = new BufferedOutputStream ( file );
                 ObjectOutputStream ostream = new ObjectOutputStream ( bstream );
-                ){
-                 ostream.writeObject(CareMementoTaker.getInstance().getMemento());
-                 ostream.close();
+                ostream.writeObject(CareMementoTaker.getInstance().getMemento());
+                ostream.close();
+        }catch(Exception e){
+                e.printStackTrace();
         }
     }
 
@@ -125,14 +133,14 @@ public final class Controller implements ViewObserver {
    
         model.nextTurn();
         view.setCurrentPlayer(model.getCurrentPlayer()); // + .get() se optional 
-        view.drawNotiication("tocca a " + model.getCurrentPlayer().getName().toString());
+        view.drawNotification("tocca a " + model.getCurrentPlayer().getName().toString());
              
         playGame();
     }
 
     @Override
     public void accuseClick(RoomCard stanza, WeaponCard arma, CharacterCard personaggio) {
-        view.disableAccusa();
+        view.disableAccuse();
         view.disableGuess();
         /*
          * dalla view ottengo tre cose: la stanza, l'arma , e il personaggio
@@ -185,7 +193,7 @@ public final class Controller implements ViewObserver {
 
     @Override
     public void guessClick(RoomCard stanza, WeaponCard arma, CharacterCard personaggio) {
-        view.disableAccusa();
+        view.disableAccuse();
         view.disableGuess();
         /*
          * dalla view ottengo tre cose: la stanza, l'arma , e il personaggio
