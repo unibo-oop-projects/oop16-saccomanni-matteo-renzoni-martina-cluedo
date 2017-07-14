@@ -3,7 +3,7 @@ package utilities.enumerations;
 /**
  * Enumeration for all the types of card.
  */
-public enum TypesOfCard {
+public enum TypeOfCard {
 
     /**
      * The card represents a character.

@@ -1,8 +1,8 @@
 package model.cards;
 
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
+import java.util.Set;
+
+import com.google.common.collect.Sets;
 
 import utilities.enumerations.CharacterCard;
 import utilities.enumerations.RoomCard;
@@ -51,7 +51,7 @@ public class SolutionImpl implements Solution {
     }
 
     @Override
-    public List<Card> getCards() {
-        return Collections.unmodifiableList(Arrays.asList(this.character, this.weapon, this.room));
+    public Set<Card> getCards() {
+        return Sets.newHashSet(this.character, this.weapon, this.room);
     }
 }

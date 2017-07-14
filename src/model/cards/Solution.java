@@ -1,7 +1,7 @@
 package model.cards;
 
 import java.io.Serializable;
-import java.util.List;
+import java.util.Set;
 
 import utilities.enumerations.CharacterCard;
 import utilities.enumerations.RoomCard;
@@ -39,5 +39,5 @@ public interface Solution extends Serializable {
      * 
      * @return the cards of the solution
      */
-    List<Card> getCards();
+    Set<Card> getCards();
 }

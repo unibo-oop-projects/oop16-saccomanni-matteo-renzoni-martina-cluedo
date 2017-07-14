@@ -52,8 +52,8 @@ public enum CharacterCard implements Card {
     }
 
     @Override
-    public TypesOfCard getCardType() {
-        return TypesOfCard.CHARACTER;
+    public TypeOfCard getCardType() {
+        return TypeOfCard.CHARACTER;
     }
 
     /**

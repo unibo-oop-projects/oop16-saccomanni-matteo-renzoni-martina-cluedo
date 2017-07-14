@@ -1,12 +1,15 @@
 package model.player;
 
 import java.io.Serializable;
+import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 
 import model.board.Cell;
 import model.cards.Card;
 import model.cards.Solution;
+import utilities.Pair;
 import utilities.enumerations.CharacterCard;
 import utilities.enumerations.TypeOfPlayer;
 
@@ -14,14 +17,6 @@ import utilities.enumerations.TypeOfPlayer;
  * This interface represents a player of the game.
  */
 public interface Player extends Serializable {
-
-    /**
-     * Adds a card to the player deck.
-     * 
-     * @param card
-     *            the card to be added
-     */
-    void addCard(Card card);
 
     /**
      * Returns player name (character).
@@ -38,6 +33,22 @@ public interface Player extends Serializable {
     TypeOfPlayer getType();
 
     /**
+     * Returns the cards of the player.
+     * 
+     * @return the cards of the player
+     */
+    Set<Card> getCards();
+
+    /**
+     * Adds the cards of the specified player to the player deck. This method is
+     * called only when a player lose or retires.
+     * 
+     * @param player
+     *            player that left the game
+     */
+    void addPlayerCards(Player player);
+
+    /**
      * Returns the current position of the player on the board.
      * 
      * @return the current position of the player
@@ -45,11 +56,45 @@ public interface Player extends Serializable {
     Cell getPosition();
 
     /**
-     * Returns the cards of the player.
+     * Changes player position.
      * 
-     * @return the cards of the player
+     * @param newPosition
+     *            the new player position.
      */
-    Set<Card> getCards();
+    void setPosition(Cell newPosition);
+
+    /**
+     * Returns a pair containing the player annotations (the map containing the
+     * clues about the cards and the notes).
+     * 
+     * @return a pair containing the player annotations
+     */
+    Pair<Map<Card, Boolean>, String> getNotes();
+
+    /**
+     * Updates player annotations.
+     * 
+     * @param hints
+     *            the map containing the clues about the cards
+     * @param notes
+     *            the player notes
+     */
+    void setNotes(Map<Card, Boolean> hints, String notes);
+
+    /**
+     * Returns the event history of the player.
+     * 
+     * @return the event history of the player
+     */
+    List<String> getHistory();
+
+    /**
+     * Adds an event to the player history.
+     * 
+     * @param description
+     *            the description of the event
+     */
+    void addHistoryEvent(String description);
 
     /**
      * Returns true if the player is out of the game.
@@ -82,12 +127,4 @@ public interface Player extends Serializable {
      * @return one of the requested cards (if the player owns one)
      */
     Optional<Card> showCard(Player opponent, Solution cards);
-
-    /**
-     * Changes player position.
-     * 
-     * @param newPosition
-     *            the new player position.
-     */
-    void setPosition(Cell newPosition);
 }

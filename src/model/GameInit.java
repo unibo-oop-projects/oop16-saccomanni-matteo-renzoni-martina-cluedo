@@ -20,7 +20,8 @@ import model.cards.Card;
 import model.cards.Solution;
 import model.cards.SolutionImpl;
 import model.player.Player;
-import model.player.PlayerImpl;
+import model.player.AIPlayer;
+import model.player.HumanPlayer;
 import utilities.enumerations.BoardType;
 import utilities.enumerations.CharacterCard;
 import utilities.enumerations.Room;
@@ -111,11 +112,7 @@ public final class GameInit {
 
         // Player initialization
         final List<Player> gamePlayers = new ArrayList<>();
-        final List<Card> allCards = new ArrayList<>();
-        allCards.addAll(characters);
-        allCards.addAll(weapons);
-        allCards.addAll(rooms);
-        Collections.shuffle(allCards);
+        final List<Card> allCards = getAllCards();
         final int cardsPerPlayer = allCards.size() / players.size();
         final int commonCardsNum = allCards.size() % players.size();
         final Set<Card> commonCards = new HashSet<>();
@@ -125,8 +122,13 @@ public final class GameInit {
         players.forEach((k, v) -> {
             final Set<Card> playerCards = new HashSet<>(allCards.subList(0, cardsPerPlayer));
             allCards.removeAll(playerCards);
-            gamePlayers
-                    .add(new PlayerImpl(k, v, gameBoard.getEmptyRoomTile(Room.HALL).get(), playerCards, commonCards));
+            if (v.equals(TypeOfPlayer.HUMAN)) {
+                gamePlayers.add(
+                        new HumanPlayer(k, v, gameBoard.getEmptyRoomTile(Room.HALL).get(), playerCards, commonCards));
+            } else {
+                gamePlayers.add(new AIPlayer(k, v, gameBoard.getEmptyRoomTile(Room.HALL).get(), playerCards,
+                        commonCards, players.keySet()));
+            }
         });
 
         final Model model = new ModelImpl(gameBoard, gamePlayers, gameSolution,
@@ -156,5 +158,18 @@ public final class GameInit {
     public void reset() {
         this.alreadyInitialized = false;
         AIManager.getInstance().reset();
+    }
+
+    /**
+     * Returns a list containing all the cards.
+     * 
+     * @return a list containing all the cards
+     */
+    public static List<Card> getAllCards() {
+        final List<Card> allCards = new ArrayList<>();
+        allCards.addAll(CharacterCard.getCharacterCards());
+        allCards.addAll(WeaponCard.getWeaponCards());
+        allCards.addAll(RoomCard.getRoomCards());
+        return allCards;
     }
 }
