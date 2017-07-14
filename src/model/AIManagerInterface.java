@@ -1,6 +1,11 @@
 package model;
 
+import java.util.Optional;
+
+import model.cards.Card;
 import model.cards.Solution;
+import model.player.Player;
+import utilities.Pair;
 import utilities.enumerations.RoomCard;
 
 /**
@@ -8,6 +13,20 @@ import utilities.enumerations.RoomCard;
  * the AI player to move.
  */
 public interface AIManagerInterface {
+
+    /**
+     * Method called after the check of a suspect. It collects data used by AI
+     * players to take useful decision when it's their turn.
+     * 
+     * @param asker
+     *            the player that formulated the suspect
+     * @param suspect
+     *            the suspect formulated by the player
+     * @param response
+     *            an optional pair containing the player and the card that
+     *            disproved the suspect
+     */
+    void collectClue(Player asker, Solution suspect, Optional<Pair<Player, Card>> response);
 
     /**
      * Method used to choose the destination room for AI players.

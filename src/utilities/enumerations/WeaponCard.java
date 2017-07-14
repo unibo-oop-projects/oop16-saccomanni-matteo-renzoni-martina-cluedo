@@ -52,8 +52,8 @@ public enum WeaponCard implements Card {
     }
 
     @Override
-    public TypesOfCard getCardType() {
-        return TypesOfCard.WEAPON;
+    public TypeOfCard getCardType() {
+        return TypeOfCard.WEAPON;
     }
 
     /**
