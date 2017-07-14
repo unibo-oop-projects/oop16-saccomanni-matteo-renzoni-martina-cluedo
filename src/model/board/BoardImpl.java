@@ -60,6 +60,7 @@ public final class BoardImpl implements Board {
         Cell position = start;
         int remainingSteps = steps;
         final Set<Room> reachableRooms = new HashSet<>();
+        reachableRooms.add(start.getRoom());
         if (!start.getRoom().equals(Room.HALLWAY)) {
             getTrapDoors(start.getRoom()) // Get directly connected rooms
                     .forEach(t -> reachableRooms.add(((TrapDoorCell) t).getDestination().getRoom()));

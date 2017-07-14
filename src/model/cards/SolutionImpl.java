@@ -4,6 +4,8 @@ import java.util.Set;
 
 import com.google.common.collect.Sets;
 
+import com.google.common.base.Preconditions;
+
 import utilities.enumerations.CharacterCard;
 import utilities.enumerations.RoomCard;
 import utilities.enumerations.WeaponCard;
@@ -29,7 +31,9 @@ public class SolutionImpl implements Solution {
      *            room card
      */
     public SolutionImpl(final CharacterCard character, final WeaponCard weapon, final RoomCard room) {
-        super();
+        Preconditions.checkNotNull(character);
+        Preconditions.checkNotNull(weapon);
+        Preconditions.checkNotNull(room);
         this.character = character;
         this.weapon = weapon;
         this.room = room;

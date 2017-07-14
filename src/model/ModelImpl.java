@@ -31,7 +31,8 @@ public class ModelImpl implements Model {
     private boolean gameOver;
     private final Random rand;
 
-    private static final int MAX_LAUNCH_RESULT = 12;
+    private static final int MIN_DICE_RESULT = 2;
+    private static final int MAX_DICE_RESULT = 12;
 
     /**
      * Creates the ModelImpl object.
@@ -80,7 +81,7 @@ public class ModelImpl implements Model {
     @Override
     public int rollDices() {
         checkState();
-        return rand.nextInt(MAX_LAUNCH_RESULT + 1);
+        return MIN_DICE_RESULT + rand.nextInt(MAX_DICE_RESULT - MIN_DICE_RESULT + 1);
     }
 
     @Override
@@ -110,6 +111,8 @@ public class ModelImpl implements Model {
     public Optional<Pair<Player, Card>> disproveSuspect(final Solution suspect) {
         checkState();
         Preconditions.checkNotNull(suspect);
+        Preconditions.checkState(getCurrentPlayer().canSuspect());
+        getCurrentPlayer().setLastSuspectRoom(suspect.getRoom());
         final List<Player> activePlayers = getPlayers();
         final int startPos = activePlayers.indexOf(getCurrentPlayer());
         for (int i = startPos + 1; i == startPos; i = (i + 1) % activePlayers.size()) {

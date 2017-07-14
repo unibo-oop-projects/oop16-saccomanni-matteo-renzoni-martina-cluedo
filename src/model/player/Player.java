@@ -11,6 +11,7 @@ import model.cards.Card;
 import model.cards.Solution;
 import utilities.Pair;
 import utilities.enumerations.CharacterCard;
+import utilities.enumerations.RoomCard;
 import utilities.enumerations.TypeOfPlayer;
 
 /**
@@ -62,6 +63,21 @@ public interface Player extends Serializable {
      *            the new player position.
      */
     void setPosition(Cell newPosition);
+
+    /**
+     * Returns true if the player can formulate a suspicion.
+     * 
+     * @return true if the player can formulate a suspicion
+     */
+    boolean canSuspect();
+
+    /**
+     * Sets the room where the player has formulated the last suspicion.
+     * 
+     * @param room
+     *            the room where of player last suspicion
+     */
+    void setLastSuspectRoom(RoomCard room);
 
     /**
      * Returns a pair containing the player annotations (the map containing the
