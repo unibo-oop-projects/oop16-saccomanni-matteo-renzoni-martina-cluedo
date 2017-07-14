@@ -2,8 +2,6 @@ package view;
 
 import java.util.List;
 import java.util.Set;
-
-import javafx.stage.Stage;
 import model.player.Player;
 import utilities.enumerations.Room;
 /**

@@ -8,7 +8,7 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.stage.Stage;
 /**
- * rfgdx.
+ * Grafical User Interface in javaFx. Game principal scene.
  *
  */
 public class BoardScene extends Application {

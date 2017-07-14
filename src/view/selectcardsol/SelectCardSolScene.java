@@ -9,7 +9,7 @@ import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 /**
- * hjcfvghn.
+ * Scene where you can try to guess or accuse selecting the three cards.
  * 
  */
 public class SelectCardSolScene extends Application {

@@ -3,7 +3,7 @@ package view.uploadgame;
 import javafx.application.Application;
 import javafx.stage.Stage;
 /**
- * jsbkfsvhf.
+ * Scene to upload an existing game.
  * 
  */
 public class UpLoadGameScene extends Application{

@@ -7,7 +7,7 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
 import javafx.stage.Stage;
 /**
- * ghvfsdfvhs.
+ * Scene to start a new game where you can choose the Players characteristics.
  * 
  */
 public class SetUpGameScene extends Application{
