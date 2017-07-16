@@ -12,9 +12,9 @@ import javafx.stage.Stage;
  * Scene where you can try to guess or accuse selecting the three cards.
  * 
  */
-public class SelectCardSolScene extends Application {
+public class SelectCardSolScene{
 
-    @Override
+   
     public void start(Stage selectcardStage) throws Exception {
 
         BorderPane borderPane = new BorderPane();

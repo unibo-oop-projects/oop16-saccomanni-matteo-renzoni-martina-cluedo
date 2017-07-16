@@ -6,9 +6,9 @@ import javafx.stage.Stage;
  * Scene to upload an existing game.
  * 
  */
-public class UpLoadGameScene extends Application{
+public class UpLoadGameScene {
 
-    @Override
+  
     public void start(Stage uploadgameStage) throws Exception {
 
         /*quando uno clicca su "LOAD GAME" nella prima pagina del menù viene invocato il metodo del controller: resume();

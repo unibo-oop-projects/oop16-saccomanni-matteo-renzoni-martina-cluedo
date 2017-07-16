@@ -10,9 +10,8 @@ import javafx.stage.Stage;
  * Scene to start a new game where you can choose the Players characteristics.
  * 
  */
-public class SetUpGameScene extends Application{
+public class SetUpGameScene{
 
-    @Override
     public void start(Stage setUpGameStage) throws Exception {
 
         GridPane selectedCharacterPane = new GridPane();

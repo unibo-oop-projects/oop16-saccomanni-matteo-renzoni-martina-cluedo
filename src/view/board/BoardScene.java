@@ -11,9 +11,9 @@ import javafx.stage.Stage;
  * Grafical User Interface in javaFx. Game principal scene.
  *
  */
-public class BoardScene extends Application {
+public class BoardScene{
 
-    @Override
+    
     public void start(Stage boardStage) throws Exception {
 
         /*Image image = new Image("./res/board");

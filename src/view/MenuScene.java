@@ -13,9 +13,9 @@ import javafx.stage.Stage;
  * First scene.
  *
  */
-public class MenuScene extends Application {
+public class MenuScene{
 
-    @Override
+    
     public void start(Stage primaryStage) throws Exception {
         GridPane homePane = new GridPane();
         homePane.setAlignment(Pos.CENTER);
