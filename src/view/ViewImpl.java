@@ -3,19 +3,20 @@ package view;
 import java.awt.Toolkit;
 import java.util.List;
 import java.util.Set;
+
+import javax.swing.Icon;
+
 import javafx.application.Application;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.image.Image;
 import javafx.scene.input.KeyCombination;
-import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 import model.player.Player;
 import utilities.enumerations.Room;
 import view.board.BoardScene;
-import view.selectcardsol.SelectCardSolScene;
+import view.drawwindow.Notification;
 import view.setupgame.SetUpGameScene;
-import view.uploadgame.UpLoadGameScene;
 
 /**
  * Class which implements the View Interface.
@@ -23,37 +24,53 @@ import view.uploadgame.UpLoadGameScene;
  */
 public class ViewImpl extends Application implements View {
 
-    private static final String BACKGROUNDDIALOG = "images/backgroundDialog.png";
+    //private static final String BACKGROUNDDIALOG = "images/backgroundDialog.png";
     private static final String ICON = "images/logo.jpg";
+    /**
+     * screen height.
+     */
     public static final double SCREEN_H = Toolkit.getDefaultToolkit().getScreenSize().getHeight();
+    /**
+     * screen width.
+     */
     public static final double SCREEN_W = Toolkit.getDefaultToolkit().getScreenSize().getWidth();
+    /**
+     * Board height.
+     */
     public static final double BOARD_H = SCREEN_H * 0.95;
     private static Stage primaryStage;
 
-    @Override
-    public void init(final String[] args) {
-        Application.launch(MenuScene.class);
+    /*
+     * @Override public void setObserver(ViewObserver observer) { }
+     */
+    /**
+     * Utility method to set the Stage.
+     * @param stage
+     *          stage to set.
+     */
+    public void setPrimaryStage(final Stage stage) {
+        ViewImpl.primaryStage = stage;
     }
-
-    @Override
-    public void setObserver(ViewObserver observer) {
-    }
-    
-    
-    public void setPrimaryStage(Stage a) {
-        ViewImpl.primaryStage = a;
-    }
-
+    /**
+     * Utility method to get the Stage.
+     * @return stage
+     *          stage to get.
+     */
     public Stage getPrimaryStage() {
         return ViewImpl.primaryStage;
     }
-    
+
     @Override
-    public void start(Stage arg0) throws Exception {
-        
+    public void init(final String[] args) {
+        Application.launch(ViewImpl.class);
+    }
+
+    @Override
+    public void start(final Stage arg0) throws Exception {
+
         this.setPrimaryStage(arg0);
         Scene scene = MenuScene.createScene();
-       // scene.setFill(Color.BLUE);
+        // scene.setFill(Color.BLUE);
         getPrimaryStage().getIcons().add(new Image(ICON));
         getPrimaryStage().setFullScreen(true);
         getPrimaryStage().setFullScreenExitKeyCombination(KeyCombination.NO_MATCH);
@@ -63,30 +80,29 @@ public class ViewImpl extends Application implements View {
         getPrimaryStage().show();
     }
 
-
     @Override
-    public void switchStage(String newScene) {
-        Parent scene=null;
-        switch (newStage){
-           
-            case "SETUPGAMESCENE":{
-                scene = SetUpGameScene.createScene();
-            }break;
-            case "SELECTCARDSOLSCENE":{
-                scene = SelectCardSolScene.createScene();
-            }break;
+    public void switchScene(final String newScene) {
+        Parent scene = null;
+        switch (newScene) {
+
+        case "SETUPGAME":
+            scene = SetUpGameScene.createScene();
+            getPrimaryStage().getScene().setRoot(scene);
+            break;
+        case "GUESS": Notification.drawGuessDialog("Try to guess!"); break;
+        case "ACCUSE": Notification.drawGuessDialog("Try your formal accuse!"); break;
+        default:
+            break;
+
         }
-     getPrimaryStage().getScene().setRoot(scene);
     }
 
     @Override
-    public void switchStage(String newScene, List<Object> l) {
-        Parent scene=null;
-        if ( l.get(0) instanceof String ){
-             scene = UpLoadGameScene.createScene(l);
-            }else if( l.get(0) instanceof Player ){ 
-                scene = BoardScene.createScene(l);
-            }
+    public void switchScene(final String newScene, final List<Object> l) {
+        Parent scene = null;
+        if (l.get(0) instanceof Player) {
+            scene = BoardScene.createScene(l);
+        }
         getPrimaryStage().getScene().setRoot(scene);
     }
 
@@ -107,8 +123,8 @@ public class ViewImpl extends Application implements View {
     }
 
     @Override
-    public void drawNotification(final String str) {
-        // TODO Auto-generated method stub
+    public void drawNotification(final String str, final Icon icon) {
+        Notification.drawNotification(getPrimaryStage(), str, icon);
     }
 
     @Override

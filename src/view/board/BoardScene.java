@@ -1,6 +1,9 @@
 package view.board;
 
+import java.util.List;
+
 import javafx.application.Application;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -68,5 +71,10 @@ public class BoardScene{
 
         boardStage.setFullScreen(true);
         boardStage.show();
+    }
+
+    public static Parent createScene(List<Object> l) {
+        // TODO Auto-generated method stub
+        return null;
     }
 }

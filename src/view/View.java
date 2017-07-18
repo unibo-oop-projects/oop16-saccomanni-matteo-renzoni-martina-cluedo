@@ -3,7 +3,8 @@ package view;
 import java.util.List;
 import java.util.Set;
 
-import application.ViewObserver;
+import javax.swing.Icon;
+
 import model.player.Player;
 import utilities.enumerations.Room;
 
@@ -40,8 +41,10 @@ public interface View {
      * 
      * @param str
      *            string of what have to show.
+     * @param icon
+     *            icon to show in the window.
      */
-    void drawNotification(String str);
+    void drawNotification(String str, Icon icon);
 
     /**
      * Method which show Exit or/and Save the play after quitclick.
@@ -89,7 +92,7 @@ public interface View {
      * @param newScene
      *            the new scene to show.
      */
-    void switchStage(String newScene);
+    void switchScene(String newScene);
 
     /**
      * Set the observer to call controller methods.
@@ -97,7 +100,7 @@ public interface View {
      * @param observer
      *          observer of controller
      */
-    void setObserver(ViewObserver observer);
+    //void setObserver(ViewObserver observer);
 
     /**
      * Switch the stage to change scene on screen with more paramiter.
@@ -107,5 +110,6 @@ public interface View {
      * @param l
      *            list of string
      */
-    void switchStage(String newScene, List<Object> l);
+    void switchScene(String newScene, List<Object> l);
+
 }

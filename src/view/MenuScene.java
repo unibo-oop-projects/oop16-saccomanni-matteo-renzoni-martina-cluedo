@@ -1,80 +1,93 @@
 package view;
 
-import javafx.application.Application;
+import java.util.Optional;
+
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.layout.GridPane;
-import javafx.stage.Stage;
+import javafx.stage.Modality;
 
 /**
  * First scene.
  *
  */
-public class MenuScene{
+public class MenuScene {
+    /**
+     * Method which create a scene.
+     * @return scene
+     *          the scene created to show.
+     */
+    public static Scene createScene() {
+        // ViewObserver observer= Controller.getController();
 
-    
-    public void start(Stage primaryStage) throws Exception {
-        GridPane homePane = new GridPane();
-        homePane.setAlignment(Pos.CENTER);
+        GridPane pane = new GridPane();
+        pane.setAlignment(Pos.CENTER);
         Button quit = new Button("QUIT");
         Button newgame = new Button("NEW GAME");
         Button loadgame = new Button("LOAD GAME");
         Button instruction = new Button("INSTRUCTIONS");
-        homePane.add(newgame, 0, 0);
-        homePane.add(loadgame, 0, 1);
-        homePane.add(instruction, 0, 2);
-        homePane.add(quit, 0, 3); 
-        Scene scene = new Scene(homePane);
-        primaryStage.setScene(scene);
 
-        primaryStage.setFullScreen(true); 
-        //^^ mette a schermo intero, ma se fai ESC viene tutto piccolo al limite delle cose dentro.
-        //strecciabile se non lo disattivi
-
-        //primaryStage.setMaximized(true);
-        //mette a schermo intero con le classiche inconcine in alto a destra. 
-        //se rimpicciolisci come prima
-
-        primaryStage.setResizable(false); //non strecciabile
-        primaryStage.show(); //ogni volta che vogliamo fare finestre in più.
+        pane.add(newgame, 0, 0);
+        pane.add(loadgame, 0, 1);
+        pane.add(instruction, 0, 2);
+        pane.add(quit, 0, 3);
 
         quit.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(final ActionEvent event) {
-                //Controller.quit(); //DOPO CREI DANNI DI LA'....
-                System.exit(0); //solo per adesso... DEVE RICHIAMARE IL CONTROLLER!
+                Alert alert = new Alert(AlertType.CONFIRMATION);
+                alert.setTitle("Quit");
+                alert.initModality(Modality.WINDOW_MODAL);
+                alert.setContentText("Are you sure you want to quit?");
+                Optional<ButtonType> results = alert.showAndWait();
+                if (results.isPresent()) {
+
+                    if (results.get() == ButtonType.OK) {
+                        // observer.closeApp();
+                    } else {
+                        alert.close();
+                    }
+                }
             }
+            // Notification.drawDialog("sei sicuro di voler uscire? " , new
+            // Pane());
+
         });
 
         newgame.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(final ActionEvent event) {
-                //devi cambiare schermata
-                //il bottone start dell'altra schemata chiamerà il Controller.newGame();
+                // observer.switchScene("SETUPGAME");
             }
         });
 
         loadgame.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(final ActionEvent event) {
-                //Controller.resume();
-                //ti si apre la schermata, scegli la partita da caricare
-                //quando clicchi la partita scelta--> Controller.resumeSelectedClick(String roomname);
-
+                // observer.switchScene("UPLOADGAME");
             }
         });
 
         instruction.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(final ActionEvent event) {
-                //ci vorrà un altro metodo del controller che restituirà un file di testo o simile con tutte le istruzioni.
-                //Controller.getinstruction(); non torna nulla, chiamerà un metodo della view 
-                //--> View.setInstruction(file.txt); che avrà come parametro le istruzioni in un file.txt 
+                // ci vorrà un altro metodo del controller che restituirà un
+                // file di testo o simile con tutte le istruzioni.
+                // Controller.getinstruction(); non torna nulla, chiamerà un
+                // metodo della view
+                // --> View.setInstruction(file.txt); che avrà come parametro le
+                // istruzioni in un file.txt
             }
         });
+
+        Scene scene = new Scene(pane);
+        return scene;
 
     }
 
