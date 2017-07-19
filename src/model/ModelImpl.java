@@ -1,23 +1,27 @@
 package model;
 
-import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
-import java.util.Optional;
 import java.util.Random;
 import java.util.Set;
 
 import com.google.common.collect.ImmutableList;
+import com.google.common.collect.ImmutableSet;
 import com.google.common.collect.Iterables;
+import com.google.common.collect.Sets;
+import com.google.common.base.Optional;
 import com.google.common.base.Preconditions;
 
 import model.board.Board;
 import model.board.Cell;
 import model.board.Position;
+import model.board.TrapDoorCell;
 import model.cards.Card;
 import model.cards.Solution;
 import model.player.Player;
 import utilities.Pair;
-import utilities.enumerations.Room;
+import utilities.enumerations.CellType;
+import utilities.enumerations.RoomCard;
 
 /**
  * Implementation of Model interface.
@@ -85,26 +89,61 @@ public class ModelImpl implements Model {
     }
 
     @Override
-    public Set<Room> getReachableRooms(final int steps) {
-        return Collections.unmodifiableSet(this.gameBoard.getReachableRooms(getCurrentPlayer().getPosition(), steps));
+    public Set<RoomCard> getReachableRooms(final int steps) {
+        Cell currentCell = getCurrentPlayer().getCell();
+        int remainingSteps = steps;
+        final Set<RoomCard> reachableRooms = new HashSet<>();
+        if (currentCell.getRoom().isPresent()) {
+            final RoomCard startRoom = currentCell.getRoom().get();
+            reachableRooms.add(startRoom);
+            final Optional<TrapDoorCell> trap = this.gameBoard.getTrapDoor(startRoom);
+            if (trap.isPresent()) {
+                reachableRooms.add(trap.get().getDestination().getRoom().get());
+            }
+            currentCell = this.gameBoard.getDoor(startRoom).getDestination();
+            remainingSteps--;
+        }
+        for (final RoomCard r : RoomCard.getRoomCards()) {
+            final Cell d = this.gameBoard.getDoor(r);
+            if (this.gameBoard.getDistance(currentCell.getPosition(), d.getPosition()) < remainingSteps) {
+                reachableRooms.add(r);
+            }
+        }
+        return ImmutableSet.copyOf(reachableRooms);
     }
 
     @Override
-    public Position movePlayer(final Room destinationRoom, final int steps) {
-        getCurrentPlayer().getPosition().setFree();
+    public Position movePlayer(final RoomCard destinationRoom, final int steps) {
+        final Cell playerCell = getCurrentPlayer().getCell();
+        playerCell.setFree();
+        Cell destination;
         if (getReachableRooms(steps).contains(destinationRoom)) {
-            final Optional<Cell> destination = this.gameBoard.getEmptyRoomTile(destinationRoom);
-            if (!destination.isPresent()) {
-                throw new IllegalStateException("The room is full");
-            } else {
-                getCurrentPlayer().setPosition(destination.get());
-                destination.get().setOccupied();
-                return destination.get().getPosition();
-            }
+            destination = this.gameBoard.getRoom(destinationRoom).stream()
+                    .filter(cell -> cell.getType().equals(CellType.SIMPLE) && !cell.isOccupied()).iterator().next();
         } else {
-            return this.gameBoard.getNearestCell(destinationRoom, getCurrentPlayer().getPosition(), steps).get()
-                    .getPosition();
+            final Cell destinationDoor = this.gameBoard.getDoor(destinationRoom);
+            final Set<Cell> rechableCells;
+            if (playerCell.getRoom().isPresent()) {
+                rechableCells = Sets.filter(this.gameBoard.getHallway(),
+                        cell -> !cell.isOccupied() && this.gameBoard.getDistance(destinationDoor.getPosition(),
+                                this.gameBoard.getDoor(playerCell.getRoom().get()).getPosition()) <= steps - 1);
+            } else {
+                rechableCells = Sets.filter(this.gameBoard.getHallway(), cell -> !cell.isOccupied() && this.gameBoard
+                        .getDistance(destinationDoor.getPosition(), playerCell.getPosition()) <= steps);
+            }
+            destination = rechableCells.iterator().next();
+            int bestDistance = this.gameBoard.getDistance(destination.getPosition(), destinationDoor.getPosition());
+            for (final Cell c : rechableCells) {
+                final int distance = this.gameBoard.getDistance(c.getPosition(), destinationDoor.getPosition());
+                if (distance < bestDistance) {
+                    bestDistance = distance;
+                    destination = c;
+                }
+            }
         }
+        getCurrentPlayer().setCell(destination);
+        destination.setOccupied();
+        return destination.getPosition();
     }
 
     @Override
@@ -121,7 +160,7 @@ public class ModelImpl implements Model {
                 return Optional.of(new Pair<>(this.players.get(i), result.get()));
             }
         }
-        return Optional.empty();
+        return Optional.absent();
     }
 
     @Override
@@ -129,6 +168,12 @@ public class ModelImpl implements Model {
         checkState();
         Preconditions.checkNotNull(possibleSolution);
         return possibleSolution.equals(this.solution);
+    }
+
+    @Override
+    public void removePlayer(final Player player) {
+        player.gameOver();
+        getPlayers().forEach(p -> p.addPlayerCards(player));
     }
 
     @Override
@@ -144,17 +189,11 @@ public class ModelImpl implements Model {
     }
 
     private void checkState() {
-        Preconditions.checkState(this.gameOver, "game is over");
+        Preconditions.checkState(this.gameOver, "Game is over");
     }
 
     private void saveMemento() {
         CareMementoTaker.getInstance()
                 .setMemento(new ModelMemento(this.gameBoard, this.players, this.solution, this.currentPlayer));
-    }
-
-    @Override
-    public void removePlayer(final Player player) {
-        player.gameOver();
-        getPlayers().forEach(p -> p.addPlayerCards(player));
     }
 }

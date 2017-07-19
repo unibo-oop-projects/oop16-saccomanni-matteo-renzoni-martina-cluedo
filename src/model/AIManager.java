@@ -101,7 +101,7 @@ public final class AIManager implements AIManagerInterface {
         final Set<Card> reachableRooms = new HashSet<>();
         this.game.get().getReachableRooms(steps).forEach(r -> reachableRooms.add((Card) RoomCard.valueOf(r.name())));
         if (!aiPlayer.canSuspect()) {
-            reachableRooms.remove(RoomCard.valueOf(aiPlayer.getPosition().getRoom().name()));
+            reachableRooms.remove(aiPlayer.getCell().getRoom().get());
         }
         final Set<Card> safeRooms = aiPlayer.getSafeCards(TypeOfCard.ROOM);
         final Set<Card> uknownRooms = aiPlayer.getUnknownCards(TypeOfCard.ROOM);
@@ -132,7 +132,7 @@ public final class AIManager implements AIManagerInterface {
         aiPlayer.updateClueData();
         CharacterCard character;
         WeaponCard weapon;
-        final RoomCard room = RoomCard.valueOf(aiPlayer.getPosition().getRoom().name());
+        final RoomCard room = aiPlayer.getCell().getRoom().get();
         final Set<Card> safeCharacters = aiPlayer.getSafeCards(TypeOfCard.CHARACTER);
         final Set<Card> uknownCharacters = aiPlayer.getSafeCards(TypeOfCard.CHARACTER);
         final Set<Card> safeWeapons = aiPlayer.getSafeCards(TypeOfCard.WEAPON);

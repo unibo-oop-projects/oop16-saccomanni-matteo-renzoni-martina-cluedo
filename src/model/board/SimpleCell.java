@@ -1,7 +1,9 @@
 package model.board;
 
+import com.google.common.base.Optional;
+
 import utilities.enumerations.CellType;
-import utilities.enumerations.Room;
+import utilities.enumerations.RoomCard;
 
 /**
  * The implementation of the interface Cell.
@@ -10,7 +12,7 @@ public class SimpleCell implements Cell {
 
     private static final long serialVersionUID = 8633241883126089505L;
     private final Position coords;
-    private final Room room;
+    private final Optional<RoomCard> room;
     private boolean occupaied;
 
     /**
@@ -21,7 +23,7 @@ public class SimpleCell implements Cell {
      * @param room
      *            the room the cell belongs to
      */
-    public SimpleCell(final Position coords, final Room room) {
+    public SimpleCell(final Position coords, final Optional<RoomCard> room) {
         this.coords = coords;
         this.room = room;
         this.occupaied = false;
@@ -33,7 +35,7 @@ public class SimpleCell implements Cell {
     }
 
     @Override
-    public Room getRoom() {
+    public Optional<RoomCard> getRoom() {
         return this.room;
     }
 
