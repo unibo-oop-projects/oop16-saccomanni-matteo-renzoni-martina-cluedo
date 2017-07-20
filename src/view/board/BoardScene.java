@@ -1,80 +1,166 @@
 package view.board;
 
+import java.awt.Toolkit;
 import java.util.List;
-
-import javafx.application.Application;
+import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
+import javafx.geometry.Pos;
+import javafx.geometry.Side;
 import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.Background;
+import javafx.scene.layout.BackgroundImage;
+import javafx.scene.layout.BackgroundPosition;
+import javafx.scene.layout.BackgroundRepeat;
+import javafx.scene.layout.BackgroundSize;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
-import javafx.stage.Stage;
+import model.player.Player;
+
 /**
- * Grafical User Interface in javaFx. Game principal scene.
+ * Grafical User Interface in javaFx for the principal game scene.
  *
  */
-public class BoardScene{
+public class BoardScene {
+    private static final String BOARD = "images/board.jpg";
+    private static final String PAWN = "images/ColonelMustardPawn.png";
+    private static final String BACKGROUND = "images/background.png";
+    /**
+     * GIA' FATTO.
+     */
+    public static final double SCREEN_H = Toolkit.getDefaultToolkit().getScreenSize().getHeight();
+    /**
+     * GIA' FATTO.
+     */
+    public static final double SCREEN_W = Toolkit.getDefaultToolkit().getScreenSize().getWidth();
+    /**
+     * GIA' FATTO.
+     */
+    public static final double BOARD_H = SCREEN_H * 0.95;
+    /**
+     * ToolBar Width.
+     */
+    public static final double TOOLBAR_W = SCREEN_W * 0.3;
+    private static final double boardStartPositionX = (SCREEN_W - BOARD_H - TOOLBAR_W) / 2;
+    private static final double boardStartPositionY = (SCREEN_H - BOARD_H) / 2;
+    private static final double cellSize = BOARD_H / 19;
 
-    
-    public void start(Stage boardStage) throws Exception {
+    /**
+     * Method which create the game scene.
+     * 
+     * @param l
+     *            list of selected player from the view.
+     * @return pane pane to show.
+     */
+    public static Parent createScene(List l) {
 
-        /*Image image = new Image("./res/board");
-        // new BackgroundSize(width, height, widthAsPercentage, heightAsPercentage, contain, cover)
-        BackgroundSize backgroundSize = new BackgroundSize(100, 100, true, true, true, false);
-        // new BackgroundImage(image, repeatX, repeatY, position, size)
-        BackgroundImage backgroundImage = new BackgroundImage(image, BackgroundRepeat.REPEAT, BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER, backgroundSize);
-        // new Background(images...)
-        Background background = new Background(backgroundImage);*/
+        // ViewObserver observer = Controller.getController();
 
-        /*con css
-         String image = "board.jpg";
-
-        centerPane.setStyle("-fx-background-image: url('" + image + "'); " +
-           "-fx-background-position: center center; " +
-           "-fx-background-repeat: stretch;");*/
-
-        BorderPane borderPane = new BorderPane();
-
+        GridPane pane = new GridPane();
         BorderPane leftPane = new BorderPane();
-        GridPane centerPane = new GridPane();
-        BorderPane rightPane = new BorderPane();
+        BorderPane centerPane = new BorderPane();
 
-        GridPane rightcenterPane = new GridPane();
+        final BackgroundPosition pos = new BackgroundPosition(Side.LEFT, boardStartPositionX, false, Side.TOP,
+                boardStartPositionY, false);
+        final BackgroundSize size = new BackgroundSize(BOARD_H, BOARD_H, false, false, false, false);
 
+        final Background bg = new Background(new BackgroundImage(new Image(BOARD), BackgroundRepeat.NO_REPEAT,
+                BackgroundRepeat.NO_REPEAT, pos, size));
+        centerPane.setBackground(bg);
+
+        final double pawnHeight = cellSize * 0.8;
+        ImageView pawnIm;
+        Player pl;
+        /*
+         * for ( Object p : l){ pl= (Player)p; // per ogni giocatore inserito
+         * dall'utente pawnIm = new ImageView(pl.getName().getPawnPath());
+         * pawnIm.setFitHeight(pawnHeight); pawnIm.setPreserveRatio(true);
+         * move(pawnIm, pl.getCell().getX(), pl.getCell().getY());
+         * centerPane.getChildren().add(pawnIm); }
+         */
+
+        final GridPane rightPane = new GridPane();
+        rightPane.setAlignment(Pos.CENTER);
         Button guess = new Button("GUESS");
         Button accuse = new Button("ACCUSE");
         Button endturn = new Button("END TURN");
         Button giveup = new Button("GIVE UP");
+        Button quit = new Button("QUIT");
+        // in alto a destra ci va l'avatar, lo tiro fuori da getImagePath in
+        // utilities.
+        /*
+         * Label label = new Label(); int i = 0; for (CharacterCard personaggio
+         * : CharacterCard.getCharacterCards()) { if (personaggio == null){ //ci
+         * deve essere current player. ma la view non sa chi è se non dal
+         * controller. come? metodo? System.out.println(" path : #" +
+         * personaggio.getImagePath() + "#"); ImageView iv = new ImageView(new
+         * Image(MenuScene.class.getResourceAsStream(personaggio.getImagePath())
+         * )); iv.setPreserveRatio(true); iv.setFitHeight(100);
+         * label.setGraphic(iv); rightPane.add(label,0,0); i++; } }
+         */
 
-        rightcenterPane.add(guess, 0, 0);
-        rightcenterPane.add(accuse, 0, 1);
-        rightcenterPane.add(endturn, 0, 2);
-        rightcenterPane.add(giveup, 0, 3); 
-
-        centerPane.add(new Label("center -> GridPane -> TABELLONE"), 0, 0);
-
+        rightPane.add(guess, 0, 1);
+        rightPane.add(accuse, 0, 2);
+        rightPane.add(endturn, 0, 3);
+        rightPane.add(giveup, 0, 4);
+        rightPane.add(quit, 0, 5);
+        rightPane.add(new Label("right -> bottom -> CARTE"), 0, 6);
         leftPane.setTop(new Label("left -> top -> TACQUINO"));
-        leftPane.setBottom(new Label("left -> bottom -> HISTORY"));
+        leftPane.setCenter(new Label("left -> bottom -> HISTORY"));
 
-        rightPane.setTop(new Label("right -> top -> AVATAR"));
-        rightPane.setCenter(rightcenterPane);
-        rightPane.setBottom(new Label("right -> bottom -> CARTE"));
+        ColumnConstraints c1 = new ColumnConstraints();
+        c1.setPercentWidth(20);
+        ColumnConstraints c2 = new ColumnConstraints();
+        c2.setPercentWidth(60);
+        ColumnConstraints c3 = new ColumnConstraints();
+        c3.setPercentWidth(20);
+        pane.getColumnConstraints().addAll(c1, c2, c3);
 
-        borderPane.setLeft(leftPane);
-        borderPane.setCenter(centerPane);
-        borderPane.setRight(rightPane);
+        pane.add(leftPane, 0, 0);
+        rightPane.setBackground(new Background(new BackgroundImage(new Image(BACKGROUND), BackgroundRepeat.REPEAT,
+                BackgroundRepeat.REPEAT, pos, size)));
+        pane.add(centerPane, 1, 0);
+        pane.add(rightPane, 2, 0);
+        centerPane.setMinHeight(BOARD_H);
+        centerPane.setMinWidth(BOARD_H);
+        rightPane.setMinHeight(BOARD_H);
+        leftPane.setMinHeight(BOARD_H);
 
-        Scene scene = new Scene(borderPane);
+        guess.setOnAction(new EventHandler<ActionEvent>() {
+            @Override
+            public void handle(ActionEvent event) {
+                // observer.switchScene("GUESS");
+            }
+        });
+        accuse.setOnAction(new EventHandler<ActionEvent>() {
+            @Override
+            public void handle(ActionEvent event) {
+                // observer.switchScene("ACCUSE");
+            }
+        });
+        endturn.setOnAction(new EventHandler<ActionEvent>() {
+            @Override
+            public void handle(ActionEvent event) {
+                // observer.endTurnClick();
+            }
+        });
+        giveup.setOnAction(new EventHandler<ActionEvent>() {
+            @Override
+            public void handle(ActionEvent event) {
+                // observer.giveUp();
+            }
+        });
 
-        boardStage.setScene(scene);
-
-        boardStage.setFullScreen(true);
-        boardStage.show();
-    }
-
-    public static Parent createScene(List<Object> l) {
-        // TODO Auto-generated method stub
-        return null;
+        quit.setOnAction(new EventHandler<ActionEvent>() {
+            @Override
+            public void handle(ActionEvent event) {
+                // observer.quitClick();
+            }
+        });
+        return pane;
     }
 }

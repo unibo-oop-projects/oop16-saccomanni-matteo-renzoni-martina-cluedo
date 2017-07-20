@@ -19,7 +19,7 @@ import javafx.stage.Modality;
  */
 public class MenuScene {
     /**
-     * Method which create a scene.
+     * Method which create the menù scene.
      * @return scene
      *          the scene created to show.
      */
