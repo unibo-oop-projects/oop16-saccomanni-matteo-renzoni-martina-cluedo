@@ -15,7 +15,12 @@ public final class TestsLauncher {
      */
     @Test
     public void testModel() {
-        // Board tests
-        new BoardTest().testBoardCorrectness();
+        final BoardTest boardTest = new BoardTest();
+        boardTest.testAllRoomsPresent();
+        boardTest.testDuplicateCells();
+        boardTest.testDoors();
+        boardTest.testTrapDoors();
+        boardTest.testRoomsStructure();
+        boardTest.testDimensions();
     }
 }

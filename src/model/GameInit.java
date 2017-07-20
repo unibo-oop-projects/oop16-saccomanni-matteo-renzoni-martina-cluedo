@@ -96,7 +96,7 @@ public final class GameInit {
         players.forEach((k, v) -> {
             final Set<Card> playerCards = new HashSet<>(allCards.subList(0, cardsPerPlayer));
             allCards.removeAll(playerCards);
-            gameBoard.getHallway();
+            gameBoard.getHallwayCells();
             if (v.equals(TypeOfPlayer.HUMAN)) {
                 gamePlayers.add(new HumanPlayer(k, v, startPosition(gameBoard), playerCards, commonCards));
             } else {
@@ -135,7 +135,7 @@ public final class GameInit {
     }
 
     private Cell startPosition(final Board gameBoard) {
-        final List<Cell> cells = gameBoard.getHallway().stream().filter(cell -> !cell.isOccupied())
+        final List<Cell> cells = gameBoard.getHallwayCells().stream().filter(cell -> !cell.isOccupied())
                 .collect(Collectors.toList());
         return cells.get(this.rand.nextInt(cells.size()));
     }

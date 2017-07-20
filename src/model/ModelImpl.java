@@ -98,7 +98,7 @@ public class ModelImpl implements Model {
             reachableRooms.add(startRoom);
             final Optional<TrapDoorCell> trap = this.gameBoard.getTrapDoor(startRoom);
             if (trap.isPresent()) {
-                reachableRooms.add(trap.get().getDestination().getRoom().get());
+                reachableRooms.add(trap.get().getDestinationRoom());
             }
             currentCell = this.gameBoard.getDoor(startRoom).getDestination();
             remainingSteps--;
@@ -118,18 +118,19 @@ public class ModelImpl implements Model {
         playerCell.setFree();
         Cell destination;
         if (getReachableRooms(steps).contains(destinationRoom)) {
-            destination = this.gameBoard.getRoom(destinationRoom).stream()
+            destination = this.gameBoard.getRoomCells(destinationRoom).stream()
                     .filter(cell -> cell.getType().equals(CellType.SIMPLE) && !cell.isOccupied()).iterator().next();
         } else {
             final Cell destinationDoor = this.gameBoard.getDoor(destinationRoom);
             final Set<Cell> rechableCells;
             if (playerCell.getRoom().isPresent()) {
-                rechableCells = Sets.filter(this.gameBoard.getHallway(),
+                rechableCells = Sets.filter(this.gameBoard.getHallwayCells(),
                         cell -> !cell.isOccupied() && this.gameBoard.getDistance(destinationDoor.getPosition(),
                                 this.gameBoard.getDoor(playerCell.getRoom().get()).getPosition()) <= steps - 1);
             } else {
-                rechableCells = Sets.filter(this.gameBoard.getHallway(), cell -> !cell.isOccupied() && this.gameBoard
-                        .getDistance(destinationDoor.getPosition(), playerCell.getPosition()) <= steps);
+                rechableCells = Sets.filter(this.gameBoard.getHallwayCells(),
+                        cell -> !cell.isOccupied() && this.gameBoard.getDistance(destinationDoor.getPosition(),
+                                playerCell.getPosition()) <= steps);
             }
             destination = rechableCells.iterator().next();
             int bestDistance = this.gameBoard.getDistance(destination.getPosition(), destinationDoor.getPosition());

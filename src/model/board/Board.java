@@ -29,13 +29,20 @@ public interface Board extends Serializable {
     int getWidth();
 
     /**
+     * Returns all the rooms of the board.
+     * 
+     * @return all the rooms of the board
+     */
+    Set<RoomCard> getRooms();
+
+    /**
      * Returns the cells of the room.
      * 
      * @param room
      *            the room
      * @return the cells of the room
      */
-    Set<Cell> getRoom(RoomCard room);
+    Set<Cell> getRoomCells(RoomCard room);
 
     /**
      * Returns the door of the room.
@@ -60,7 +67,7 @@ public interface Board extends Serializable {
      * 
      * @return the cells of the hallway
      */
-    Set<Cell> getHallway();
+    Set<Cell> getHallwayCells();
 
     /**
      * Returns the distance between two points.

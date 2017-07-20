@@ -42,7 +42,12 @@ public final class BoardImpl implements Board {
     }
 
     @Override
-    public Set<Cell> getRoom(final RoomCard room) {
+    public Set<RoomCard> getRooms() {
+        return this.rooms.keySet();
+    }
+
+    @Override
+    public Set<Cell> getRoomCells(final RoomCard room) {
         return ImmutableSet.copyOf(this.rooms.get(room));
     }
 
@@ -64,7 +69,7 @@ public final class BoardImpl implements Board {
     }
 
     @Override
-    public Set<Cell> getHallway() {
+    public Set<Cell> getHallwayCells() {
         return this.hallway;
     }
 

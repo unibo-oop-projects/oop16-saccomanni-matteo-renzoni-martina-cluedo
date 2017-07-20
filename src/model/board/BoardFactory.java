@@ -5,6 +5,7 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.util.Arrays;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -87,18 +88,25 @@ public final class BoardFactory {
         while (line != null && !line.equals("###")) {
             final String[] pos = line.split(",");
             final Cell roomCell = getCell(convertToPosition(Integer.parseInt(pos[0])));
-            final Cell hallwayCell = getCell(convertToPosition(Integer.parseInt(pos[1])));
+            final Cell destinationCell = getCell(convertToPosition(Integer.parseInt(pos[1])));
+            this.rooms.get(roomCell.getRoom().get()).remove(roomCell);
             if (cellType.equals(CellType.DOOR)) {
-                this.rooms.put(roomCell.getRoom().get(), new DoorCell(hallwayCell, roomCell));
+                this.rooms.put(roomCell.getRoom().get(), new DoorCell(destinationCell, roomCell));
             } else if (cellType.equals(CellType.TRAP_DOOR)) {
-                this.rooms.put(roomCell.getRoom().get(), new TrapDoorCell(hallwayCell, roomCell));
+                this.rooms.put(roomCell.getRoom().get(), new TrapDoorCell(destinationCell.getRoom().get(), roomCell));
             }
             line = reader.readLine();
         }
     }
 
     private Cell getCell(final Position position) {
-        return Iterables.filter(this.rooms.values(), cell -> cell.getPosition().equals(position)).iterator().next();
+        final List<Cell> hallwayCells = this.hallway.stream().filter(cell -> cell.getPosition().equals(position))
+                .collect(Collectors.toList());
+        if (!hallwayCells.isEmpty()) {
+            return hallwayCells.get(0);
+        } else {
+            return Iterables.filter(this.rooms.values(), cell -> cell.getPosition().equals(position)).iterator().next();
+        }
     }
 
     /**

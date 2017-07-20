@@ -36,4 +36,9 @@ public class DoorCell extends CellDecorator {
     public Cell getDestination() {
         return this.destination;
     }
+
+    @Override
+    public String toString() {
+        return "DoorCell [position=" + getPosition() + ", destination=" + destination + "]";
+    }
 }
