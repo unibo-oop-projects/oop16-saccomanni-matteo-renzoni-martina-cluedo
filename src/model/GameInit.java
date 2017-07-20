@@ -1,10 +1,7 @@
 package model;
 
-import java.io.BufferedReader;
 import java.io.IOException;
-import java.io.InputStreamReader;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
@@ -15,7 +12,8 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 import model.board.Board;
-import model.board.BoardBuilder;
+import model.board.BoardFactory;
+import model.board.Cell;
 import model.cards.Card;
 import model.cards.Solution;
 import model.cards.SolutionImpl;
@@ -24,7 +22,6 @@ import model.player.AIPlayer;
 import model.player.HumanPlayer;
 import utilities.enumerations.BoardType;
 import utilities.enumerations.CharacterCard;
-import utilities.enumerations.Room;
 import utilities.enumerations.RoomCard;
 import utilities.enumerations.TypeOfPlayer;
 import utilities.enumerations.WeaponCard;
@@ -37,6 +34,7 @@ public final class GameInit {
     private static final GameInit SINGLETON = new GameInit();
 
     private boolean alreadyInitialized;
+    private Random rand;
     private static final int MIN_PLAYERS = 3;
     private static final int MAX_PLAYERS = 6;
 
@@ -75,31 +73,7 @@ public final class GameInit {
         this.alreadyInitialized = true;
 
         // Board initialization
-        final BoardBuilder builder = new BoardBuilder();
-        final BoardType selectedBoard = BoardType.DEFAULT_BOARD;
-        builder.setWidth(selectedBoard.getWidth()).setHeigth(selectedBoard.getHeight());
-        try (BufferedReader reader = new BufferedReader(
-                new InputStreamReader(GameInit.class.getResourceAsStream(selectedBoard.getBoardInitFile())))) {
-            String line = reader.readLine();
-            while (line != null && !line.equals("###")) { // Read rooms
-                final String[] roomDesc = line.split(":");
-                final Set<Integer> cells = Arrays.asList(roomDesc[1].split(",")).stream().map(Integer::parseInt)
-                        .collect(Collectors.toSet());
-                builder.addRoom(Room.valueOf(roomDesc[0]), cells);
-                line = reader.readLine();
-            }
-            while (line != null && !line.equals("###")) { // Read doors
-                final String[] cells = line.split(",");
-                builder.addDoor(Integer.parseInt(cells[0]), Integer.parseInt(cells[1]));
-                line = reader.readLine();
-            }
-            while (line != null) { // Read trap-doors
-                final String[] cells = line.split(",");
-                builder.addTrapDoor(Integer.parseInt(cells[0]), Integer.parseInt(cells[1]));
-                line = reader.readLine();
-            }
-        }
-        final Board gameBoard = builder.build();
+        final Board gameBoard = new BoardFactory().createBoard(BoardType.DEFAULT_BOARD);
 
         // Solution initialization
         final List<CharacterCard> characters = CharacterCard.getCharacterCards();
@@ -112,7 +86,7 @@ public final class GameInit {
 
         // Player initialization
         final List<Player> gamePlayers = new ArrayList<>();
-        final List<Card> allCards = getAllCards();
+        final List<Card> allCards = Card.getAllCards();
         final int cardsPerPlayer = allCards.size() / players.size();
         final int commonCardsNum = allCards.size() % players.size();
         final Set<Card> commonCards = new HashSet<>();
@@ -122,17 +96,16 @@ public final class GameInit {
         players.forEach((k, v) -> {
             final Set<Card> playerCards = new HashSet<>(allCards.subList(0, cardsPerPlayer));
             allCards.removeAll(playerCards);
+            gameBoard.getHallwayCells();
             if (v.equals(TypeOfPlayer.HUMAN)) {
-                gamePlayers.add(
-                        new HumanPlayer(k, v, gameBoard.getEmptyRoomTile(Room.HALL).get(), playerCards, commonCards));
+                gamePlayers.add(new HumanPlayer(k, v, startPosition(gameBoard), playerCards, commonCards));
             } else {
-                gamePlayers.add(new AIPlayer(k, v, gameBoard.getEmptyRoomTile(Room.HALL).get(), playerCards,
-                        commonCards, players.keySet()));
+                gamePlayers
+                        .add(new AIPlayer(k, v, startPosition(gameBoard), playerCards, commonCards, players.keySet()));
             }
         });
 
-        final Model model = new ModelImpl(gameBoard, gamePlayers, gameSolution,
-                new Random().nextInt(gamePlayers.size()));
+        final Model model = new ModelImpl(gameBoard, gamePlayers, gameSolution, rand.nextInt(gamePlayers.size()));
         AIManager.getInstance().init(model);
         return model;
     }
@@ -157,19 +130,13 @@ public final class GameInit {
      */
     public void reset() {
         this.alreadyInitialized = false;
+        this.rand = new Random();
         AIManager.getInstance().reset();
     }
 
-    /**
-     * Returns a list containing all the cards.
-     * 
-     * @return a list containing all the cards
-     */
-    public static List<Card> getAllCards() {
-        final List<Card> allCards = new ArrayList<>();
-        allCards.addAll(CharacterCard.getCharacterCards());
-        allCards.addAll(WeaponCard.getWeaponCards());
-        allCards.addAll(RoomCard.getRoomCards());
-        return allCards;
+    private Cell startPosition(final Board gameBoard) {
+        final List<Cell> cells = gameBoard.getHallwayCells().stream().filter(cell -> !cell.isOccupied())
+                .collect(Collectors.toList());
+        return cells.get(this.rand.nextInt(cells.size()));
     }
 }

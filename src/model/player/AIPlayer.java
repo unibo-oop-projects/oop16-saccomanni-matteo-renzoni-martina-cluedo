@@ -16,7 +16,6 @@ import com.google.common.collect.ImmutableTable;
 import com.google.common.collect.Iterables;
 import com.google.common.collect.ListMultimap;
 
-import model.GameInit;
 import model.board.Cell;
 import model.cards.Card;
 import model.cards.Solution;
@@ -58,7 +57,7 @@ public class AIPlayer extends HumanPlayer {
         super(name, type, initialPosition, cards, commonCards);
         this.solution = new HashMap<>();
         this.unknownClues = HashMultimap.create();
-        this.decks = ArrayTable.create(GameInit.getAllCards(), players);
+        this.decks = ArrayTable.create(Card.getAllCards(), players);
         this.decks.rowKeyList().forEach(card -> {
             this.decks.columnKeyList().forEach(player -> this.decks.put(card, player, HoldingStatus.MAYBE));
             if (holdsCard(card)) {

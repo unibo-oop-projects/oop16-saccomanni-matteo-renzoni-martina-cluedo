@@ -3,8 +3,9 @@ package model.player;
 import java.io.Serializable;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 import java.util.Set;
+
+import com.google.common.base.Optional;
 
 import model.board.Cell;
 import model.cards.Card;
@@ -50,19 +51,19 @@ public interface Player extends Serializable {
     void addPlayerCards(Player player);
 
     /**
-     * Returns the current position of the player on the board.
+     * Returns the current cell of the player on the board.
      * 
-     * @return the current position of the player
+     * @return the current cell of the player
      */
-    Cell getPosition();
+    Cell getCell();
 
     /**
-     * Changes player position.
+     * Changes player cell.
      * 
      * @param newPosition
-     *            the new player position.
+     *            the new player cell.
      */
-    void setPosition(Cell newPosition);
+    void setCell(Cell newPosition);
 
     /**
      * Returns true if the player can formulate a suspicion.

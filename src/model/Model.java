@@ -1,15 +1,16 @@
 package model;
 
 import java.util.List;
-import java.util.Optional;
 import java.util.Set;
+
+import com.google.common.base.Optional;
 
 import model.board.Position;
 import model.cards.Card;
 import model.cards.Solution;
 import model.player.Player;
 import utilities.Pair;
-import utilities.enumerations.Room;
+import utilities.enumerations.RoomCard;
 
 /**
  * Model interface in MVC pattern. It contains the main methods of the logic of
@@ -51,7 +52,7 @@ public interface Model {
      *            position
      * @return a list of the reachable rooms from the current position.
      */
-    Set<Room> getReachableRooms(int steps);
+    Set<RoomCard> getReachableRooms(int steps);
 
     /**
      * Moves the player into the desired room. If the player can't reach it, he
@@ -64,7 +65,7 @@ public interface Model {
      *            position
      * @return the new position of the player
      */
-    Position movePlayer(Room destinationRoom, int steps);
+    Position movePlayer(RoomCard destinationRoom, int steps);
 
     /**
      * Checks a suspect. If one of the other players have one of the cards
@@ -107,5 +108,4 @@ public interface Model {
      * @return the AIManager singleton
      */
     AIManagerInterface getAIManager();
-
 }

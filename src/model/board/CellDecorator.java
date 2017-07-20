@@ -1,7 +1,9 @@
 package model.board;
 
+import com.google.common.base.Optional;
+
 import utilities.enumerations.CellType;
-import utilities.enumerations.Room;
+import utilities.enumerations.RoomCard;
 
 /**
  * This abstract class uses the Decorator pattern. It permits to add new
@@ -31,7 +33,7 @@ public abstract class CellDecorator implements Cell {
     }
 
     @Override
-    public Room getRoom() {
+    public Optional<RoomCard> getRoom() {
         return this.decorated.getRoom();
     }
 
