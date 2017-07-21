@@ -38,7 +38,7 @@ public class BoardTest {
      */
     public BoardTest() {
         try {
-            this.board = new BoardFactory().createBoard(BoardType.DEFAULT_BOARD);
+            this.board = new BoardFactory(BoardType.DEFAULT_BOARD).createBoard();
         } catch (IOException e) {
             fail("Board creation failed: " + e.getMessage());
         }
@@ -86,8 +86,8 @@ public class BoardTest {
     }
 
     /**
-     * Tests that every trap-door leads to another trap-door in a different
-     * room.
+     * Tests that every trap-door leads to another another room with a
+     * trap-door.
      */
     @Test
     public void testTrapDoors() {

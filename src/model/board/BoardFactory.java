@@ -20,38 +20,41 @@ import utilities.enumerations.CellType;
 import utilities.enumerations.RoomCard;
 
 /**
- * This class is a simple factory of Board instances.
+ * This class realizes a simple factory of Board instances.
  */
 public final class BoardFactory {
 
+    private final BoardType boardType;
     private int width;
     private final Multimap<RoomCard, Cell> rooms;
     private final Set<Cell> hallway;
 
     /**
      * Creates a BoardFactory instance.
+     * 
+     * @param boardType
+     *            the board that will be created
      */
-    public BoardFactory() {
+    public BoardFactory(final BoardType boardType) {
+        this.boardType = boardType;
         this.rooms = HashMultimap.create();
         this.hallway = new HashSet<>();
     }
 
     /**
      * Creates a new board instance.
-     * 
-     * @param boardType
-     *            the type of the board
+     *
      * @return a new board instance
      * @throws IOException
      *             if can't load the board initialization file
      */
-    public Board createBoard(final BoardType boardType) throws IOException {
-        final int height = boardType.getHeight();
-        this.width = boardType.getWidth();
+    public Board createBoard() throws IOException {
+        final int height = this.boardType.getHeight();
+        this.width = this.boardType.getWidth();
         this.rooms.clear();
         this.hallway.clear();
         try (BufferedReader reader = new BufferedReader(
-                new InputStreamReader(GameInit.class.getResourceAsStream(boardType.getBoardInitFile())))) {
+                new InputStreamReader(GameInit.class.getResourceAsStream(this.boardType.getBoardInitFile())))) {
             createRooms(reader);
             createHallway(reader);
             addPassage(reader, CellType.DOOR);

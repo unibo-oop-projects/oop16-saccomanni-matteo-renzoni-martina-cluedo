@@ -11,7 +11,7 @@ import utilities.enumerations.RoomCard;
 import utilities.enumerations.WeaponCard;
 
 /**
- * Implementation of Card interface.
+ * Implementation of Solution interface.
  */
 public class SolutionImpl implements Solution {
 
@@ -57,5 +57,41 @@ public class SolutionImpl implements Solution {
     @Override
     public Set<Card> getCards() {
         return Sets.newHashSet(this.character, this.weapon, this.room);
+    }
+
+    @Override
+    public int hashCode() {
+        final int prime = 31;
+        int result = 1;
+        result = prime * result + ((character == null) ? 0 : character.hashCode());
+        result = prime * result + ((room == null) ? 0 : room.hashCode());
+        result = prime * result + ((weapon == null) ? 0 : weapon.hashCode());
+        return result;
+    }
+
+    @Override
+    public boolean equals(final Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null) {
+            return false;
+        }
+        if (getClass() != obj.getClass()) {
+            return false;
+        }
+        final SolutionImpl other = (SolutionImpl) obj;
+        if (character != other.character) {
+            return false;
+        }
+        if (room != other.room) {
+            return false;
+        }
+        return weapon == other.weapon;
+    }
+
+    @Override
+    public String toString() {
+        return "SolutionImpl [character=" + character + ", weapon=" + weapon + ", room=" + room + "]";
     }
 }

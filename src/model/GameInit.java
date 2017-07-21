@@ -23,7 +23,7 @@ import model.player.HumanPlayer;
 import utilities.enumerations.BoardType;
 import utilities.enumerations.CharacterCard;
 import utilities.enumerations.RoomCard;
-import utilities.enumerations.TypeOfPlayer;
+import utilities.enumerations.PlayerType;
 import utilities.enumerations.WeaponCard;
 
 /**
@@ -62,7 +62,7 @@ public final class GameInit {
      * @throws IOException
      *             when can't load the board initialization file
      */
-    public Model initGame(final Map<CharacterCard, TypeOfPlayer> players) throws IOException {
+    public Model initGame(final Map<CharacterCard, PlayerType> players) throws IOException {
         if (this.alreadyInitialized) {
             throw new IllegalStateException("IllegalStateException: game already initialized!");
         }
@@ -73,7 +73,7 @@ public final class GameInit {
         this.alreadyInitialized = true;
 
         // Board initialization
-        final Board gameBoard = new BoardFactory().createBoard(BoardType.DEFAULT_BOARD);
+        final Board gameBoard = new BoardFactory(BoardType.DEFAULT_BOARD).createBoard();
 
         // Solution initialization
         final List<CharacterCard> characters = CharacterCard.getCharacterCards();
@@ -97,7 +97,7 @@ public final class GameInit {
             final Set<Card> playerCards = new HashSet<>(allCards.subList(0, cardsPerPlayer));
             allCards.removeAll(playerCards);
             gameBoard.getHallwayCells();
-            if (v.equals(TypeOfPlayer.HUMAN)) {
+            if (v.equals(PlayerType.HUMAN)) {
                 gamePlayers.add(new HumanPlayer(k, v, startPosition(gameBoard), playerCards, commonCards));
             } else {
                 gamePlayers

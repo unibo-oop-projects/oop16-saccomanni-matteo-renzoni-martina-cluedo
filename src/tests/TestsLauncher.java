@@ -11,7 +11,7 @@ import tests.model.BoardTest;
 public final class TestsLauncher {
 
     /**
-     * Calls all JUnit tests of Model.
+     * Calls all model JUnit tests.
      */
     @Test
     public void testModel() {

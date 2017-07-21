@@ -20,7 +20,7 @@ import model.cards.Solution;
 import utilities.Pair;
 import utilities.enumerations.CharacterCard;
 import utilities.enumerations.RoomCard;
-import utilities.enumerations.TypeOfPlayer;
+import utilities.enumerations.PlayerType;
 
 /**
  * The implementation of Player interface. This class represents a Human player.
@@ -30,7 +30,7 @@ public class HumanPlayer implements Player {
     private static final long serialVersionUID = 4720872327788276724L;
 
     private final CharacterCard name;
-    private final TypeOfPlayer type;
+    private final PlayerType type;
     private Cell position;
     private final ImmutableSet<Card> cards;
     private final Set<Card> commonCards;
@@ -56,7 +56,7 @@ public class HumanPlayer implements Player {
      * @param commonCards
      *            cards known to all players
      */
-    public HumanPlayer(final CharacterCard name, final TypeOfPlayer type, final Cell initialPosition,
+    public HumanPlayer(final CharacterCard name, final PlayerType type, final Cell initialPosition,
             final Set<Card> cards, final Set<Card> commonCards) {
         this.name = name;
         this.type = type;
@@ -83,7 +83,7 @@ public class HumanPlayer implements Player {
     }
 
     @Override
-    public TypeOfPlayer getType() {
+    public PlayerType getType() {
         return this.type;
     }
 
@@ -168,5 +168,36 @@ public class HumanPlayer implements Player {
             return Optional.of(Iterables.getLast(availableCards));
         }
         return Optional.absent();
+    }
+
+    @Override
+    public int hashCode() {
+        final int prime = 31;
+        int result = 1;
+        result = prime * result + ((name == null) ? 0 : name.hashCode());
+        return result;
+    }
+
+    @Override
+    public boolean equals(final Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null) {
+            return false;
+        }
+        if (getClass() != obj.getClass()) {
+            return false;
+        }
+        final HumanPlayer other = (HumanPlayer) obj;
+        return name == other.name;
+    }
+
+    @Override
+    public String toString() {
+        return "HumanPlayer [name=" + name + ", type=" + type + ", position=" + position + ", cards=" + cards
+                + ", commonCards=" + commonCards + ", hints=" + hints + ", notes=" + notes + ", lastSuspectRoom="
+                + lastSuspectRoom + ", history=" + history + ", outOfGame=" + outOfGame + ", shownCards=" + shownCards
+                + "]";
     }
 }

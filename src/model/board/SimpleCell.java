@@ -1,6 +1,7 @@
 package model.board;
 
 import com.google.common.base.Optional;
+import com.google.common.base.Preconditions;
 
 import utilities.enumerations.CellType;
 import utilities.enumerations.RoomCard;
@@ -13,7 +14,7 @@ public class SimpleCell implements Cell {
     private static final long serialVersionUID = 8633241883126089505L;
     private final Position coords;
     private final Optional<RoomCard> room;
-    private boolean occupaied;
+    private boolean occupied;
 
     /**
      * Creates an instance of SimpleCell.
@@ -24,9 +25,11 @@ public class SimpleCell implements Cell {
      *            the room the cell belongs to
      */
     public SimpleCell(final Position coords, final Optional<RoomCard> room) {
+        Preconditions.checkNotNull(coords);
+        Preconditions.checkNotNull(room);
         this.coords = coords;
         this.room = room;
-        this.occupaied = false;
+        this.occupied = false;
     }
 
     @Override
@@ -41,7 +44,7 @@ public class SimpleCell implements Cell {
 
     @Override
     public boolean isOccupied() {
-        return this.occupaied;
+        return this.occupied;
     }
 
     @Override
@@ -51,12 +54,12 @@ public class SimpleCell implements Cell {
 
     @Override
     public void setOccupied() {
-        this.occupaied = true;
+        this.occupied = true;
     }
 
     @Override
     public void setFree() {
-        this.occupaied = false;
+        this.occupied = false;
     }
 
     @Override
@@ -91,6 +94,6 @@ public class SimpleCell implements Cell {
 
     @Override
     public String toString() {
-        return "SimpleCell [coords=" + coords + ", room=" + room.orNull() + ", occupaied=" + occupaied + "]";
+        return "SimpleCell [coords=" + coords + ", room=" + room.orNull() + ", occupaied=" + occupied + "]";
     }
 }
