@@ -94,6 +94,6 @@ public class SimpleCell implements Cell {
 
     @Override
     public String toString() {
-        return "SimpleCell [coords=" + coords + ", room=" + room.orNull() + ", occupaied=" + occupied + "]";
+        return "SimpleCell [coords=" + coords + ", room=" + room.orNull() + ", occupied=" + occupied + "]";
     }
 }
