@@ -13,7 +13,7 @@ import model.cards.Solution;
 import utilities.Pair;
 import utilities.enumerations.CharacterCard;
 import utilities.enumerations.RoomCard;
-import utilities.enumerations.TypeOfPlayer;
+import utilities.enumerations.PlayerType;
 
 /**
  * This interface represents a player of the game.
@@ -32,7 +32,7 @@ public interface Player extends Serializable {
      * 
      * @return the type of player
      */
-    TypeOfPlayer getType();
+    PlayerType getType();
 
     /**
      * Returns the cards of the player.

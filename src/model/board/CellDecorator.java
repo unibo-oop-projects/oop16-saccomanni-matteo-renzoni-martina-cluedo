@@ -1,6 +1,7 @@
 package model.board;
 
 import com.google.common.base.Optional;
+import com.google.common.base.Preconditions;
 
 import utilities.enumerations.CellType;
 import utilities.enumerations.RoomCard;
@@ -21,6 +22,7 @@ public abstract class CellDecorator implements Cell {
      *            the cell to be decorated
      */
     protected CellDecorator(final Cell decorated) {
+        Preconditions.checkNotNull(decorated);
         this.decorated = decorated;
     }
 

@@ -52,14 +52,14 @@ public enum WeaponCard implements Card {
     }
 
     @Override
-    public TypeOfCard getCardType() {
-        return TypeOfCard.WEAPON;
+    public CardType getCardType() {
+        return CardType.WEAPON;
     }
 
     /**
-     * Returns all the weapon cards.
+     * Returns all weapon cards.
      * 
-     * @return a list of the weapon cards.
+     * @return a list of weapon cards.
      */
     public static List<WeaponCard> getWeaponCards() {
         return Arrays.asList(WeaponCard.values());

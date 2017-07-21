@@ -40,6 +40,7 @@ public class TrapDoorCell extends CellDecorator {
 
     @Override
     public String toString() {
-        return "TrapDoorCell [position=" + getPosition() + ", destination=" + destination + "]";
+        return "DoorCell [coords=" + getPosition() + ", room=" + getRoom().orNull() + ", occupied=" + isOccupied()
+                + ", destination=" + destination + "]";
     }
 }

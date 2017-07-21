@@ -152,6 +152,7 @@ public class ModelImpl implements Model {
         checkState();
         Preconditions.checkNotNull(suspect);
         Preconditions.checkState(getCurrentPlayer().canSuspect());
+        Preconditions.checkState(suspect.getRoom().equals(getCurrentPlayer().getCell().getRoom().get()));
         getCurrentPlayer().setLastSuspectRoom(suspect.getRoom());
         final List<Player> activePlayers = getPlayers();
         final int startPos = activePlayers.indexOf(getCurrentPlayer());

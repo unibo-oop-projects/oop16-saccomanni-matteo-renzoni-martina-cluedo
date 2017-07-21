@@ -9,8 +9,8 @@ import utilities.enumerations.RoomCard;
 
 /**
  * This is the interface of a game board. A board is composed of rooms, and both
- * are a set of cells. This interface offers methods to access various fields of
- * the class and navigate the board.
+ * are a set of cells. This interface offers different methods to access the
+ * various fields of the class.
  */
 public interface Board extends Serializable {
 

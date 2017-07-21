@@ -15,7 +15,7 @@ public enum HoldingStatus {
     MAYBE,
 
     /**
-     * Player hasn't the card.
+     * Player doesn't have the card.
      */
     HASNOT
 }

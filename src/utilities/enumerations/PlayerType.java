@@ -3,7 +3,7 @@ package utilities.enumerations;
 /**
  * This enumeration defines the types of players.
  */
-public enum TypeOfPlayer {
+public enum PlayerType {
 
     /**
      * The player is controlled by the PC.

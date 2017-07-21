@@ -1,6 +1,6 @@
 package model;
 
-import java.util.Optional;
+import com.google.common.base.Optional;
 
 import model.cards.Card;
 import model.cards.Solution;

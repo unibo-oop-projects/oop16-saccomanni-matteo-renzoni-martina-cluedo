@@ -21,8 +21,8 @@ import model.cards.Card;
 import model.cards.Solution;
 import utilities.enumerations.CharacterCard;
 import utilities.enumerations.HoldingStatus;
-import utilities.enumerations.TypeOfCard;
-import utilities.enumerations.TypeOfPlayer;
+import utilities.enumerations.CardType;
+import utilities.enumerations.PlayerType;
 
 /**
  * This class contains data structures and methods needed for a player driven by
@@ -34,7 +34,7 @@ public class AIPlayer extends HumanPlayer {
 
     private final HashMultimap<CharacterCard, Set<Card>> unknownClues;
     private final ArrayTable<Card, CharacterCard, HoldingStatus> decks;
-    private final Map<TypeOfCard, Card> solution;
+    private final Map<CardType, Card> solution;
 
     /**
      * Creates an instance of PlayerImpl.
@@ -52,8 +52,8 @@ public class AIPlayer extends HumanPlayer {
      * @param players
      *            the list of all current game players
      */
-    public AIPlayer(final CharacterCard name, final TypeOfPlayer type, final Cell initialPosition,
-            final Set<Card> cards, final Set<Card> commonCards, final Set<CharacterCard> players) {
+    public AIPlayer(final CharacterCard name, final PlayerType type, final Cell initialPosition, final Set<Card> cards,
+            final Set<Card> commonCards, final Set<CharacterCard> players) {
         super(name, type, initialPosition, cards, commonCards);
         this.solution = new HashMap<>();
         this.unknownClues = HashMultimap.create();
@@ -161,7 +161,7 @@ public class AIPlayer extends HumanPlayer {
      */
     public boolean hasSolution() {
         updateClueData();
-        return this.solution.keySet().containsAll(Arrays.asList(TypeOfCard.values()));
+        return this.solution.keySet().containsAll(Arrays.asList(CardType.values()));
     }
 
     /**
@@ -169,7 +169,7 @@ public class AIPlayer extends HumanPlayer {
      * 
      * @return the found solution of the game.
      */
-    public Map<TypeOfCard, Card> getSolution() {
+    public Map<CardType, Card> getSolution() {
         return Collections.unmodifiableMap(this.solution);
     }
 
@@ -180,7 +180,7 @@ public class AIPlayer extends HumanPlayer {
      *            the type of card
      * @return a set of cards of a certain type that no other player owns
      */
-    public Set<Card> getSafeCards(final TypeOfCard type) {
+    public Set<Card> getSafeCards(final CardType type) {
         final Set<Card> cards = this.getCards().stream().filter(c -> c.getCardType().equals(type))
                 .collect(Collectors.toSet());
         if (this.solution.containsKey(type)) {
@@ -196,7 +196,7 @@ public class AIPlayer extends HumanPlayer {
      *            the type of card
      * @return a set of cards of a certain type whose holder is unknown yet
      */
-    public Set<Card> getUnknownCards(final TypeOfCard type) {
+    public Set<Card> getUnknownCards(final CardType type) {
         return getNotes().getX().entrySet().stream()
                 .filter(entry -> entry.getKey().getCardType().equals(type) && !entry.getValue())
                 .map(entry -> entry.getKey()).collect(Collectors.toSet());
@@ -225,11 +225,11 @@ public class AIPlayer extends HumanPlayer {
         updateHint();
         // Then checks if there's only one card for each type of cards that no
         // one still owns. If yes, that card is part of the solution
-        final ListMultimap<TypeOfCard, Card> uknownCards = ArrayListMultimap.create();
+        final ListMultimap<CardType, Card> uknownCards = ArrayListMultimap.create();
         this.getNotes().getX().entrySet().stream().filter(entry -> entry.getValue().equals(false)).forEach(entry -> {
             uknownCards.put(entry.getKey().getCardType(), entry.getKey());
         });
-        for (final TypeOfCard typeOfCard : uknownCards.keySet()) {
+        for (final CardType typeOfCard : uknownCards.keySet()) {
             final Card solutionCard = uknownCards.get(typeOfCard).get(0);
             if (uknownCards.get(typeOfCard).size() == 1
                     && this.decks.row(solutionCard).containsValue(HoldingStatus.MAYBE)) {
@@ -268,5 +268,11 @@ public class AIPlayer extends HumanPlayer {
             }
         });
         this.setNotes(hints, "");
+    }
+
+    @Override
+    public String toString() {
+        return "AIPlayer [" + super.toString() + ", unknownClues=" + unknownClues + ", decks=" + decks + ", solution="
+                + solution + "]";
     }
 }

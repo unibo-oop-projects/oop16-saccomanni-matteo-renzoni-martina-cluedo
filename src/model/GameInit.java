@@ -6,10 +6,11 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import java.util.Random;
 import java.util.Set;
 import java.util.stream.Collectors;
+
+import com.google.common.base.Preconditions;
 
 import model.board.Board;
 import model.board.BoardFactory;
@@ -23,7 +24,7 @@ import model.player.HumanPlayer;
 import utilities.enumerations.BoardType;
 import utilities.enumerations.CharacterCard;
 import utilities.enumerations.RoomCard;
-import utilities.enumerations.TypeOfPlayer;
+import utilities.enumerations.PlayerType;
 import utilities.enumerations.WeaponCard;
 
 /**
@@ -55,53 +56,51 @@ public final class GameInit {
      * Setups everything in order to start a new game.
      * 
      * @param players
-     *            a map containing the list of players (each player represents a
-     *            character) and the type of player (if it's controlled by a
-     *            human or by an AI)
+     *            a map of characters (each player is represented by a
+     *            character) and the type of player ( human or AI)
      * @return a model already initialized
      * @throws IOException
      *             when can't load the board initialization file
      */
-    public Model initGame(final Map<CharacterCard, TypeOfPlayer> players) throws IOException {
+    public Model initGame(final Map<CharacterCard, PlayerType> players) throws IOException {
+        Preconditions.checkNotNull(players);
         if (this.alreadyInitialized) {
-            throw new IllegalStateException("IllegalStateException: game already initialized!");
+            throw new IllegalStateException("Game already initialized");
         }
-        Objects.requireNonNull(players);
         if (players.size() < MIN_PLAYERS || players.size() > MAX_PLAYERS) {
-            throw new IllegalArgumentException("IllegalArgumentException: player number must be between 3 and 6");
+            throw new IllegalArgumentException("Player number must be between 3 and 6");
         }
         this.alreadyInitialized = true;
 
         // Board initialization
-        final Board gameBoard = new BoardFactory().createBoard(BoardType.DEFAULT_BOARD);
+        final Board gameBoard = new BoardFactory(BoardType.DEFAULT_BOARD).createBoard();
 
         // Solution initialization
         final List<CharacterCard> characters = CharacterCard.getCharacterCards();
-        Collections.shuffle(characters);
         final List<WeaponCard> weapons = WeaponCard.getWeaponCards();
-        Collections.shuffle(weapons);
         final List<RoomCard> rooms = RoomCard.getRoomCards();
-        Collections.shuffle(rooms);
-        final Solution gameSolution = new SolutionImpl(characters.get(0), weapons.get(0), rooms.get(0));
+        final Solution gameSolution = new SolutionImpl(characters.get(rand.nextInt(characters.size())),
+                weapons.get(rand.nextInt(weapons.size())), rooms.get(rand.nextInt(rooms.size())));
 
         // Player initialization
         final List<Player> gamePlayers = new ArrayList<>();
         final List<Card> allCards = Card.getAllCards();
+        Collections.shuffle(allCards);
         final int cardsPerPlayer = allCards.size() / players.size();
         final int commonCardsNum = allCards.size() % players.size();
         final Set<Card> commonCards = new HashSet<>();
         for (int i = 0; i < commonCardsNum; i++) {
             commonCards.add(allCards.remove(0));
         }
-        players.forEach((k, v) -> {
+        players.forEach((character, typeOfPlayer) -> {
             final Set<Card> playerCards = new HashSet<>(allCards.subList(0, cardsPerPlayer));
             allCards.removeAll(playerCards);
-            gameBoard.getHallwayCells();
-            if (v.equals(TypeOfPlayer.HUMAN)) {
-                gamePlayers.add(new HumanPlayer(k, v, startPosition(gameBoard), playerCards, commonCards));
+            if (typeOfPlayer.equals(PlayerType.HUMAN)) {
+                gamePlayers.add(
+                        new HumanPlayer(character, typeOfPlayer, startPosition(gameBoard), playerCards, commonCards));
             } else {
-                gamePlayers
-                        .add(new AIPlayer(k, v, startPosition(gameBoard), playerCards, commonCards, players.keySet()));
+                gamePlayers.add(new AIPlayer(character, typeOfPlayer, startPosition(gameBoard), playerCards,
+                        commonCards, players.keySet()));
             }
         });
 
@@ -119,6 +118,7 @@ public final class GameInit {
      * @return a model already initialized
      */
     public Model loadGame(final ModelMemento memento) {
+        Preconditions.checkNotNull(memento);
         final Model model = new ModelImpl(memento.getGameBoard(), memento.getPlayers(), memento.getSolution(),
                 memento.getCurrentPlayer());
         AIManager.getInstance().init(model);

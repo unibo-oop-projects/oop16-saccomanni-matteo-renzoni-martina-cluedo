@@ -8,11 +8,10 @@ import utilities.enumerations.RoomCard;
 import utilities.enumerations.WeaponCard;
 
 /**
- * This interface represents a solution: a triple composed of 1 CharacterCard, 1
- * RoomCard, 1 WeaponCard.
+ * This interface represents a solution: a triple of cards composed of 1
+ * CharacterCard, 1 RoomCard, 1 WeaponCard.
  */
 public interface Solution extends Serializable {
-
     /**
      * Returns the character card.
      * 
