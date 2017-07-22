@@ -11,6 +11,7 @@ import model.cards.Solution;
 import model.player.Player;
 import utilities.Pair;
 import utilities.enumerations.Room;
+import utilities.enumerations.RoomCard;
 
 /**
  * Model interface in MVC pattern. It contains the main methods of the logic of
@@ -58,14 +59,14 @@ public interface Model {
      * Moves the player into the desired room. If the player can't reach it, he
      * will be placed in the nearest cell on the board he could reach.
      * 
-     * @param destinationRoom
+     * @param room
      *            the room where the player want to reach
      * @param steps
      *            the number of steps the player can do from his current
      *            position
      * @return the new position of the player
      */
-    Position movePlayer(Room destinationRoom, int steps);
+    Position movePlayer(RoomCard room, int steps);
 
     /**
      * Checks a suspect. If one of the other players have one of the cards
