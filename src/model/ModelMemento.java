@@ -11,7 +11,7 @@ import model.player.Player;
  * Captures and externalize a partial snapshot of a Model's subclass internal
  * state, so that the subclass can be serialized or loaded from a file.
  */
-public class ModelMemento implements Serializable {
+public final class ModelMemento implements Serializable {
 
     private static final long serialVersionUID = 8739632931438392614L;
 

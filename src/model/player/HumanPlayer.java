@@ -5,22 +5,22 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 import java.util.Set;
 
 import com.google.common.collect.HashMultimap;
 import com.google.common.collect.ImmutableSet;
 import com.google.common.collect.Iterables;
 import com.google.common.collect.Sets;
+import com.google.common.base.Optional;
 import com.google.common.base.Preconditions;
 
-import model.GameInit;
 import model.board.Cell;
 import model.cards.Card;
 import model.cards.Solution;
 import utilities.Pair;
 import utilities.enumerations.CharacterCard;
-import utilities.enumerations.TypeOfPlayer;
+import utilities.enumerations.RoomCard;
+import utilities.enumerations.PlayerType;
 
 /**
  * The implementation of Player interface. This class represents a Human player.
@@ -30,12 +30,13 @@ public class HumanPlayer implements Player {
     private static final long serialVersionUID = 4720872327788276724L;
 
     private final CharacterCard name;
-    private final TypeOfPlayer type;
+    private final PlayerType type;
     private Cell position;
     private final ImmutableSet<Card> cards;
     private final Set<Card> commonCards;
     private final Map<Card, Boolean> hints;
     private String notes;
+    private Optional<RoomCard> lastSuspectRoom;
     private final List<String> history;
     private boolean outOfGame;
 
@@ -55,7 +56,7 @@ public class HumanPlayer implements Player {
      * @param commonCards
      *            cards known to all players
      */
-    public HumanPlayer(final CharacterCard name, final TypeOfPlayer type, final Cell initialPosition,
+    public HumanPlayer(final CharacterCard name, final PlayerType type, final Cell initialPosition,
             final Set<Card> cards, final Set<Card> commonCards) {
         this.name = name;
         this.type = type;
@@ -64,9 +65,10 @@ public class HumanPlayer implements Player {
         this.commonCards = Sets.newHashSet(commonCards);
         this.notes = "";
         this.history = new ArrayList<>();
+        this.lastSuspectRoom = Optional.absent();
 
         this.hints = new HashMap<>();
-        final List<Card> allCards = GameInit.getAllCards();
+        final List<Card> allCards = Card.getAllCards();
         allCards.forEach(c -> this.hints.put(c, false));
         this.cards.forEach(c -> this.hints.put(c, true));
         this.commonCards.forEach(c -> this.hints.put(c, true));
@@ -81,7 +83,7 @@ public class HumanPlayer implements Player {
     }
 
     @Override
-    public TypeOfPlayer getType() {
+    public PlayerType getType() {
         return this.type;
     }
 
@@ -98,13 +100,23 @@ public class HumanPlayer implements Player {
     }
 
     @Override
-    public Cell getPosition() {
+    public Cell getCell() {
         return this.position;
     }
 
     @Override
-    public void setPosition(final Cell newPosition) {
+    public void setCell(final Cell newPosition) {
         this.position = newPosition;
+    }
+
+    @Override
+    public boolean canSuspect() {
+        return !this.getCell().getRoom().equals(this.lastSuspectRoom) && this.getCell().getRoom().isPresent();
+    }
+
+    @Override
+    public void setLastSuspectRoom(final RoomCard room) {
+        this.lastSuspectRoom = Optional.of(room);
     }
 
     @Override
@@ -155,6 +167,37 @@ public class HumanPlayer implements Player {
             this.shownCards.put(opponent.getName(), Iterables.getLast(availableCards));
             return Optional.of(Iterables.getLast(availableCards));
         }
-        return Optional.empty();
+        return Optional.absent();
+    }
+
+    @Override
+    public int hashCode() {
+        final int prime = 31;
+        int result = 1;
+        result = prime * result + ((name == null) ? 0 : name.hashCode());
+        return result;
+    }
+
+    @Override
+    public boolean equals(final Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null) {
+            return false;
+        }
+        if (getClass() != obj.getClass()) {
+            return false;
+        }
+        final HumanPlayer other = (HumanPlayer) obj;
+        return name == other.name;
+    }
+
+    @Override
+    public String toString() {
+        return "HumanPlayer [name=" + name + ", type=" + type + ", position=" + position + ", cards=" + cards
+                + ", commonCards=" + commonCards + ", hints=" + hints + ", notes=" + notes + ", lastSuspectRoom="
+                + lastSuspectRoom + ", history=" + history + ", outOfGame=" + outOfGame + ", shownCards=" + shownCards
+                + "]";
     }
 }

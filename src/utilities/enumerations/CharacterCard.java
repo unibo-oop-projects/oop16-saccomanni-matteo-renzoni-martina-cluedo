@@ -52,14 +52,14 @@ public enum CharacterCard implements Card {
     }
 
     @Override
-    public TypeOfCard getCardType() {
-        return TypeOfCard.CHARACTER;
+    public CardType getCardType() {
+        return CardType.CHARACTER;
     }
 
     /**
-     * Returns all the character cards.
+     * Returns all character cards.
      * 
-     * @return a list of the character cards.
+     * @return a list of character cards
      */
     public static List<CharacterCard> getCharacterCards() {
         return Arrays.asList(CharacterCard.values());

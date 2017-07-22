@@ -1,7 +1,10 @@
 package model.board;
 
+import com.google.common.base.Optional;
+import com.google.common.base.Preconditions;
+
 import utilities.enumerations.CellType;
-import utilities.enumerations.Room;
+import utilities.enumerations.RoomCard;
 
 /**
  * The implementation of the interface Cell.
@@ -10,8 +13,8 @@ public class SimpleCell implements Cell {
 
     private static final long serialVersionUID = 8633241883126089505L;
     private final Position coords;
-    private final Room room;
-    private boolean occupaied;
+    private final Optional<RoomCard> room;
+    private boolean occupied;
 
     /**
      * Creates an instance of SimpleCell.
@@ -21,10 +24,12 @@ public class SimpleCell implements Cell {
      * @param room
      *            the room the cell belongs to
      */
-    public SimpleCell(final Position coords, final Room room) {
+    public SimpleCell(final Position coords, final Optional<RoomCard> room) {
+        Preconditions.checkNotNull(coords);
+        Preconditions.checkNotNull(room);
         this.coords = coords;
         this.room = room;
-        this.occupaied = false;
+        this.occupied = false;
     }
 
     @Override
@@ -33,13 +38,13 @@ public class SimpleCell implements Cell {
     }
 
     @Override
-    public Room getRoom() {
+    public Optional<RoomCard> getRoom() {
         return this.room;
     }
 
     @Override
     public boolean isOccupied() {
-        return this.occupaied;
+        return this.occupied;
     }
 
     @Override
@@ -49,11 +54,46 @@ public class SimpleCell implements Cell {
 
     @Override
     public void setOccupied() {
-        this.occupaied = true;
+        this.occupied = true;
     }
 
     @Override
     public void setFree() {
-        this.occupaied = false;
+        this.occupied = false;
+    }
+
+    @Override
+    public int hashCode() {
+        final int prime = 31;
+        int result = 1;
+        result = prime * result + ((coords == null) ? 0 : coords.hashCode());
+        return result;
+    }
+
+    @Override
+    public boolean equals(final Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null) {
+            return false;
+        }
+        if (getClass() != obj.getClass()) {
+            return false;
+        }
+        final SimpleCell other = (SimpleCell) obj;
+        if (coords == null) {
+            if (other.coords != null) {
+                return false;
+            }
+        } else if (!coords.equals(other.coords)) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public String toString() {
+        return "SimpleCell [coords=" + coords + ", room=" + room.orNull() + ", occupied=" + occupied + "]";
     }
 }

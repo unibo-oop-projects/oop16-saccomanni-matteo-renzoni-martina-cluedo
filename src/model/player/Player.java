@@ -3,15 +3,17 @@ package model.player;
 import java.io.Serializable;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 import java.util.Set;
+
+import com.google.common.base.Optional;
 
 import model.board.Cell;
 import model.cards.Card;
 import model.cards.Solution;
 import utilities.Pair;
 import utilities.enumerations.CharacterCard;
-import utilities.enumerations.TypeOfPlayer;
+import utilities.enumerations.RoomCard;
+import utilities.enumerations.PlayerType;
 
 /**
  * This interface represents a player of the game.
@@ -30,7 +32,7 @@ public interface Player extends Serializable {
      * 
      * @return the type of player
      */
-    TypeOfPlayer getType();
+    PlayerType getType();
 
     /**
      * Returns the cards of the player.
@@ -49,19 +51,34 @@ public interface Player extends Serializable {
     void addPlayerCards(Player player);
 
     /**
-     * Returns the current position of the player on the board.
+     * Returns the current cell of the player on the board.
      * 
-     * @return the current position of the player
+     * @return the current cell of the player
      */
-    Cell getPosition();
+    Cell getCell();
 
     /**
-     * Changes player position.
+     * Changes player cell.
      * 
      * @param newPosition
-     *            the new player position.
+     *            the new player cell.
      */
-    void setPosition(Cell newPosition);
+    void setCell(Cell newPosition);
+
+    /**
+     * Returns true if the player can formulate a suspicion.
+     * 
+     * @return true if the player can formulate a suspicion
+     */
+    boolean canSuspect();
+
+    /**
+     * Sets the room where the player has formulated the last suspicion.
+     * 
+     * @param room
+     *            the room where of player last suspicion
+     */
+    void setLastSuspectRoom(RoomCard room);
 
     /**
      * Returns a pair containing the player annotations (the map containing the

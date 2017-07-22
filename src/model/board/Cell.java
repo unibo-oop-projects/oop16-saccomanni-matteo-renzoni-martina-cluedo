@@ -2,8 +2,10 @@ package model.board;
 
 import java.io.Serializable;
 
+import com.google.common.base.Optional;
+
 import utilities.enumerations.CellType;
-import utilities.enumerations.Room;
+import utilities.enumerations.RoomCard;
 
 /**
  * This interface represents a cell of the game board.
@@ -22,7 +24,7 @@ public interface Cell extends Serializable {
      * 
      * @return the room the cell belongs to
      */
-    Room getRoom();
+    Optional<RoomCard> getRoom();
 
     /**
      * Returns the type of the cell.

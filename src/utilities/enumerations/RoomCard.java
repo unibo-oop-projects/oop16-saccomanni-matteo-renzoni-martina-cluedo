@@ -67,14 +67,14 @@ public enum RoomCard implements Card {
     }
 
     @Override
-    public TypeOfCard getCardType() {
-        return TypeOfCard.ROOM;
+    public CardType getCardType() {
+        return CardType.ROOM;
     }
 
     /**
-     * Returns all the room cards.
+     * Returns all room cards.
      * 
-     * @return a list of the room cards.
+     * @return a list of room cards.
      */
     public static List<RoomCard> getRoomCards() {
         return Arrays.asList(RoomCard.values());
