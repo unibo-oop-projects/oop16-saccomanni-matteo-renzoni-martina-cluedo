@@ -2,9 +2,8 @@ package application;
 
 import java.util.Map;
 import utilities.enumerations.CharacterCard;
-import utilities.enumerations.Room;
+import utilities.enumerations.PlayerType;
 import utilities.enumerations.RoomCard;
-import utilities.enumerations.TypeOfPlayer;
 import utilities.enumerations.WeaponCard;
 
 /**
@@ -20,7 +19,7 @@ public interface ViewObserver {
              * @param dado
              *          how many cells you can do.
              */
-            void chooseRoom(Room selectedRoom, int dado);
+            void chooseRoom(RoomCard selectedRoom, int dado);
             /**
              * Quit game.
              */
@@ -75,10 +74,10 @@ public interface ViewObserver {
 
             /**
              * Start a new game.
-             * @param l
+             * @param m
              *          the list of player selected from the view.
              */
-            void startClick(Map<CharacterCard, TypeOfPlayer> m);
+            void startClick(Map<CharacterCard, PlayerType> m);
 
             /**
              * Resume a game.
@@ -100,6 +99,7 @@ public interface ViewObserver {
              *          the selected room.
              */
             void resumeSelectedClick(String roomname);
+
 
 
 }

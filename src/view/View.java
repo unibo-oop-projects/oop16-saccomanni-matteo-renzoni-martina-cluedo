@@ -3,7 +3,7 @@ package view;
 import java.util.List;
 import java.util.Set;
 import model.player.Player;
-import utilities.enumerations.Room;
+import utilities.enumerations.RoomCard;
 /**
  * 
  * View Interface.
@@ -57,7 +57,7 @@ public interface View {
      * @param d
      *          dice result.
      */
-    void showReachableRooms(Set<Room> r, int d);
+    void showReachableRooms(Set<RoomCard> r, int d);
     /**
      * Change position of a player if it move.
      * @param player
@@ -76,6 +76,7 @@ public interface View {
      *          default args
      */
     void init(String[] args);
+
 
 
 }

@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.Set;
 import javafx.application.Application;
 import model.player.Player;
-import utilities.enumerations.Room;
+import utilities.enumerations.RoomCard;
 
 /**
  * Class which implements the View Interface. 
@@ -60,17 +60,18 @@ public class ViewImpl implements View {
     }
 
     @Override
-    public void showReachableRooms(final Set<Room> r, final int d) {
-        // TODO Auto-generated method stub
-    }
-
-    @Override
     public void updatePlayerPosition(final Player player) {
         // TODO Auto-generated method stub
     }
 
     @Override
     public void showSavedGame(final List<String> savedgame) {
+        // TODO Auto-generated method stub
+    }
+
+
+    @Override
+    public void showReachableRooms(Set<RoomCard> r, int d) {
         // TODO Auto-generated method stub
     }
 
