@@ -2,6 +2,7 @@ package application;
 
 import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
+import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -10,6 +11,9 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.OutputStream;
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import com.google.common.base.Optional;
@@ -38,14 +42,14 @@ public final class Controller implements ViewObserver {
     private ModelMemento meme;
     private boolean vittoria = false;
     private View view;
+    private int checkPermission = 0;
 
     /**
      * Constructor.
      */
     private Controller() {
         this.view = new ViewImpl();
-        this.meme = null; // DEVE ESSERE INIZIALIZZATO
-
+        this.view.setObserver(this);
         // PlayMusic.getInstance().play("./res/sounds/song3.wav", true);
     }
 
@@ -68,6 +72,30 @@ public final class Controller implements ViewObserver {
         view.init(args);
     }
 
+    /**
+     * Method which returns all the games saved.
+     * 
+     * @return the list of the games saved.
+     */
+    List savedGameList() {
+        File dir = new File("C:/Users/Marti/Desktop/salvataggi");
+        String[] list = dir.list();
+        System.out.println("quanti file? " + list.length);
+        Arrays.sort(list);
+        return Arrays.asList(list);
+    }
+
+    public void switchScene(String nome) {
+        if (nome == "UPLOADGAMESCENE") {
+            if (savedGameList() != null) {
+                this.view.switchStage(nome, savedGameList());
+            } else {
+                view.drawNotification("There aren't game to upload, create a new one! Click 'NEW GAME'!"); // cancel.
+            }
+        } else
+            this.view.switchStage(nome);
+    }
+
     @Override
     public void startClick(final Map<CharacterCard, PlayerType> m) {
         this.newGame(m);
@@ -82,26 +110,31 @@ public final class Controller implements ViewObserver {
     public void newGame(final Map<CharacterCard, PlayerType> m) {
         try {
             model = GameInit.getInstance().initGame(m);
-            this.playGame();
         } catch (IOException e) {
-            // TODO Auto-generated catch block
             e.printStackTrace();
         }
+        view.drawNotification("It's " + model.getCurrentPlayer().getName() + " turn!");
+        this.view.switchStage("BOARDSCENE", model.getPlayers());
+        this.playGame();
     }
 
     @Override
     public void quit() {
         stopMusic();
-        System.exit(0); // si chiude l'applicazione
+        System.exit(0);
     }
 
     @Override
     public void saveClick() {
         try {
-            OutputStream file = new FileOutputStream("Cluedo_" + Instant.now()); // nome
-                                                                                 // fittizzio
-                                                                                 // alla
-                                                                                 // partita
+            String nameFile = "Cluedo_" + Instant.now();
+            nameFile = nameFile.trim();
+            nameFile = nameFile.replace(':', '-');
+            nameFile = nameFile.substring(0, nameFile.lastIndexOf("."));
+            nameFile = "C:/Users/Marti/Desktop/salvataggi/" + nameFile; // esempio..
+                                                                        // DA
+                                                                        // RIVEDERE.
+            OutputStream file = new FileOutputStream("Cluedo_" + Instant.now());
             OutputStream bstream = new BufferedOutputStream(file);
             ObjectOutputStream ostream = new ObjectOutputStream(bstream);
             ostream.writeObject(CareMementoTaker.getInstance().getMemento());
@@ -113,135 +146,124 @@ public final class Controller implements ViewObserver {
 
     @Override
     public void endTurnClick() {
-        // salvataggio del tacquino
         model.getCurrentPlayer().setNotes(null, null); // view.getNotes());
         // DEVO FARE UN METODO CHE PRENDERA' COME PARAMETRO CERTE COSE DAL
         // TACQUINO DELLA VIEW. PASSATE ATTRAVERSO GETNOTES.
-        model.nextTurn();
-        view.setCurrentPlayer(model.getCurrentPlayer());
-        view.drawNotification("tocca a " + model.getCurrentPlayer().getName().toString());
-
-        playGame();
+        try {
+            model.nextTurn();
+            view.setCurrentPlayer(model.getCurrentPlayer());
+            view.drawNotification("It's " + model.getCurrentPlayer().getName().toString() + "turn!");
+            playGame();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     @Override
     public void accuseClick(final RoomCard stanza, final WeaponCard arma, final CharacterCard personaggio) {
-        view.disableAccuse();
-        view.disableGuess();
+        if (checkPermission == 1) {
 
-        String str = "";
-        boolean win = model.checkSolution(new SolutionImpl(personaggio, arma, stanza));
-        if (win) {
-            vittoria = true;
-            str = "Accusa : vittoria del giocatore" + model.getCurrentPlayer().getName().toString() + " Con le carte: "
-                    + stanza + " " + arma + " " + personaggio;
-            PlayMusic.getInstance().play("./res/sounds/win.wav", false);
-            for (Player p : model.getPlayers()) { // questo ciclo li scorre, non
-                                                  // serve che nel metodo
-                                                  // addHistoryEvent gli passo
-                                                  // il player
-                p.addHistoryEvent(str);
+            String str = "";
+            boolean win = model.checkSolution(new SolutionImpl(personaggio, arma, stanza));
+            if (win) {
+                vittoria = true;
+                str = "Accusa : vittoria del giocatore" + model.getCurrentPlayer().getName().toString()
+                        + " Con le carte: " + stanza + " " + arma + " " + personaggio;
+                PlayMusic.getInstance().play("./res/sounds/win.wav", false);
+                for (Player p : model.getPlayers()) {
+                    p.addHistoryEvent(str);
+                }
+
+                view.refreshHistoryCurrentPlayer(str); // model.getCurrentPlayer().getHistory()
+                // aggiunge tutta la storia? sennò ci vuole il metodo del model
+                // che
+                // passa tutta la storia
+
+                view.drawNotification(str); // mostro la carta scoperta
+            } else {
+                str = "Accusa non vinta del  giocatore " + model.getCurrentPlayer().getName().toString()
+                        + " Con le carte: " + stanza + " " + arma + " " + personaggio;
+                for (Player p : model.getPlayers()) {
+                    p.addHistoryEvent(str); // forse utile? //get history torna
+                                            // tutta la storia in lista
+
+                }
+                view.refreshHistoryCurrentPlayer(str); // model.getCurrentPlayer().getHistory()
+                                                       // gli mettiamo tutta la
+                                                       // storia in totale
+
+                model.removePlayer(model.getCurrentPlayer());
+                PlayMusic.getInstance().play("./res/sounds/lose.wav", false);
 
             }
 
-            view.refreshHistoryCurrentPlayer(str); // CONTROLLA BENE COSA CI
-                                                   // ENTRA.. NON SONO SICURA!
-            // aggiunge tutta la storia? sennò ci vuole il metodo del model che
-            // passa tutta la storia
+            checkPermission = 0;
 
-            view.drawNotification(str); // mostro la carta scoperta
+            if (win) {
+                gameFinished();
+            }
         } else {
-            str = "Accusa non vinta del  giocatore " + model.getCurrentPlayer().getName().toString() + " Con le carte: "
-                    + stanza + " " + arma + " " + personaggio;
-            for (Player p : model.getPlayers()) {
-                p.addHistoryEvent(str); // forse utile? //get history torna
-                                        // tutta la storia in lista
-
-            }
-            view.refreshHistoryCurrentPlayer(str); // gli mettiamo tutta la
-                                                   // storia in totale
-
-            /*
-             * view.showNotes("accuse : vittoria del giocatore" +
-             * model.getCurrentPlayer().getName().toString() ); //mostro la
-             * carta scoperta //aggiorno anche la storia perchèp ho appena fatto
-             * una guess model.updateHistory("accuse : vittoria del giocatore" +
-             * model.getCurrentPlayer().getName().toString() );
-             */
-            // COSA SUCCEDE QUANDO UN GIOCATORE ACCUSA E NON INDOVINA?????
-
-            model.removePlayer(model.getCurrentPlayer()); // --> GESTIONE DELLE
-                                                          // CARTE INTERNA A
-                                                          // QUESTA
-            // --> FARE IN MODO CHE ADESSO CHIAMANDO IL CURRRENT PLAYER SI
-            // OTTENGA NULL CON OPTIONAL
-            // --> FATEGLI FINIRE COMUNQUE IL TURNO
-            PlayMusic.getInstance().play("./res/sounds/lose.wav", false);
-
-        }
-
-        if (win) {
-            gameFinished();
+            view.drawNotification("You can't accuse now!");
         }
     }
 
     @Override
     public void guessClick(final RoomCard stanza, final WeaponCard arma, final CharacterCard personaggio) {
-        view.disableAccuse();
-        view.disableGuess();
+        if (checkPermission == 1) {
 
-        String str = "";
-        Optional<utilities.Pair<Player, Card>> sol = model.disproveSuspect(new SolutionImpl(personaggio, arma, stanza));
-        if (sol.isPresent()) {
+            String str = "";
+            Optional<utilities.Pair<Player, Card>> sol = model
+                    .disproveSuspect(new SolutionImpl(personaggio, arma, stanza));
+            if (sol.isPresent()) {
 
-            str = "guess : scoperta la carta" + sol.get().getY().getCardType().toString(); // CONTROLLA!
-            view.drawNotification(str); // mostro la carta scoperta
+                str = "guess : scoperta la carta" + sol.get().getY().getCardType().toString(); // CONTROLLA!
+                view.drawNotification(str); // mostro la carta scoperta
 
-            Player p = model.getCurrentPlayer();
-            // aggiorno anche la storia perchè ho appena fatto una guess
-            p.addHistoryEvent(str + "appartenente al giocatore " + sol.get().getX().getName().toString());
-            // sugli optional per prendere la card devi fare una get() e ottieni
-            // la card,
-            // poi ci applichi i metodi della card
-            view.refreshHistoryCurrentPlayer(
-                    str + "appartenente al giocatore " + sol.get().getX().getName().toString());
+                // aggiorno anche la storia perchè ho appena fatto una guess
+                model.getCurrentPlayer()
+                        .addHistoryEvent(str + "appartenente al giocatore " + sol.get().getX().getName().toString());
 
-            Player show = sol.get().getX();
-            // il giocatore che mi ha mostrato la carta:
-            show.addHistoryEvent("guessClick : al giocatore " + model.getCurrentPlayer() + "è stata mostrata la carta "
-                    + sol.get().getY().toString());
-            // sugli optional per prendere la card devi fare una get() e ottieni
-            // la card,
-            // poi ci applichi i metodi della card
+                view.refreshHistoryCurrentPlayer(
+                        str + "appartenente al giocatore " + sol.get().getX().getName().toString());
 
-            for (Player ps : model.getPlayers()) {
-                if (ps != model.getCurrentPlayer() && ps != sol.get().getX()) {
-                    ps.addHistoryEvent("guess : il giocatore " + model.getCurrentPlayer().getName().toString()
-                            + " ha fatto una  ipotesi  Con le carte: " + stanza + " " + arma + " " + personaggio
-                            + " al giocatore " + sol.get().getX().getName().toString()); // forse
-                                                                                         // utile?
+                // il giocatore che mi ha mostrato la carta:
+                sol.get().getX().addHistoryEvent("guessClick : al giocatore " + model.getCurrentPlayer()
+                        + "è stata mostrata la carta " + sol.get().getY().toString());
+
+                for (Player p : model.getPlayers()) {
+                    if (p != model.getCurrentPlayer() && p != sol.get().getX()) {
+                        p.addHistoryEvent("guess : il giocatore " + model.getCurrentPlayer().getName().toString()
+                                + " ha fatto una  ipotesi  Con le carte: " + stanza + " " + arma + " " + personaggio
+                                + " al giocatore " + sol.get().getX().getName().toString()); // forse
+                                                                                             // utile?
+                    }
+
+                    // DEVO RIPASSARE GLI UTENTI PER AGGIORNARE IL TACQUINO -->
+                    // PER L'IA DIFFERENTE!!
+                    // dovrò passargli qualcosa come parametro che le faccia
+                    // capire qualcosa di logica del gioco.
                 }
 
-                // DEVO RIPASSARE GLI UTENTI PER AGGIORNARE IL TACQUINO --> PER
-                // L'IA DIFFERENTE!!
-                // dovrò passargli qualcosa come parametro che le faccia capire
-                // qualcosa di logica del gioco.
             }
-
-        }
-        // la storia va aggiornata da tutti durante tutti i turni. TUTTO.
-        // l'IA aggiorna "da sola" anche mentre giocano gli altri.
-        else {
-            // non si è ottenuta alcuna carta
-            view.drawNotification("nessuna carta ottenuta"); // mostro la carta
-                                                             // scoperta
-            // aggiorno anche la storia perchèp ho appena fatto una guess
-            str = "guess : Nessuna risposta ottenuta per il giocatore " + model.getCurrentPlayer().getName().toString()
-                    + " ha fatto una  ipotesi  Con le carte: " + stanza + " " + arma + " " + personaggio;
-            for (Player p : model.getPlayers()) {
-                p.addHistoryEvent(str);
+            // la storia va aggiornata da tutti durante tutti i turni. TUTTO.
+            // l'IA aggiorna "da sola" anche mentre giocano gli altri.
+            else {
+                // non si è ottenuta alcuna carta
+                view.drawNotification("nessuna carta ottenuta"); // mostro la
+                                                                 // carta
+                                                                 // scoperta
+                // aggiorno anche la storia perchèp ho appena fatto una guess
+                str = "guess : Nessuna risposta ottenuta per il giocatore "
+                        + model.getCurrentPlayer().getName().toString() + " ha fatto una  ipotesi  Con le carte: "
+                        + stanza + " " + arma + " " + personaggio;
+                for (Player p : model.getPlayers()) {
+                    p.addHistoryEvent(str);
+                }
+                view.refreshHistoryCurrentPlayer(str);
             }
-            view.refreshHistoryCurrentPlayer(str);
+            checkPermission = 0;
+        } else {
+            view.drawNotification("You can't try to guess now!");
         }
     }
 
@@ -263,28 +285,23 @@ public final class Controller implements ViewObserver {
 
     }
 
-    // NON VA IN VIEW OBSERVER? PERCHE'? CONTROLLA!
+    /**
+     * Manage the closing with or without the savege.
+     */
     public void gameFinished() {
-        if (!vittoria)
-            view.showExitSave(); // se preme salva, va su saveClick, se preme
-                                 // no,va su quit
-
+        if (!vittoria) {
+            view.showExitSave();
+        }
     }
 
     private void playGame() {
-        view.enableButtonsGuessAccused();
         int dado;
         Player pAttual;
-        pAttual = model.getCurrentPlayer(); // mi restituisce il giocatore a cui
-                                            // tocca successivo (ha detto che se
-                                            // è opzionale va il .get();)
+        checkPermission = 1;
 
         if (!vittoria) {
-
+            pAttual = model.getCurrentPlayer();
             dado = model.rollDices();
-            view.drawNotification("DADO LANCIATO:  hai fatto " + dado);
-            // così però lo fa di default è da mettere in un'altro metodo
-            // rollDice, se il giocatore può anche non muoversi!
             Set<RoomCard> stanze = model.getReachableRooms(dado);
             if (pAttual.getType() == PlayerType.AI) {
 
@@ -310,36 +327,21 @@ public final class Controller implements ViewObserver {
 
                 // ALTRI METODI CHE RIGUARDANO L'IA --> li scrivo qui
 
-            } else { // seguo con i metodi dell'umano.
-                view.showReachableRooms(stanze, dado); // di default --> opzione
-                                                       // anche di rimanere
-                                                       // fermo!!!!!!!!!!!!!!!!
-
-                /*
-                 * NELLA VIEW A UN CERTO PUNTO, UNA VOLTA SELEZIONATA LA STANZA
-                 * CI SARà UN OK-STANZA E NELL'ACTIONPERFORMED DEL CLICK DI QUEL
-                 * BUTTONE DI INVIO DELLA STANZA, CI SARà L'INVOCAZIONE DEL
-                 * METODO chooseRoom(roomCard, dado)
-                 * 
-                 * 
-                 * il codice di questa funzione prosegue quindi nel funzione
-                 * chooseRoom
-                 */
+            } else {
+                view.drawNotification("DADO LANCIATO:  hai fatto " + dado);
+                view.showReachableRooms(stanze, dado);
+                // verranno mostrate le carte a video e si segue su chooseroom,
+                // magari si fa la stessa notifica con tutte e due le cose.
             }
 
         } else {
-
-            // NON DOVREBBE ENTRARE MAI QUI DENTRO PERCHè è IL CASO IN CUI NON
-            // C'è PIù ALCUN GIOCATORE IN PARTITA O QUALCUNO HA VINTO,
-            // FATE UNA DIALOG FINE PARTITA
             view.drawNotification("PARTITA TERMINATA");
             this.gameFinished();
         }
     }
 
-    // CHIEDI A SACCO, ULTIMA COSA CONTROLLER.
     @Override
-    public void chooseRoom(RoomCard selectedRoom, int dado) {
+    public void chooseRoom(final RoomCard selectedRoom, final int dado) {
         // se vuole restare in cucina dice la stessa stanza in cui è!!
 
         Position newPosition = model.movePlayer(selectedRoom, dado);
@@ -349,20 +351,16 @@ public final class Controller implements ViewObserver {
 
     @Override
     public void resume() {
-        //view.showPartiteSalvate(elencopartitesalvate());
-        //VEDERE L'ELENCO IN QUALCHE MODO
+        // NON SERVE PROBABILMENTE
     }
 
     @Override
-    public void resumeSelectedClick(String roomname) {
-        /* CARICARE UNA PARTITA VECCHIA */
+    public void resumeSelectedClick(final String gamename) {
         try {
-            InputStream file2 = new FileInputStream(roomname);
+            InputStream file2 = new FileInputStream(gamename);
             InputStream bstream2 = new BufferedInputStream(file2);
             ObjectInputStream ostream2 = new ObjectInputStream(bstream2);
-            meme = CareMementoTaker.getInstance().getMemento(); // NON SO SE
-                                                                // FUNZIONA
-                                                                // GIUSTO
+            meme = CareMementoTaker.getInstance().getMemento();
 
         } catch (Exception e) {
             e.printStackTrace();
@@ -371,10 +369,7 @@ public final class Controller implements ViewObserver {
 
     @Override
     public void giveUp() {
-        model.removePlayer(model.getCurrentPlayer()); // --> GESTIONE DELLE
-                                                      // CARTE INTERNA A QUESTA
-        // abbiamo già deciso che la distribuzione delle carte del giocatore
-        // uscito la fa il model
+        model.removePlayer(model.getCurrentPlayer());
         endTurnClick();
     }
 }
