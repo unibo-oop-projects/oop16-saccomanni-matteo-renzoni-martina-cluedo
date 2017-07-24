@@ -20,7 +20,7 @@ import model.ModelMemento;
 import model.board.Position;
 import model.cards.Card;
 import model.cards.SolutionImpl;
-import model.player.Player;
+import model.player.PlayerInfo;
 import utilities.enumerations.CharacterCard;
 import utilities.enumerations.PlayerType;
 import utilities.enumerations.RoomCard;
@@ -77,7 +77,7 @@ public final class Controller implements ViewObserver {
      * Method that start a new game.
      * 
      * @param m
-     *            list of players selected fro the view.
+     *            list of players selected from the view.
      */
     public void newGame(final Map<CharacterCard, PlayerType> m) {
         try {
@@ -136,10 +136,11 @@ public final class Controller implements ViewObserver {
             str = "Accusa : vittoria del giocatore" + model.getCurrentPlayer().getName().toString() + " Con le carte: "
                     + stanza + " " + arma + " " + personaggio;
             PlayMusic.getInstance().play("./res/sounds/win.wav", false);
-            for (Player p : model.getPlayers()) { // questo ciclo li scorre, non
-                                                  // serve che nel metodo
-                                                  // addHistoryEvent gli passo
-                                                  // il player
+            for (PlayerInfo p : model.getPlayers()) { // questo ciclo li scorre,
+                                                      // non
+                // serve che nel metodo
+                // addHistoryEvent gli passo
+                // il player
                 p.addHistoryEvent(str);
 
             }
@@ -153,7 +154,7 @@ public final class Controller implements ViewObserver {
         } else {
             str = "Accusa non vinta del  giocatore " + model.getCurrentPlayer().getName().toString() + " Con le carte: "
                     + stanza + " " + arma + " " + personaggio;
-            for (Player p : model.getPlayers()) {
+            for (PlayerInfo p : model.getPlayers()) {
                 p.addHistoryEvent(str); // forse utile? //get history torna
                                         // tutta la storia in lista
 
@@ -191,13 +192,14 @@ public final class Controller implements ViewObserver {
         view.disableGuess();
 
         String str = "";
-        Optional<utilities.Pair<Player, Card>> sol = model.disproveSuspect(new SolutionImpl(personaggio, arma, stanza));
+        Optional<utilities.Pair<PlayerInfo, Card>> sol = model
+                .disproveSuspect(new SolutionImpl(personaggio, arma, stanza));
         if (sol.isPresent()) {
 
             str = "guess : scoperta la carta" + sol.get().getY().getCardType().toString(); // CONTROLLA!
             view.drawNotification(str); // mostro la carta scoperta
 
-            Player p = model.getCurrentPlayer();
+            PlayerInfo p = model.getCurrentPlayer();
             // aggiorno anche la storia perchè ho appena fatto una guess
             p.addHistoryEvent(str + "appartenente al giocatore " + sol.get().getX().getName().toString());
             // sugli optional per prendere la card devi fare una get() e ottieni
@@ -206,7 +208,7 @@ public final class Controller implements ViewObserver {
             view.refreshHistoryCurrentPlayer(
                     str + "appartenente al giocatore " + sol.get().getX().getName().toString());
 
-            Player show = sol.get().getX();
+            PlayerInfo show = sol.get().getX();
             // il giocatore che mi ha mostrato la carta:
             show.addHistoryEvent("guessClick : al giocatore " + model.getCurrentPlayer() + "è stata mostrata la carta "
                     + sol.get().getY().toString());
@@ -214,7 +216,7 @@ public final class Controller implements ViewObserver {
             // la card,
             // poi ci applichi i metodi della card
 
-            for (Player ps : model.getPlayers()) {
+            for (PlayerInfo ps : model.getPlayers()) {
                 if (ps != model.getCurrentPlayer() && ps != sol.get().getX()) {
                     ps.addHistoryEvent("guess : il giocatore " + model.getCurrentPlayer().getName().toString()
                             + " ha fatto una  ipotesi  Con le carte: " + stanza + " " + arma + " " + personaggio
@@ -238,7 +240,7 @@ public final class Controller implements ViewObserver {
             // aggiorno anche la storia perchèp ho appena fatto una guess
             str = "guess : Nessuna risposta ottenuta per il giocatore " + model.getCurrentPlayer().getName().toString()
                     + " ha fatto una  ipotesi  Con le carte: " + stanza + " " + arma + " " + personaggio;
-            for (Player p : model.getPlayers()) {
+            for (PlayerInfo p : model.getPlayers()) {
                 p.addHistoryEvent(str);
             }
             view.refreshHistoryCurrentPlayer(str);
@@ -274,7 +276,7 @@ public final class Controller implements ViewObserver {
     private void playGame() {
         view.enableButtonsGuessAccused();
         int dado;
-        Player pAttual;
+        PlayerInfo pAttual;
         pAttual = model.getCurrentPlayer(); // mi restituisce il giocatore a cui
                                             // tocca successivo (ha detto che se
                                             // è opzionale va il .get();)
@@ -349,8 +351,8 @@ public final class Controller implements ViewObserver {
 
     @Override
     public void resume() {
-        //view.showPartiteSalvate(elencopartitesalvate());
-        //VEDERE L'ELENCO IN QUALCHE MODO
+        // view.showPartiteSalvate(elencopartitesalvate());
+        // VEDERE L'ELENCO IN QUALCHE MODO
     }
 
     @Override

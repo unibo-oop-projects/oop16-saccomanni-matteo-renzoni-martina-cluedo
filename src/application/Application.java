@@ -1,7 +1,8 @@
 package application;
 
 /**
- * Class which contains the main method and represents ther start point of the application.
+ * Class which contains the main method and represents ther start point of the
+ * application.
  *
  */
 public final class Application {
@@ -21,8 +22,10 @@ public final class Application {
 
     /**
      * Main method of the program.
-     * @param args default.
-    */
+     * 
+     * @param args
+     *            default.
+     */
     public static void main(final String[] args) {
         final Application application = new Application();
         application.startApplication(args);

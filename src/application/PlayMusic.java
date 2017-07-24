@@ -1,6 +1,5 @@
 package application;
 
-
 import java.io.File;
 import javax.sound.sampled.AudioInputStream;
 import javax.sound.sampled.AudioSystem;
@@ -8,11 +7,10 @@ import javax.sound.sampled.Clip;
 import sun.audio.AudioPlayer;
 import sun.audio.AudioStream;
 
-
 /**
  * Abstract Class that manage the volume of the music.
  */
-public final  class PlayMusic {
+public final class PlayMusic {
     private static final float MAX = 30;
     private static final float MIN = 0;
     private static final float DEFAULT = 8;
@@ -29,6 +27,7 @@ public final  class PlayMusic {
 
     /**
      * Method that return the only one instance of PlayMusic.
+     * 
      * @return instance of PlayMusic.
      */
     public static PlayMusic getInstance() {
@@ -37,10 +36,11 @@ public final  class PlayMusic {
 
     /**
      * Play the music or the sound using thread.
+     * 
      * @param fileName
-     *          name of the file to play.
+     *            name of the file to play.
      * @param loopBool
-     *          boolean control if it has to play loop.
+     *            boolean control if it has to play loop.
      */
     public void play(final String fileName, final boolean loopBool) {
         final AudioPlayer MGP = AudioPlayer.player;
@@ -68,12 +68,13 @@ public final  class PlayMusic {
     /**
      * Stop music.
      */
-    public  void stop() {
+    public void stop() {
 
     }
 
     /**
      * Min volume of the background music.
+     * 
      * @return min volume
      */
     public float getMinimum() {
@@ -82,6 +83,7 @@ public final  class PlayMusic {
 
     /**
      * Max volume of the background music.
+     * 
      * @return max volume
      */
     public float getMaximum() {
@@ -90,12 +92,14 @@ public final  class PlayMusic {
 
     /**
      * Current volume.
+     * 
      * @return current volume
      */
-    //public  float getCurrent(){}
+    // public float getCurrent(){}
 
     /**
      * Default volume of music.
+     * 
      * @return default volume
      */
     public float getDefault() {
@@ -104,6 +108,7 @@ public final  class PlayMusic {
 
     /**
      * Mute volume of music.
+     * 
      * @return mute volume
      */
     public float getMute() {
@@ -112,10 +117,11 @@ public final  class PlayMusic {
 
     /**
      * Sets the volume of music.
+     * 
      * @param volume
-     *          the volume to set
+     *            the volume to set
      */
-    public  void setVolume(final float volume) {
+    public void setVolume(final float volume) {
 
     }
 }

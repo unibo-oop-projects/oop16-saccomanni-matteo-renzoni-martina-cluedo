@@ -3,7 +3,7 @@ package view;
 import java.util.List;
 import java.util.Set;
 import javafx.application.Application;
-import model.player.Player;
+import model.player.PlayerInfo;
 import utilities.enumerations.RoomCard;
 
 /**
@@ -25,7 +25,7 @@ public class ViewImpl implements View {
     }
 
     @Override
-    public void setCurrentPlayer(final Player player) {
+    public void setCurrentPlayer(final PlayerInfo player) {
         // TODO Auto-generated method stub
     }
 
@@ -60,7 +60,7 @@ public class ViewImpl implements View {
     }
 
     @Override
-    public void updatePlayerPosition(final Player player) {
+    public void updatePlayerPosition(final PlayerInfo player) {
         // TODO Auto-generated method stub
     }
 

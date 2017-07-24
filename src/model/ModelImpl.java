@@ -8,6 +8,7 @@ import java.util.Set;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
 import com.google.common.collect.Iterables;
+import com.google.common.collect.Lists;
 import com.google.common.collect.Sets;
 import com.google.common.base.Optional;
 import com.google.common.base.Preconditions;
@@ -20,6 +21,7 @@ import model.board.TrapDoorCell;
 import model.cards.Card;
 import model.cards.Solution;
 import model.player.Player;
+import model.player.PlayerInfo;
 import utilities.Pair;
 import utilities.enumerations.CellType;
 import utilities.enumerations.RoomCard;
@@ -33,7 +35,9 @@ public class ModelImpl implements Model {
     private final Board gameBoard;
     private final List<Player> players;
     private final Solution solution;
-    private int currentPlayer;
+    private final Set<Card> commonCards;
+    private int curPlayer;
+    private final AIManager aiManager;
     private boolean gameOver;
     private final Random rand;
 
@@ -45,39 +49,48 @@ public class ModelImpl implements Model {
      * 
      * @param gameBoard
      *            the board of the game
-     * @param players
-     *            the players of the game
      * @param solution
      *            the solution of the game
-     * @param firstPlayer
-     *            the player that begins the game
+     * @param players
+     *            the players of the game
+     * @param curPlayer
+     *            the current player index
+     * @param commonCards
+     *            cards known to all players
      */
-    public ModelImpl(final Board gameBoard, final List<Player> players, final Solution solution,
-            final int firstPlayer) {
+    public ModelImpl(final Board gameBoard, final Solution solution, final List<Player> players, final int curPlayer,
+            final Set<Card> commonCards) {
         this.gameBoard = gameBoard;
         this.players = players;
         this.solution = solution;
-        this.currentPlayer = firstPlayer;
+        this.commonCards = commonCards;
+        this.curPlayer = curPlayer;
         this.gameOver = false;
         this.rand = new Random();
+        this.aiManager = new AIManagerImpl(this);
         saveMemento();
     }
 
     @Override
-    public Player getCurrentPlayer() {
+    public PlayerInfo getCurrentPlayer() {
         checkState();
-        return this.players.get(this.currentPlayer);
+        return currentPlayer();
     }
 
     @Override
-    public List<Player> getPlayers() {
-        return ImmutableList.copyOf(Iterables.filter(this.players, p -> !p.isOut()));
+    public List<PlayerInfo> getPlayers() {
+        return ImmutableList.copyOf(allPlayers());
+    }
+
+    @Override
+    public Set<Card> getCommonCards() {
+        return ImmutableSet.copyOf(this.commonCards);
     }
 
     @Override
     public void nextTurn() {
         checkState();
-        this.currentPlayer = (this.currentPlayer + 1) % players.size();
+        this.curPlayer = (this.curPlayer + 1) % players.size();
         if (getCurrentPlayer().isOut()) {
             nextTurn();
         }
@@ -92,22 +105,22 @@ public class ModelImpl implements Model {
 
     @Override
     public Set<RoomCard> getReachableRooms(final int steps) {
-        Cell currentCell = getCurrentPlayer().getCell();
         int remainingSteps = steps;
+        Position currentPosition = currentPlayer().getPosition();
         final Set<RoomCard> reachableRooms = new HashSet<>();
-        if (currentCell.getRoom().isPresent()) {
-            final RoomCard startRoom = currentCell.getRoom().get();
+        if (currentPlayer().getRoom().isPresent()) {
+            final RoomCard startRoom = currentPlayer().getRoom().get();
             reachableRooms.add(startRoom);
             final Optional<TrapDoorCell> trap = this.gameBoard.getTrapDoor(startRoom);
             if (trap.isPresent()) {
                 reachableRooms.add(trap.get().getDestinationRoom());
             }
-            currentCell = this.gameBoard.getDoor(startRoom).getDestination();
+            currentPosition = this.gameBoard.getDoor(startRoom).getDestination().getPosition();
             remainingSteps--;
         }
         for (final RoomCard r : RoomCard.getRoomCards()) {
             final Cell d = this.gameBoard.getDoor(r);
-            if (this.gameBoard.getDistance(currentCell.getPosition(), d.getPosition()) < remainingSteps) {
+            if (this.gameBoard.getDistance(currentPosition, d.getPosition()) < remainingSteps) {
                 reachableRooms.add(r);
             }
         }
@@ -116,8 +129,6 @@ public class ModelImpl implements Model {
 
     @Override
     public Position movePlayer(final RoomCard destinationRoom, final int steps) {
-        final Cell playerCell = getCurrentPlayer().getCell();
-        playerCell.setFree();
         Cell destination;
         if (getReachableRooms(steps).contains(destinationRoom)) {
             destination = this.gameBoard.getRoomCells(destinationRoom).stream()
@@ -125,14 +136,14 @@ public class ModelImpl implements Model {
         } else {
             final Cell destinationDoor = this.gameBoard.getDoor(destinationRoom);
             final Set<Cell> rechableCells;
-            if (playerCell.getRoom().isPresent()) {
+            if (currentPlayer().getRoom().isPresent()) {
                 rechableCells = Sets.filter(this.gameBoard.getHallwayCells(),
                         cell -> !cell.isOccupied() && this.gameBoard.getDistance(destinationDoor.getPosition(),
-                                this.gameBoard.getDoor(playerCell.getRoom().get()).getPosition()) <= steps - 1);
+                                this.gameBoard.getDoor(currentPlayer().getRoom().get()).getPosition()) <= steps - 1);
             } else {
                 rechableCells = Sets.filter(this.gameBoard.getHallwayCells(),
                         cell -> !cell.isOccupied() && this.gameBoard.getDistance(destinationDoor.getPosition(),
-                                playerCell.getPosition()) <= steps);
+                                currentPlayer().getPosition()) <= steps);
             }
             destination = rechableCells.iterator().next();
             int bestDistance = this.gameBoard.getDistance(destination.getPosition(), destinationDoor.getPosition());
@@ -144,22 +155,21 @@ public class ModelImpl implements Model {
                 }
             }
         }
-        getCurrentPlayer().setCell(destination);
-        destination.setOccupied();
+        currentPlayer().setCell(destination);
         return destination.getPosition();
     }
 
     @Override
-    public Optional<Pair<Player, Card>> disproveSuspect(final Solution suspect) {
+    public Optional<Pair<PlayerInfo, Card>> disproveSuspect(final Solution suspect) {
         checkState();
         Preconditions.checkNotNull(suspect);
         Preconditions.checkState(getCurrentPlayer().canSuspect());
-        Preconditions.checkState(suspect.getRoom().equals(getCurrentPlayer().getCell().getRoom().get()));
-        getCurrentPlayer().setLastSuspectRoom(suspect.getRoom());
-        final List<Player> activePlayers = getPlayers();
+        Preconditions.checkState(suspect.getRoom().equals(currentPlayer().getRoom().get()));
+        currentPlayer().setLastSuspectRoom(suspect.getRoom());
+        final List<Player> activePlayers = allPlayers();
         final int startPos = activePlayers.indexOf(getCurrentPlayer());
         for (int i = startPos + 1; i == startPos; i = (i + 1) % activePlayers.size()) {
-            final Optional<Card> result = this.players.get(i).showCard(getCurrentPlayer(), suspect);
+            final Optional<Card> result = this.players.get(i).showCard(currentPlayer(), suspect);
             if (result.isPresent()) {
                 return Optional.of(new Pair<>(this.players.get(i), result.get()));
             }
@@ -175,9 +185,10 @@ public class ModelImpl implements Model {
     }
 
     @Override
-    public void removePlayer(final Player player) {
-        player.gameOver();
-        getPlayers().forEach(p -> p.addPlayerCards(player));
+    public void removePlayer(final PlayerInfo player) {
+        ((Player) player).gameOver();
+        this.commonCards.addAll(player.getCards());
+        allPlayers().forEach(p -> p.registerPlayerCards(player));
     }
 
     @Override
@@ -187,9 +198,14 @@ public class ModelImpl implements Model {
     }
 
     @Override
-    public AIManagerInterface getAIManager() {
+    public boolean isOver() {
+        return this.gameOver;
+    }
+
+    @Override
+    public AIManager getAIManager() {
         checkState();
-        return AIManager.getInstance();
+        return this.aiManager;
     }
 
     private void checkState() {
@@ -197,7 +213,15 @@ public class ModelImpl implements Model {
     }
 
     private void saveMemento() {
-        CareMementoTaker.getInstance()
-                .setMemento(new ModelMemento(this.gameBoard, this.players, this.solution, this.currentPlayer));
+        CareMementoTaker.getInstance().setMemento(
+                new ModelMemento(this.gameBoard, this.solution, this.players, this.curPlayer, this.commonCards));
+    }
+
+    private Player currentPlayer() {
+        return this.players.get(this.curPlayer);
+    }
+
+    private List<Player> allPlayers() {
+        return Lists.newArrayList(Iterables.filter(this.players, p -> !p.isOut()));
     }
 }

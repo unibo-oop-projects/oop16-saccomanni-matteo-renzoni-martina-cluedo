@@ -2,7 +2,7 @@ package view;
 
 import java.util.List;
 import java.util.Set;
-import model.player.Player;
+import model.player.PlayerInfo;
 import utilities.enumerations.RoomCard;
 /**
  * 
@@ -21,7 +21,7 @@ public interface View {
      * @param player
      *          param that set the player of the attual turn.
      */
-    void setCurrentPlayer(Player player);
+    void setCurrentPlayer(PlayerInfo player);
     /**
      * Control to disable the accuse button.
      */
@@ -63,7 +63,7 @@ public interface View {
      * @param player
      *          it take the new position from the model.
      */
-    void updatePlayerPosition(Player player); //PLAYER PERCHE' DENTRO HA GIA' INTEGRATA LA POSIZIONE.
+    void updatePlayerPosition(PlayerInfo player); //PLAYER PERCHE' DENTRO HA GIA' INTEGRATA LA POSIZIONE.
     /**
      * Show the list of saved game on screen.
      * @param savedgame
