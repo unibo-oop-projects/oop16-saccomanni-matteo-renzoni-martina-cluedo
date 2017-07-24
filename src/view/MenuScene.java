@@ -2,6 +2,8 @@ package view;
 
 import java.util.Optional;
 
+import application.Controller;
+import application.ViewObserver;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.geometry.Pos;
@@ -29,7 +31,7 @@ public final class MenuScene {
      * @return scene the scene created to show.
      */
     public static Scene createScene() {
-        // ViewObserver observer= Controller.getController();
+        ViewObserver observer= Controller.getController();
 
         final GridPane pane = new GridPane();
         pane.setAlignment(Pos.CENTER);
@@ -60,22 +62,21 @@ public final class MenuScene {
                     }
                 }
             }
-            // Notification.drawDialog("sei sicuro di voler uscire? " , new
-            // Pane());
+            //Notification.drawDialog("sei sicuro di voler uscire? " , new Pane());
 
         });
 
         newgame.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(final ActionEvent event) {
-                // observer.switchScene("SETUPGAME");
+                observer.switchScene("SETUPGAME");
             }
         });
 
         loadgame.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(final ActionEvent event) {
-                // observer.switchScene("UPLOADGAME");
+                observer.switchScene("UPLOADGAME");
             }
         });
 

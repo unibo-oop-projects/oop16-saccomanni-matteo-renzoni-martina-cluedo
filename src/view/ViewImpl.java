@@ -4,6 +4,8 @@ import java.awt.Toolkit;
 import java.util.List;
 import java.util.Set;
 import javax.swing.Icon;
+
+import application.ViewObserver;
 import javafx.application.Application;
 import model.player.PlayerInfo;
 import utilities.enumerations.RoomCard;
@@ -40,9 +42,11 @@ public class ViewImpl extends Application implements View {
     public static final double BOARD_H = SCREEN_H * 0.95;
     private static Stage primaryStage;
 
-    /*
-     * @Override public void setObserver(ViewObserver observer) { }
-     */
+   @Override 
+   public void setObserver(ViewObserver observer) {
+       
+   }
+     
     /**
      * Utility method to set the Stage.
      * 
@@ -58,7 +62,7 @@ public class ViewImpl extends Application implements View {
      * 
      * @return stage stage to get.
      */
-    public Stage getPrimaryStage() {
+    public static Stage getPrimaryStage() {
         return ViewImpl.primaryStage;
     }
 

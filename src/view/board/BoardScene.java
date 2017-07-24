@@ -2,6 +2,9 @@ package view.board;
 
 import java.awt.Toolkit;
 import java.util.List;
+
+import application.Controller;
+import application.ViewObserver;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.geometry.Pos;
@@ -66,8 +69,7 @@ public final class BoardScene {
      *          pane to show.
      */
     public static Parent createScene(final List<Object> l) { //CONTROLLA
-
-        // ViewObserver observer = Controller.getController();
+        ViewObserver observer = Controller.getController();
 
         final GridPane pane = new GridPane();
         final BorderPane leftPane = new BorderPane();
@@ -143,32 +145,32 @@ public final class BoardScene {
         guess.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(final ActionEvent event) {
-                // observer.switchScene("GUESS");
+                observer.switchScene("GUESS");
             }
         });
         accuse.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(final ActionEvent event) {
-                // observer.switchScene("ACCUSE");
+                observer.switchScene("ACCUSE");
             }
         });
         endturn.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(final ActionEvent event) {
-                // observer.endTurnClick();
+                observer.endTurnClick();
             }
         });
         giveup.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(final ActionEvent event) {
-                // observer.giveUp();
+                observer.giveUp();
             }
         });
 
         quit.setOnAction(new EventHandler<ActionEvent>() {
             @Override
-            public void handle(ActionEvent event) {
-                // observer.quitClick();
+            public void handle(final ActionEvent event) {
+                observer.quitClick();
             }
         });
         return pane;
