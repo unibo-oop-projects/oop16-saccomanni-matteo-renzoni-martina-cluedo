@@ -6,6 +6,8 @@ import model.player.PlayerInfo;
 import utilities.enumerations.RoomCard;
 import javax.swing.Icon;
 
+import application.ViewObserver;
+
 
 
 
@@ -101,7 +103,7 @@ public interface View {
      * @param observer
      *          observer of controller
      */
-    //void setObserver(ViewObserver observer);
+    void setObserver(ViewObserver observer);
 
     /**
      * Switch the stage to change scene on screen with more paramiter.
