@@ -115,6 +115,12 @@ public interface ViewObserver {
      *            the selected room.
      */
     void resumeSelectedClick(String roomname);
+    /**
+     * Change scene on scren.
+     * @param name
+     *          name of the new scene
+     */
+    void switchScene(String name);
 
 
 }

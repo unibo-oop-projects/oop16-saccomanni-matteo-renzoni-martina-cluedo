@@ -54,7 +54,7 @@ public final class Controller implements ViewObserver {
      */
     private Controller() {
         this.view = new ViewImpl();
-        this.view.setObserver(this);
+        // this.view.setObserver(this);
         // PlayMusic.getInstance().play("./res/sounds/song3.wav", true);
     }
 
@@ -89,13 +89,15 @@ public final class Controller implements ViewObserver {
         return Arrays.asList(list);
     }
 
+    @Override
     public void switchScene(String nome) {
         if (nome == "UPLOADGAMESCENE") {
             if (savedGameList() != null) {
                 Notification.drawUploadDialog(savedGameList());
-                // this.view.switchStage(nome, savedGameList());
+                this.view.switchScene(nome, savedGameList());
             } else {
-                view.drawNotification("There aren't game to upload, create a new one! Click 'NEW GAME'!", IconType.INFO); // cancel.
+                view.drawNotification("There aren't game to upload, create a new one! Click 'NEW GAME'!",
+                        IconType.INFO); // cancel.
             }
         } else
             this.view.switchScene(nome);
@@ -117,7 +119,9 @@ public final class Controller implements ViewObserver {
             model = GameInit.getInstance().initGame(m);
             view.drawNotification("I TURNI SONO: ", IconType.INFO);
             view.drawNotification("It's " + model.getCurrentPlayer().getName() + " turn!", IconType.INFO);
-            this.view.switchScene("BOARDSCENE", model.getPlayers());
+            this.view.switchScene("BOARDSCENE", model.getPlayers()); // non
+                                                                     // torna
+                                                                     // lista
             this.playGame();
         } catch (IOException e) {
             e.printStackTrace();
@@ -230,7 +234,7 @@ public final class Controller implements ViewObserver {
 
                 str = "guess : scoperta la carta" + sol.get().getY().getCardType().toString(); // CONTROLLA!
                 view.drawNotification(str, IconType.INFO); // mostro la carta
-                                                       // scoperta
+                // scoperta
 
                 PlayerInfo p = model.getCurrentPlayer();
                 // aggiorno anche la storia perchè ho appena fatto una guess
@@ -273,8 +277,8 @@ public final class Controller implements ViewObserver {
             else {
                 // non si è ottenuta alcuna carta
                 view.drawNotification("nessuna carta ottenuta", IconType.INFO); // mostro
-                                                                            // la
-                                                                            // carta
+                // la
+                // carta
                 // scoperta
                 // aggiorno anche la storia perchèp ho appena fatto una guess
                 str = "guess : Nessuna risposta ottenuta per il giocatore "
