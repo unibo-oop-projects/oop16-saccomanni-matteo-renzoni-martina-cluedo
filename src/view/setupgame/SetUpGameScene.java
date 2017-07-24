@@ -1,62 +1,158 @@
 package view.setupgame;
 
-import javafx.application.Application;
+import java.awt.Toolkit;
+import javafx.geometry.HPos;
 import javafx.geometry.Pos;
-import javafx.scene.Scene;
+import javafx.geometry.Side;
+import javafx.scene.Parent;
+import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.control.ScrollPane.ScrollBarPolicy;
+import javafx.scene.image.Image;
+import javafx.scene.layout.Background;
+import javafx.scene.layout.BackgroundImage;
+import javafx.scene.layout.BackgroundPosition;
+import javafx.scene.layout.BackgroundRepeat;
+import javafx.scene.layout.BackgroundSize;
+import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
-import javafx.stage.Stage;
+import javafx.scene.layout.RowConstraints;
+import utilities.enumerations.CharacterCard;
+
 /**
  * Scene to start a new game where you can choose the Players characteristics.
  * 
  */
-public class SetUpGameScene extends Application{
+public final class SetUpGameScene {
 
-    @Override
-    public void start(Stage setUpGameStage) throws Exception {
+    private static final String BACKGROUND = "images/background.png";
+    /**
+     * Constructor.
+     */
+    private SetUpGameScene() {
 
-        GridPane selectedCharacterPane = new GridPane();
-        selectedCharacterPane.setAlignment(Pos.CENTER);
+    }
+    /**
+     * Create the set up game scene.
+     * @return pane
+     *          pane to show.
+     */
+    public static Parent createScene() {
+        // ViewObserver observer = Controller.getController();
 
-        selectedCharacterPane.setHgap(450); //SPAZIO orizzontale
-        selectedCharacterPane.setVgap(90); //SPAZIO verticale
+        final GridPane pane = new GridPane();
+        pane.setAlignment(Pos.CENTER);
 
-        //si può fare un metodo che li generi? al posto del copia incolla? FACTORY pattern??
-        //SLIDE 62 PATTERN(20) (a 65 UML)
+        Label label = null;
+        label = new Label("Select characters:");
+        pane.setHalignment(label, HPos.CENTER);
+        pane.add(label, 1, 0);
+        label = new Label("Player type:");
+        pane.setHalignment(label, HPos.CENTER);
+        pane.add(label, 2, 0);
 
-        //i personaggi si posso prendere dalle enums?? sarebbe carino.. se se ne dovesse aggiungere uno si cambierebbe solo nelle enum....
-        // anche l'immagine dovrebbe essere associata alle enum.. creando un enum che la implementa e la @Ovveride???
+        int i = 1;
+        final ColumnConstraints c1 = new ColumnConstraints();
+        c1.setPercentWidth(30);
+        final ColumnConstraints c2 = new ColumnConstraints();
+        c2.setPercentWidth(40);
+        final ColumnConstraints c3 = new ColumnConstraints();
+        c3.setPercentWidth(30);
+        pane.getColumnConstraints().addAll(c1, c2, c3);
+        // Map<CharacterCard, Pair<ComboBox, ComboBox>> selections = new
+        // HashMap<CharacterCard, Pair<ComboBox, ComboBox>>();
 
-        //3 colonne, 6 righe.
+        for (final CharacterCard personaggio : CharacterCard.getCharacterCards()) {
+            label = (new Label(personaggio.toString()));
+            /*
+             * System.out.println(" path : #" + personaggio.getImagePath() +
+             * "#"); ImageView iv = new ImageView(new
+             * Image(MenuScene.class.getResourceAsStream(personaggio.
+             * getImagePath()))); iv.setPreserveRatio(true);
+             * iv.setFitHeight(100); label.setGraphic(iv);
+             * selectedCharacterPane.setHalignment(label, HPos.LEFT);
+             * selectedCharacterPane.add(label, 0, i); // immagini
+             */
+            i++;
+        }
 
-        selectedCharacterPane.add(new Label("P1"), 0, 0); //immagini
-        selectedCharacterPane.add(new Label("P2"), 0, 1);
-        selectedCharacterPane.add(new Label("P3"), 0, 2);
-        selectedCharacterPane.add(new Label("P4"), 0, 3); 
-        selectedCharacterPane.add(new Label("P5"), 0, 4);
-        selectedCharacterPane.add(new Label("P6"), 0, 5);
+        ComboBox<String> comboBox1 = null;
+        ComboBox<String> comboBox2 = null;
 
-        /*ObservableList<String> options2 = FXCollections.observableArrayList("YES", "NO");
-            final ComboBox<String> comboBox2 = new ComboBox<String>(options2);*/
+        int j = 1;
+        for (CharacterCard pers : CharacterCard.getCharacterCards()) {
 
-        selectedCharacterPane.add(new Label("YES/NO"), 1, 0); //menù a tendina
-        selectedCharacterPane.add(new Label("YES/NO"), 1, 1);
-        selectedCharacterPane.add(new Label("YES/NO"), 1, 2);
-        selectedCharacterPane.add(new Label("YES/NO"), 1, 3); 
-        selectedCharacterPane.add(new Label("YES/NO"), 1, 4);
-        selectedCharacterPane.add(new Label("YES/NO"), 1, 5);
+            comboBox1 = new ComboBox();
+            comboBox1.getItems().addAll("YES", "NO");
+            comboBox1.setValue("YES");
 
-        selectedCharacterPane.add(new Label("AI/HUMAN"), 2, 0);
-        selectedCharacterPane.add(new Label("AI/HUMAN"), 2, 1);
-        selectedCharacterPane.add(new Label("AI/HUMAN"), 2, 2);
-        selectedCharacterPane.add(new Label("AI/HUMAN"), 2, 3); 
-        selectedCharacterPane.add(new Label("AI/HUMAN"), 2, 4);
-        selectedCharacterPane.add(new Label("AI/HUMAN"), 2, 5);
+            pane.setHalignment(comboBox1, HPos.CENTER);
+            pane.add(comboBox1, 1, j); // menù a tendina
+            comboBox2 = new ComboBox();
+            comboBox2.getItems().addAll("AI", "HUMAN");
+            comboBox2.setValue("HUMAN");
+            pane.setHalignment(comboBox2, HPos.LEFT);
+            pane.add(comboBox2, 2, j);
 
-        Scene scene = new Scene(selectedCharacterPane);
-        setUpGameStage.setScene(scene);
+            // selections.put(pers, new Pair(comboBox1, comboBox2));
+            j++;
+        }
 
-        setUpGameStage.setFullScreen(true); 
-        setUpGameStage.show();
+        final GridPane panelCenter = new GridPane();
+
+        final RowConstraints r1 = new RowConstraints();
+        r1.setPercentHeight(15);
+        final RowConstraints r2 = new RowConstraints();
+        r2.setPercentHeight(70);
+        final RowConstraints r3 = new RowConstraints();
+        r3.setPercentHeight(15);
+
+        panelCenter.getColumnConstraints().addAll(c1, c2, c3);
+
+        panelCenter.getRowConstraints().addAll(r1, r2, r3);
+
+        final BackgroundPosition pos = new BackgroundPosition(Side.LEFT, 0, false, Side.TOP, 0, false);
+        final BackgroundSize size = new BackgroundSize(10, 10, false, false, false, false);
+
+        panelCenter.setHalignment(pane, HPos.CENTER);
+        panelCenter.add(pane, 1, 1);
+        panelCenter.add(new Label("SCEGLI IL TUO PERSONAGGIO"), 1, 0);
+        panelCenter.setPrefSize(Toolkit.getDefaultToolkit().getScreenSize().getWidth(),
+                Toolkit.getDefaultToolkit().getScreenSize().getHeight());
+
+        final Button confirm = new Button("Confirm");
+
+        panelCenter.add(confirm, 2, 2);
+
+        /*
+         * confirm.setOnAction(new EventHandler<ActionEvent>() {
+         * 
+         * @Override public void handle(final ActionEvent arg0) {
+         * Map<CharacterCard, TypeOfPlayer> l = new HashMap<>();
+         * 
+         * for (CharacterCard chiave : selections.keySet()) { // scorro le //
+         * chiavi che // sono i // personaggi Pair<ComboBox, ComboBox>
+         * scelteUtente = selections.get(chiave); if
+         * (scelteUtente.getX().getValue().equals("YES")) { l.put(chiave,
+         * scelteUtente.getY().getValue().equals("HUMAN") ? TypeOfPlayer.HUMAN :
+         * TypeOfPlayer.AI); } } // observer.startClick(l); } });
+         * 
+         * for (CharacterCard pers : CharacterCard.getCharacterCards()) {
+         * System.out.println(" \n " + pers.toString() + " " +
+         * selections.get(pers).getX().getValue() + " " +
+         * selections.get(pers).getY().getValue()); }
+         */
+
+        panelCenter.setBackground(new Background(new BackgroundImage(new Image(BACKGROUND), BackgroundRepeat.REPEAT,
+                BackgroundRepeat.REPEAT, pos, size)));
+
+        final ScrollPane scroll = new ScrollPane(panelCenter);
+
+        scroll.setVbarPolicy(ScrollBarPolicy.AS_NEEDED);
+        scroll.setHbarPolicy(ScrollBarPolicy.NEVER);
+
+        return scroll;
     }
 }
