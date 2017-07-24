@@ -31,7 +31,7 @@ import view.ViewImpl;
 /**
  * Class to open window information during the game.
  */
-public  final class Notification {
+public final class Notification {
 
     /**
      * Constructor.
@@ -205,7 +205,6 @@ public  final class Notification {
         pane.add(ok, 0, 2);
         pane.add(annulla, 1, 2);
 
-
         final Stage dialog = new Stage();
         dialog.initStyle(StageStyle.UNDECORATED);
 
@@ -242,40 +241,42 @@ public  final class Notification {
 
     }
 
-public static void showExitOption(final ViewObserver ob) {
-    
-    final BorderPane pane = new BorderPane();
-    Button save = new Button("SAVE AND EXIT");
-    Button exit = new Button("EXIT WITHOUT SAVE");
-    Button cancel = new Button("CANCEL");
-    pane.setLeft(save);
-    pane.setCenter(exit);
-    pane.setRight(cancel);
-    
-    save.setOnAction(new EventHandler<ActionEvent>() {
+    public static void showExitOption(final ViewObserver ob) {
+
+        final BorderPane pane = new BorderPane();
+        Button save = new Button("SAVE AND EXIT");
+        Button exit = new Button("EXIT WITHOUT SAVE");
+        Button cancel = new Button("CANCEL");
+        pane.setLeft(save);
+        pane.setCenter(exit);
+        pane.setRight(cancel);
+
+        save.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(final ActionEvent event) {
                 ob.saveClick();
-                ob.switchScene("MENUSCENE");
+                // ob.switchScene("MENUSCENE");
             }
         });
-    
-    exit.setOnAction(new EventHandler<ActionEvent>() {
-        @Override
-        public void handle(final ActionEvent event) {
-            ob.switchScene("MENUSCENE");
-        }
-    });
-    
-    cancel.setOnAction(new EventHandler<ActionEvent>() {
-        @Override
-        public void handle(final ActionEvent event) {
-            
-        }
-    });
-     /* SAVE --> SI CLOSE + OBSERVER.SAVECLICK --> PBSERVER.SIWTCHsTAGE (MENU)
-     * ANNULLA --> SI CLOSE 
-     * EXIT --> SI CLOSE, OBSERVER.SWITCH TO MENU
-     */
-    //drawDialog("Do you want to save before exit?", pane);
- }}
+
+        exit.setOnAction(new EventHandler<ActionEvent>() {
+            @Override
+            public void handle(final ActionEvent event) {
+                // ob.switchScene("MENUSCENE");
+            }
+        });
+
+        cancel.setOnAction(new EventHandler<ActionEvent>() {
+            @Override
+            public void handle(final ActionEvent event) {
+
+            }
+        });
+        /*
+         * SAVE --> SI CLOSE + OBSERVER.SAVECLICK --> PBSERVER.SIWTCHsTAGE
+         * (MENU) ANNULLA --> SI CLOSE EXIT --> SI CLOSE, OBSERVER.SWITCH TO
+         * MENU
+         */
+        // drawDialog("Do you want to save before exit?", pane);
+    }
+}

@@ -69,14 +69,14 @@ public final class MenuScene {
         newgame.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(final ActionEvent event) {
-                observer.switchScene("SETUPGAME");
+                //observer.switchScene("SETUPGAME");
             }
         });
 
         loadgame.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(final ActionEvent event) {
-                observer.switchScene("UPLOADGAME");
+                //observer.switchScene("UPLOADGAME");
             }
         });
 

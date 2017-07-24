@@ -145,13 +145,13 @@ public final class BoardScene {
         guess.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(final ActionEvent event) {
-                observer.switchScene("GUESS");
+                //observer.switchScene("GUESS");
             }
         });
         accuse.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(final ActionEvent event) {
-                observer.switchScene("ACCUSE");
+                //observer.switchScene("ACCUSE");
             }
         });
         endturn.setOnAction(new EventHandler<ActionEvent>() {
@@ -170,7 +170,7 @@ public final class BoardScene {
         quit.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(final ActionEvent event) {
-                observer.quitClick();
+                //observer.quitClick();
             }
         });
         return pane;
