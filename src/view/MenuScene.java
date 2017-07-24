@@ -17,21 +17,26 @@ import javafx.stage.Modality;
  * First scene.
  *
  */
-public class MenuScene {
+public final class MenuScene {
+
+    private MenuScene() {
+
+    }
+
     /**
      * Method which create the menù scene.
-     * @return scene
-     *          the scene created to show.
+     * 
+     * @return scene the scene created to show.
      */
     public static Scene createScene() {
         // ViewObserver observer= Controller.getController();
 
-        GridPane pane = new GridPane();
+        final GridPane pane = new GridPane();
         pane.setAlignment(Pos.CENTER);
-        Button quit = new Button("QUIT");
-        Button newgame = new Button("NEW GAME");
-        Button loadgame = new Button("LOAD GAME");
-        Button instruction = new Button("INSTRUCTIONS");
+        final Button quit = new Button("QUIT");
+        final Button newgame = new Button("NEW GAME");
+        final Button loadgame = new Button("LOAD GAME");
+        final Button instruction = new Button("INSTRUCTIONS");
 
         pane.add(newgame, 0, 0);
         pane.add(loadgame, 0, 1);
@@ -41,11 +46,11 @@ public class MenuScene {
         quit.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(final ActionEvent event) {
-                Alert alert = new Alert(AlertType.CONFIRMATION);
+                final Alert alert = new Alert(AlertType.CONFIRMATION);
                 alert.setTitle("Quit");
                 alert.initModality(Modality.WINDOW_MODAL);
                 alert.setContentText("Are you sure you want to quit?");
-                Optional<ButtonType> results = alert.showAndWait();
+                final Optional<ButtonType> results = alert.showAndWait();
                 if (results.isPresent()) {
 
                     if (results.get() == ButtonType.OK) {
@@ -86,7 +91,7 @@ public class MenuScene {
             }
         });
 
-        Scene scene = new Scene(pane);
+        final Scene scene = new Scene(pane);
         return scene;
 
     }

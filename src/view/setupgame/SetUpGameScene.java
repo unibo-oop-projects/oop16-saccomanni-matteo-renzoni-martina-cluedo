@@ -20,18 +20,29 @@ import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.RowConstraints;
 import utilities.enumerations.CharacterCard;
+
 /**
  * Scene to start a new game where you can choose the Players characteristics.
  * 
  */
-public class SetUpGameScene {
+public final class SetUpGameScene {
 
     private static final String BACKGROUND = "images/background.png";
+    /**
+     * Constructor.
+     */
+    private SetUpGameScene() {
 
+    }
+    /**
+     * Create the set up game scene.
+     * @return pane
+     *          pane to show.
+     */
     public static Parent createScene() {
         // ViewObserver observer = Controller.getController();
 
-        GridPane pane = new GridPane();
+        final GridPane pane = new GridPane();
         pane.setAlignment(Pos.CENTER);
 
         Label label = null;
@@ -43,17 +54,17 @@ public class SetUpGameScene {
         pane.add(label, 2, 0);
 
         int i = 1;
-        ColumnConstraints c1 = new ColumnConstraints();
+        final ColumnConstraints c1 = new ColumnConstraints();
         c1.setPercentWidth(30);
-        ColumnConstraints c2 = new ColumnConstraints();
+        final ColumnConstraints c2 = new ColumnConstraints();
         c2.setPercentWidth(40);
-        ColumnConstraints c3 = new ColumnConstraints();
+        final ColumnConstraints c3 = new ColumnConstraints();
         c3.setPercentWidth(30);
         pane.getColumnConstraints().addAll(c1, c2, c3);
         // Map<CharacterCard, Pair<ComboBox, ComboBox>> selections = new
         // HashMap<CharacterCard, Pair<ComboBox, ComboBox>>();
 
-        for (CharacterCard personaggio : CharacterCard.getCharacterCards()) {
+        for (final CharacterCard personaggio : CharacterCard.getCharacterCards()) {
             label = (new Label(personaggio.toString()));
             /*
              * System.out.println(" path : #" + personaggio.getImagePath() +
@@ -89,13 +100,13 @@ public class SetUpGameScene {
             j++;
         }
 
-        GridPane panelCenter = new GridPane();
+        final GridPane panelCenter = new GridPane();
 
-        RowConstraints r1 = new RowConstraints();
+        final RowConstraints r1 = new RowConstraints();
         r1.setPercentHeight(15);
-        RowConstraints r2 = new RowConstraints();
+        final RowConstraints r2 = new RowConstraints();
         r2.setPercentHeight(70);
-        RowConstraints r3 = new RowConstraints();
+        final RowConstraints r3 = new RowConstraints();
         r3.setPercentHeight(15);
 
         panelCenter.getColumnConstraints().addAll(c1, c2, c3);
@@ -111,7 +122,7 @@ public class SetUpGameScene {
         panelCenter.setPrefSize(Toolkit.getDefaultToolkit().getScreenSize().getWidth(),
                 Toolkit.getDefaultToolkit().getScreenSize().getHeight());
 
-        Button confirm = new Button("Confirm");
+        final Button confirm = new Button("Confirm");
 
         panelCenter.add(confirm, 2, 2);
 
@@ -137,7 +148,7 @@ public class SetUpGameScene {
         panelCenter.setBackground(new Background(new BackgroundImage(new Image(BACKGROUND), BackgroundRepeat.REPEAT,
                 BackgroundRepeat.REPEAT, pos, size)));
 
-        ScrollPane scroll = new ScrollPane(panelCenter);
+        final ScrollPane scroll = new ScrollPane(panelCenter);
 
         scroll.setVbarPolicy(ScrollBarPolicy.AS_NEEDED);
         scroll.setHbarPolicy(ScrollBarPolicy.NEVER);

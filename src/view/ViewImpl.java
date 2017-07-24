@@ -24,7 +24,8 @@ import view.setupgame.SetUpGameScene;
  */
 public class ViewImpl extends Application implements View {
 
-    //private static final String BACKGROUNDDIALOG = "images/backgroundDialog.png";
+    // private static final String BACKGROUNDDIALOG =
+    // "images/backgroundDialog.png";
     private static final String ICON = "images/logo.jpg";
     /**
      * screen height.
@@ -45,16 +46,18 @@ public class ViewImpl extends Application implements View {
      */
     /**
      * Utility method to set the Stage.
+     * 
      * @param stage
-     *          stage to set.
+     *            stage to set.
      */
     public void setPrimaryStage(final Stage stage) {
         ViewImpl.primaryStage = stage;
     }
+
     /**
      * Utility method to get the Stage.
-     * @return stage
-     *          stage to get.
+     * 
+     * @return stage stage to get.
      */
     public Stage getPrimaryStage() {
         return ViewImpl.primaryStage;
@@ -69,7 +72,7 @@ public class ViewImpl extends Application implements View {
     public void start(final Stage arg0) throws Exception {
 
         this.setPrimaryStage(arg0);
-        Scene scene = MenuScene.createScene();
+        final Scene scene = MenuScene.createScene();
         // scene.setFill(Color.BLUE);
         getPrimaryStage().getIcons().add(new Image(ICON));
         getPrimaryStage().setFullScreen(true);
@@ -89,8 +92,12 @@ public class ViewImpl extends Application implements View {
             scene = SetUpGameScene.createScene();
             getPrimaryStage().getScene().setRoot(scene);
             break;
-        case "GUESS": Notification.drawGuessDialog("Try to guess!"); break;
-        case "ACCUSE": Notification.drawGuessDialog("Try your formal accuse!"); break;
+        case "GUESS":
+            Notification.drawGuessDialog("Try to guess!");
+            break;
+        case "ACCUSE":
+            Notification.drawGuessDialog("Try your formal accuse!");
+            break;
         default:
             break;
 

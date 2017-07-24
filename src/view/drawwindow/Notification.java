@@ -3,23 +3,15 @@ package view.drawwindow;
 import java.util.List;
 
 import javax.swing.Icon;
-import javafx.beans.value.ChangeListener;
-import javafx.beans.value.ObservableValue;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
-import javafx.geometry.HPos;
 import javafx.geometry.Pos;
 import javafx.geometry.Side;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
-import javafx.scene.layout.Background;
-import javafx.scene.layout.BackgroundImage;
 import javafx.scene.layout.BackgroundPosition;
-import javafx.scene.layout.BackgroundRepeat;
 import javafx.scene.layout.BackgroundSize;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.ColumnConstraints;
@@ -32,14 +24,19 @@ import javafx.stage.StageStyle;
 import utilities.enumerations.CharacterCard;
 import utilities.enumerations.RoomCard;
 import utilities.enumerations.WeaponCard;
-import view.MenuScene;
-import view.ViewImpl;
 
 /**
  * Class to open window information during the game.
  */
-public class Notification {
+public  final class Notification {
     
+    /**
+     * Constructor.
+     */
+    private Notification() {
+
+    }
+
     /**
      * Draw notification of an information.
      * 
@@ -52,16 +49,16 @@ public class Notification {
      */
     public static void drawNotification(final Stage stage, final String content, final Icon icon) {
 
-        GridPane homePane = new GridPane();
+        final GridPane homePane = new GridPane();
         homePane.setAlignment(Pos.CENTER);
         homePane.setMinSize(500, 200);
-        Button ok = new Button("OK");
-        Label label = new Label(content);
+        final Button ok = new Button("OK");
+        final Label label = new Label(content);
 
         homePane.add(label, 0, 0);
         homePane.add(ok, 0, 1);
 
-        Stage dialog = new Stage();
+        final Stage dialog = new Stage();
         dialog.initStyle(StageStyle.UNDECORATED);
         BackgroundPosition pos = new BackgroundPosition(Side.LEFT, 0, false, Side.TOP, 0, false);
         BackgroundSize size = new BackgroundSize(10, 10, false, false, false, false);
@@ -73,7 +70,7 @@ public class Notification {
          * imageIcon.setPreserveRatio(true); homePane.add(imageIcon, 1, 0);
          */
 
-        Scene scene = new Scene(homePane);
+        final Scene scene = new Scene(homePane);
         dialog.initOwner(stage);
         dialog.setResizable(false);
         dialog.setScene(scene);
@@ -97,11 +94,11 @@ public class Notification {
      *            list of game saved.
      */
     public static void drawUploadDialog(List l) {
-        BorderPane pane = new BorderPane();
-        ComboBox<String> comboBox = new ComboBox<String>();
+        final BorderPane pane = new BorderPane();
+        final ComboBox<String> comboBox = new ComboBox<String>();
 
         pane.setCenter(comboBox);
-        for (Object l2 : l) {
+        for (final Object l2 : l) {
             comboBox.getItems().add("Partita: " + (String) l2);
         }
         comboBox.setValue("<Choose which game you want to resume.>");
@@ -119,33 +116,33 @@ public class Notification {
      *            title of the dialog box.
      */
     public static void drawGuessDialog(final String title) {
-        GridPane pane = new GridPane();
+        final GridPane pane = new GridPane();
         pane.setAlignment(Pos.CENTER);
 
-        ColumnConstraints c1 = new ColumnConstraints();
+        final ColumnConstraints c1 = new ColumnConstraints();
         c1.setPercentWidth(33);
-        ColumnConstraints c2 = new ColumnConstraints();
+        final ColumnConstraints c2 = new ColumnConstraints();
         c2.setPercentWidth(33);
-        ColumnConstraints c3 = new ColumnConstraints();
+        final ColumnConstraints c3 = new ColumnConstraints();
         c3.setPercentWidth(33);
         pane.getColumnConstraints().addAll(c1, c2, c3);
-        RowConstraints r1 = new RowConstraints();
+        final RowConstraints r1 = new RowConstraints();
         r1.setPercentHeight(40);
-        RowConstraints r2 = new RowConstraints();
+        final RowConstraints r2 = new RowConstraints();
         r2.setPercentHeight(60);
         pane.getRowConstraints().addAll(r1, r2);
 
-        ComboBox<CharacterCard> comboBoxChar = new ComboBox<CharacterCard>();
-        ComboBox<WeaponCard> comboBoxWea = new ComboBox<WeaponCard>();
-        ComboBox<RoomCard> comboBoxRoom = new ComboBox<RoomCard>();
+        final ComboBox<CharacterCard> comboBoxChar = new ComboBox<CharacterCard>();
+        final ComboBox<WeaponCard> comboBoxWea = new ComboBox<WeaponCard>();
+        final ComboBox<RoomCard> comboBoxRoom = new ComboBox<RoomCard>();
 
-        for (CharacterCard pers : CharacterCard.getCharacterCards()) {
+        for (final CharacterCard pers : CharacterCard.getCharacterCards()) {
             comboBoxChar.getItems().add(pers);
         }
-        for (WeaponCard weap : WeaponCard.getWeaponCards()) {
+        for (final WeaponCard weap : WeaponCard.getWeaponCards()) {
             comboBoxWea.getItems().add(weap);
         }
-        for (RoomCard room : RoomCard.getRoomCards()) {
+        for (final RoomCard room : RoomCard.getRoomCards()) {
             comboBoxRoom.getItems().add(room);
         }
 
@@ -167,9 +164,9 @@ public class Notification {
          * new ChangeListener(){
          * 
          * @Override public void changed(ObservableValue arg0, Object arg1,
-         * Object arg2) { 
-         *  iv.setImage(newImage(MenuScene.class.getResourceAsStream(((CharacterCard)arg2).
-         * getImagePath())));
+         * Object arg2) {
+         * iv.setImage(newImage(MenuScene.class.getResourceAsStream(((
+         * CharacterCard)arg2). getImagePath())));
          * 
          * System.out.println( "prova " + ((CharacterCard)arg2).getImagePath());
          * }
@@ -191,19 +188,19 @@ public class Notification {
      * @param pane
      */
     private static void drawDialog(final String title, final Pane body) {
-        GridPane homePane = new GridPane();
+        final GridPane pane = new GridPane();
 
-        homePane.setAlignment(Pos.CENTER);
-        homePane.setMinSize(500, 200);
-        homePane.add(new Label(title), 0, 0);
+        pane.setAlignment(Pos.CENTER);
+        pane.setMinSize(500, 200);
+        pane.add(new Label(title), 0, 0);
 
-        homePane.add(body, 0, 1);
+        pane.add(body, 0, 1);
 
-        homePane.setAlignment(Pos.BOTTOM_RIGHT);
-        Button ok = new Button("OK");
-        Button annulla = new Button("annulla");
-        homePane.add(ok, 0, 2);
-        homePane.add(annulla, 1, 2);
+        pane.setAlignment(Pos.BOTTOM_RIGHT);
+        final Button ok = new Button("OK");
+        final Button annulla = new Button("annulla");
+        pane.add(ok, 0, 2);
+        pane.add(annulla, 1, 2);
 
         // Button ok = new Button("OK");
 
@@ -213,7 +210,7 @@ public class Notification {
          * homePane.add(label, 0, 0); homePane.add(ok, 0, 1);
          */
 
-        Stage dialog = new Stage();
+        final Stage dialog = new Stage();
         dialog.initStyle(StageStyle.UNDECORATED);
 
         BackgroundPosition pos = new BackgroundPosition(Side.LEFT, 0, false, Side.TOP, 0, false);
@@ -238,7 +235,7 @@ public class Notification {
             }
         });
 
-        Scene scene = new Scene(homePane);
+        final Scene scene = new Scene(pane);
         // dialog.initOwner(ViewImpl.getPrimaryStage());
         dialog.setResizable(false);
         dialog.setScene(scene);
@@ -254,13 +251,21 @@ public class Notification {
      * 
      * 
      * //quando clicco
+     * ok.setOnAction(new EventHandler<ActionEvent>() {
+            @Override
+            public void handle(final ActionEvent event) {
+                dialog.close();
+            }
+        });
+     * 
      * 
      * SAVE --> SI CLOSE + OBSERVER.SAVECLICK --> PBSERVER.SIWTCHsTAGE (MENU)
-     * ANNULLA --> SI CLOSE EXIT --> SI CLOSE, OBSERVER.SWITCH TO MENU
+     * ANNULLA --> SI CLOSE 
+     * EXIT --> SI CLOSE, OBSERVER.SWITCH TO MENU
      * 
      * 
      * 
-     * 
+     * drawDialog("Do you want to save before exit?", pane);
      * }
      */
 

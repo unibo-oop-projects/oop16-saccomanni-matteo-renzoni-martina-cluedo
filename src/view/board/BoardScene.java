@@ -25,20 +25,20 @@ import model.player.Player;
  * Grafical User Interface in javaFx for the principal game scene.
  *
  */
-public class BoardScene {
+public final class BoardScene {
     private static final String BOARD = "images/board.jpg";
-    private static final String PAWN = "images/ColonelMustardPawn.png";
+    //private static final String PAWN = "images/ColonelMustardPawn.png";
     private static final String BACKGROUND = "images/background.png";
     /**
-     * GIA' FATTO.
+     * Screen Height.
      */
     public static final double SCREEN_H = Toolkit.getDefaultToolkit().getScreenSize().getHeight();
     /**
-     * GIA' FATTO.
+     * Screen Width.
      */
     public static final double SCREEN_W = Toolkit.getDefaultToolkit().getScreenSize().getWidth();
     /**
-     * GIA' FATTO.
+     * Board Height.
      */
     public static final double BOARD_H = SCREEN_H * 0.95;
     /**
@@ -49,20 +49,29 @@ public class BoardScene {
     private static final double boardStartPositionY = (SCREEN_H - BOARD_H) / 2;
     private static final double cellSize = BOARD_H / 19;
 
+
+    /**
+     * Constructor.
+     */
+    private BoardScene() {
+
+    }
+
     /**
      * Method which create the game scene.
      * 
      * @param l
-     *            list of selected player from the view.
-     * @return pane pane to show.
+     *            list of player selected to play.
+     * @return pane 
+     *          pane to show.
      */
-    public static Parent createScene(List l) {
+    public static Parent createScene(final List<Object> l) { //CONTROLLA
 
         // ViewObserver observer = Controller.getController();
 
-        GridPane pane = new GridPane();
-        BorderPane leftPane = new BorderPane();
-        BorderPane centerPane = new BorderPane();
+        final GridPane pane = new GridPane();
+        final BorderPane leftPane = new BorderPane();
+        final BorderPane centerPane = new BorderPane();
 
         final BackgroundPosition pos = new BackgroundPosition(Side.LEFT, boardStartPositionX, false, Side.TOP,
                 boardStartPositionY, false);
@@ -76,8 +85,9 @@ public class BoardScene {
         ImageView pawnIm;
         Player pl;
         /*
-         * for ( Object p : l){ pl= (Player)p; // per ogni giocatore inserito
-         * dall'utente pawnIm = new ImageView(pl.getName().getPawnPath());
+         * for ( Object p : l){ pl= (Player)p; 
+         * // per ogni giocatore inserito dall'utente 
+         * pawnIm = new ImageView(pl.getName().getPawnPath());
          * pawnIm.setFitHeight(pawnHeight); pawnIm.setPreserveRatio(true);
          * move(pawnIm, pl.getCell().getX(), pl.getCell().getY());
          * centerPane.getChildren().add(pawnIm); }
@@ -85,11 +95,11 @@ public class BoardScene {
 
         final GridPane rightPane = new GridPane();
         rightPane.setAlignment(Pos.CENTER);
-        Button guess = new Button("GUESS");
-        Button accuse = new Button("ACCUSE");
-        Button endturn = new Button("END TURN");
-        Button giveup = new Button("GIVE UP");
-        Button quit = new Button("QUIT");
+        final Button guess = new Button("GUESS");
+        final Button accuse = new Button("ACCUSE");
+        final Button endturn = new Button("END TURN");
+        final Button giveup = new Button("GIVE UP");
+        final Button quit = new Button("QUIT");
         // in alto a destra ci va l'avatar, lo tiro fuori da getImagePath in
         // utilities.
         /*
@@ -112,11 +122,11 @@ public class BoardScene {
         leftPane.setTop(new Label("left -> top -> TACQUINO"));
         leftPane.setCenter(new Label("left -> bottom -> HISTORY"));
 
-        ColumnConstraints c1 = new ColumnConstraints();
+        final ColumnConstraints c1 = new ColumnConstraints();
         c1.setPercentWidth(20);
-        ColumnConstraints c2 = new ColumnConstraints();
+        final ColumnConstraints c2 = new ColumnConstraints();
         c2.setPercentWidth(60);
-        ColumnConstraints c3 = new ColumnConstraints();
+        final ColumnConstraints c3 = new ColumnConstraints();
         c3.setPercentWidth(20);
         pane.getColumnConstraints().addAll(c1, c2, c3);
 
@@ -132,25 +142,25 @@ public class BoardScene {
 
         guess.setOnAction(new EventHandler<ActionEvent>() {
             @Override
-            public void handle(ActionEvent event) {
+            public void handle(final ActionEvent event) {
                 // observer.switchScene("GUESS");
             }
         });
         accuse.setOnAction(new EventHandler<ActionEvent>() {
             @Override
-            public void handle(ActionEvent event) {
+            public void handle(final ActionEvent event) {
                 // observer.switchScene("ACCUSE");
             }
         });
         endturn.setOnAction(new EventHandler<ActionEvent>() {
             @Override
-            public void handle(ActionEvent event) {
+            public void handle(final ActionEvent event) {
                 // observer.endTurnClick();
             }
         });
         giveup.setOnAction(new EventHandler<ActionEvent>() {
             @Override
-            public void handle(ActionEvent event) {
+            public void handle(final ActionEvent event) {
                 // observer.giveUp();
             }
         });
