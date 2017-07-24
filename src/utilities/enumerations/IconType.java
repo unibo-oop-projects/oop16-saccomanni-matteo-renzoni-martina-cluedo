@@ -13,8 +13,8 @@ public enum IconType {
      */
     ERROR("error"),
     /**
-    *  Dice icon.
-    */
+     * Dice icon.
+     */
     DICE("dice"),
     /**
      * Dialog icon.
@@ -23,29 +23,30 @@ public enum IconType {
 
     private final String name;
 
-    void Icon(final String name) {
+    IconType(final String name) {
         this.name = name;
     }
 
     @Override
     public String toString() {
-        // TODO Auto-generated method stub
         return this.name;
     }
+
     /**
      * to take the icons path.
-     * @return path
-     *          the path of the icon.
+     * 
+     * @return path the path of the icon.
      */
     public String getPath() {
         String path = "/icons/" + this.name.replace('.', ' ') + ".png";
         path = path.replaceAll(" ", "");
         return path;
     }
-    /** 
+
+    /**
      * to take the background accociate to the type of icon and dialog.
-     * @return path
-     *          the path of the background.
+     * 
+     * @return path the path of the background.
      */
     public String getBackgound() {
         String path = "/icons/" + this.name.replace('.', ' ') + "Background.png";
@@ -53,4 +54,4 @@ public enum IconType {
         return path;
     }
 
-}
+};

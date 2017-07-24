@@ -96,8 +96,7 @@ public final class Controller implements ViewObserver {
                 Notification.drawUploadDialog(savedGameList());
                 this.view.switchScene(nome, savedGameList());
             } else {
-                view.drawNotification("There aren't game to upload, create a new one! Click 'NEW GAME'!",
-                        IconType.INFO); // cancel.
+                //view.drawNotification("There aren't game to upload, create a new one! Click 'NEW GAME'!", IconType.INFO); // cancel.
             }
         } else
             this.view.switchScene(nome);
@@ -117,15 +116,14 @@ public final class Controller implements ViewObserver {
     public void newGame(final Map<CharacterCard, PlayerType> m) {
         try {
             model = GameInit.getInstance().initGame(m);
-            view.drawNotification("I TURNI SONO: ", IconType.INFO);
-            view.drawNotification("It's " + model.getCurrentPlayer().getName() + " turn!", IconType.INFO);
-            this.view.switchScene("BOARDSCENE", model.getPlayers()); // non
-                                                                     // torna
-                                                                     // lista
+            //view.drawNotification("I TURNI SONO: ", IconType.INFO);
+            //view.drawNotification("It's " + model.getCurrentPlayer().getName() + " turn!", IconType.INFO);
+            //this.view.switchScene("BOARDSCENE", model.getPlayers()); 
+//model.getPlayers() NON TORNA UNA LISTA.
             this.playGame();
         } catch (IOException e) {
             e.printStackTrace();
-            view.drawNotification("You have to select minimum 3 character", IconType.ERROR);
+            //view.drawNotification("You have to select minimum 3 character", IconType.ERROR);
         }
     }
 
@@ -168,11 +166,11 @@ public final class Controller implements ViewObserver {
         try {
             model.nextTurn();
             view.setCurrentPlayer(model.getCurrentPlayer());
-            view.drawNotification("It's " + model.getCurrentPlayer().getName().toString() + "turn!", IconType.INFO);
+            //view.drawNotification("It's " + model.getCurrentPlayer().getName().toString() + "turn!", IconType.INFO);
             playGame();
         } catch (Exception e) {
             e.printStackTrace();
-            view.drawNotification("BASTA I GIOCATORI SONO FINITI QUELLO ATTUALE HA VINTO!", IconType.ERROR);
+            //view.drawNotification("BASTA I GIOCATORI SONO FINITI QUELLO ATTUALE HA VINTO!", IconType.ERROR);
         }
     }
 
@@ -194,7 +192,7 @@ public final class Controller implements ViewObserver {
                 }
                 // HA VINTO, FINITO DIREI!!
 
-                view.drawNotification(str, IconType.INFO);
+                //view.drawNotification(str, IconType.INFO);
 
             } else {
                 str = "Accusa non vinta del  giocatore " + model.getCurrentPlayer().getName().toString()
@@ -219,7 +217,7 @@ public final class Controller implements ViewObserver {
             if (win) {
                 gameFinished(); // per quel giocatore solo!!
             } else {
-                view.drawNotification("You can't accuse now!", IconType.ERROR);
+                //view.drawNotification("You can't accuse now!", IconType.ERROR);
             }
         }
     }
@@ -233,7 +231,7 @@ public final class Controller implements ViewObserver {
             if (sol.isPresent()) {
 
                 str = "guess : scoperta la carta" + sol.get().getY().getCardType().toString(); // CONTROLLA!
-                view.drawNotification(str, IconType.INFO); // mostro la carta
+                //view.drawNotification(str, IconType.INFO); // mostro la carta
                 // scoperta
 
                 PlayerInfo p = model.getCurrentPlayer();
@@ -276,7 +274,7 @@ public final class Controller implements ViewObserver {
             // l'IA aggiorna "da sola" anche mentre giocano gli altri.
             else {
                 // non si è ottenuta alcuna carta
-                view.drawNotification("nessuna carta ottenuta", IconType.INFO); // mostro
+                //view.drawNotification("nessuna carta ottenuta", IconType.INFO); // mostro
                 // la
                 // carta
                 // scoperta
@@ -297,7 +295,7 @@ public final class Controller implements ViewObserver {
             }
             checkPermission = 0;
         } else {
-            view.drawNotification("You can't guess now!", IconType.ERROR);
+            //view.drawNotification("You can't guess now!", IconType.ERROR);
         }
     }
 
@@ -340,7 +338,7 @@ public final class Controller implements ViewObserver {
         if (!vittoria) {
             pAttual = model.getCurrentPlayer();
             dado = model.rollDices();
-            view.drawNotification("Dice result: " + dado, IconType.DICE);
+            //view.drawNotification("Dice result: " + dado, IconType.DICE);
             Set<RoomCard> stanze = model.getReachableRooms(dado);
             if (pAttual.getType() == PlayerType.AI) {
 
@@ -367,14 +365,14 @@ public final class Controller implements ViewObserver {
                 // ALTRI METODI CHE RIGUARDANO L'IA --> li scrivo qui
 
             } else {
-                view.drawNotification("Dice result: " + dado, IconType.DICE);
+                //view.drawNotification("Dice result: " + dado, IconType.DICE);
                 view.showReachableRooms(stanze, dado);
                 // verranno mostrate le carte a video e si segue su chooseroom,
                 // magari si fa la stessa notifica con tutte e due le cose.
             }
 
         } else {
-            view.drawNotification("PARTITA TERMINATA", IconType.INFO);
+            //view.drawNotification("PARTITA TERMINATA", IconType.INFO);
             this.gameFinished();// se la partita è terminata chiama quit, non
                                 // game finisced!!
         }
