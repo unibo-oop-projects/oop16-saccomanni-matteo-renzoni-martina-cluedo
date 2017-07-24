@@ -1,19 +1,24 @@
 package view.drawwindow;
 
 import java.util.List;
-
-import javax.swing.Icon;
-
 import application.ViewObserver;
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
+import javafx.geometry.HPos;
 import javafx.geometry.Pos;
 import javafx.geometry.Side;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.Background;
+import javafx.scene.layout.BackgroundImage;
 import javafx.scene.layout.BackgroundPosition;
+import javafx.scene.layout.BackgroundRepeat;
 import javafx.scene.layout.BackgroundSize;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.ColumnConstraints;
@@ -24,8 +29,10 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 import utilities.enumerations.CharacterCard;
+import utilities.enumerations.IconType;
 import utilities.enumerations.RoomCard;
 import utilities.enumerations.WeaponCard;
+import view.MenuScene;
 import view.ViewImpl;
 
 /**
@@ -50,7 +57,7 @@ public final class Notification {
      * @param icon
      *            notification icon.
      */
-    public static void drawNotification(final Stage stage, final String content, final Icon icon) {
+    public static void drawNotification(final Stage stage, final String content, final IconType icon) {
 
         final GridPane homePane = new GridPane();
         homePane.setAlignment(Pos.CENTER);
@@ -63,15 +70,16 @@ public final class Notification {
 
         final Stage dialog = new Stage();
         dialog.initStyle(StageStyle.UNDECORATED);
-        BackgroundPosition pos = new BackgroundPosition(Side.LEFT, 0, false, Side.TOP, 0, false);
-        BackgroundSize size = new BackgroundSize(10, 10, false, false, false, false);
-        /*
-         * homePane.setBackground(new Background(new BackgroundImage(new
-         * Image(icon.getBackgound()), BackgroundRepeat.REPEAT,
-         * BackgroundRepeat.REPEAT, pos, size))); ImageView imageIcon = new
-         * ImageView(icon.getPath()); imageIcon.setFitHeight(100);
-         * imageIcon.setPreserveRatio(true); homePane.add(imageIcon, 1, 0);
-         */
+        final BackgroundPosition pos = new BackgroundPosition(Side.LEFT, 0, false, Side.TOP, 0, false);
+        final BackgroundSize size = new BackgroundSize(10, 10, false, false, false, false);
+
+        homePane.setBackground(new Background(new BackgroundImage(new Image(icon.getBackgound()),
+                BackgroundRepeat.REPEAT, BackgroundRepeat.REPEAT, pos, size)));
+
+        final ImageView imageIcon = new ImageView(icon.getPath());
+        imageIcon.setFitHeight(100);
+        imageIcon.setPreserveRatio(true);
+        homePane.add(imageIcon, 1, 0);
 
         final Scene scene = new Scene(homePane);
         dialog.initOwner(stage);
@@ -155,32 +163,26 @@ public final class Notification {
 
         comboBoxChar.getValue();
 
-        /*
-         * System.out.println(" path : #" +
-         * comboBoxChar.getValue().getImagePath() + "#"); final ImageView iv =
-         * new ImageView(new
-         * Image(MenuScene.class.getResourceAsStream(comboBoxChar.getValue().
-         * getImagePath()))); iv.setPreserveRatio(true); iv.setFitHeight(100);
-         * pane.setHalignment(iv, HPos.CENTER);
-         * 
-         * comboBoxChar.getSelectionModel().selectedItemProperty().addListener(
-         * new ChangeListener(){
-         * 
-         * @Override public void changed(ObservableValue arg0, Object arg1,
-         * Object arg2) {
-         * iv.setImage(newImage(MenuScene.class.getResourceAsStream(((
-         * CharacterCard)arg2). getImagePath())));
-         * 
-         * System.out.println( "prova " + ((CharacterCard)arg2).getImagePath());
-         * }
-         * 
-         * });
-         */
+        System.out.println(" path : #" + comboBoxChar.getValue().getImagePath() + "#");
+        final ImageView iv = new ImageView(
+                new Image(MenuScene.class.getResourceAsStream(comboBoxChar.getValue().getImagePath())));
+        iv.setPreserveRatio(true);
+        iv.setFitHeight(100);
+        pane.setHalignment(iv, HPos.CENTER);
+        comboBoxChar.getSelectionModel().selectedItemProperty().addListener(new ChangeListener() {
+            @Override
+            public void changed(final ObservableValue arg0, final Object arg1, final Object arg2) {
+                iv.setImage(new Image(MenuScene.class.getResourceAsStream(((CharacterCard) arg2).getImagePath())));
+
+                System.out.println("prova " + ((CharacterCard) arg2).getImagePath());
+            }
+
+        });
 
         pane.add(comboBoxChar, 0, 0);
         pane.add(comboBoxWea, 1, 0);
         pane.add(comboBoxRoom, 2, 0);
-        // pane.add(iv, 0, 1);
+        pane.add(iv, 0, 1);
 
         drawDialog(title, pane);
     }
@@ -208,14 +210,11 @@ public final class Notification {
         final Stage dialog = new Stage();
         dialog.initStyle(StageStyle.UNDECORATED);
 
-        BackgroundPosition pos = new BackgroundPosition(Side.LEFT, 0, false, Side.TOP, 0, false);
-        BackgroundSize size = new BackgroundSize(10, 10, false, false, false, false);
+        final BackgroundPosition pos = new BackgroundPosition(Side.LEFT, 0, false, Side.TOP, 0, false);
+        final BackgroundSize size = new BackgroundSize(10, 10, false, false, false, false);
 
-        /*
-         * homePane.setBackground(new Background(new BackgroundImage(new
-         * Image(Icon.DIALOG.getBackgound()), BackgroundRepeat.REPEAT,
-         * BackgroundRepeat.REPEAT, pos, size)));
-         */
+        pane.setBackground(new Background(new BackgroundImage(new Image(IconType.DIALOG.getBackgound()),
+                BackgroundRepeat.REPEAT, BackgroundRepeat.REPEAT, pos, size)));
 
         ok.setOnAction(new EventHandler<ActionEvent>() {
             @Override
@@ -241,12 +240,17 @@ public final class Notification {
 
     }
 
+    /**
+     * Dialog window to ask if you want to save.
+     * @param ob
+     *          observer.
+     */
     public static void showExitOption(final ViewObserver ob) {
 
         final BorderPane pane = new BorderPane();
-        Button save = new Button("SAVE AND EXIT");
-        Button exit = new Button("EXIT WITHOUT SAVE");
-        Button cancel = new Button("CANCEL");
+        final Button save = new Button("SAVE AND EXIT");
+        final Button exit = new Button("EXIT WITHOUT SAVE");
+        final Button cancel = new Button("CANCEL");
         pane.setLeft(save);
         pane.setCenter(exit);
         pane.setRight(cancel);
@@ -255,14 +259,14 @@ public final class Notification {
             @Override
             public void handle(final ActionEvent event) {
                 ob.saveClick();
-                // ob.switchScene("MENUSCENE");
+                ob.switchScene("MENUSCENE");
             }
         });
 
         exit.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(final ActionEvent event) {
-                // ob.switchScene("MENUSCENE");
+                ob.switchScene("MENUSCENE");
             }
         });
 

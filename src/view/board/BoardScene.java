@@ -30,7 +30,7 @@ import model.player.Player;
  */
 public final class BoardScene {
     private static final String BOARD = "images/board.jpg";
-    //private static final String PAWN = "images/ColonelMustardPawn.png";
+    // private static final String PAWN = "images/ColonelMustardPawn.png";
     private static final String BACKGROUND = "images/background.png";
     /**
      * Screen Height.
@@ -52,7 +52,6 @@ public final class BoardScene {
     private static final double boardStartPositionY = (SCREEN_H - BOARD_H) / 2;
     private static final double cellSize = BOARD_H / 19;
 
-
     /**
      * Constructor.
      */
@@ -65,10 +64,9 @@ public final class BoardScene {
      * 
      * @param l
      *            list of player selected to play.
-     * @return pane 
-     *          pane to show.
+     * @return pane pane to show.
      */
-    public static Parent createScene(final List<Object> l) { //CONTROLLA
+    public static Parent createScene(final List<Object> l) {
         ViewObserver observer = Controller.getController();
 
         final GridPane pane = new GridPane();
@@ -86,14 +84,14 @@ public final class BoardScene {
         final double pawnHeight = cellSize * 0.8;
         ImageView pawnIm;
         Player pl;
-        /*
-         * for ( Object p : l){ pl= (Player)p; 
-         * // per ogni giocatore inserito dall'utente 
-         * pawnIm = new ImageView(pl.getName().getPawnPath());
-         * pawnIm.setFitHeight(pawnHeight); pawnIm.setPreserveRatio(true);
-         * move(pawnIm, pl.getCell().getX(), pl.getCell().getY());
-         * centerPane.getChildren().add(pawnIm); }
-         */
+        for (final Object p : l) {
+            pl = (Player) p;
+            pawnIm = new ImageView(pl.getName().getPawnPath());
+            pawnIm.setFitHeight(pawnHeight);
+            pawnIm.setPreserveRatio(true);
+            //move(pawnIm, pl.getCell().getX(), pl.getCell().getY());
+            centerPane.getChildren().add(pawnIm);
+        }
 
         final GridPane rightPane = new GridPane();
         rightPane.setAlignment(Pos.CENTER);
@@ -145,13 +143,13 @@ public final class BoardScene {
         guess.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(final ActionEvent event) {
-                //observer.switchScene("GUESS");
+                observer.switchScene("GUESS");
             }
         });
         accuse.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(final ActionEvent event) {
-                //observer.switchScene("ACCUSE");
+                observer.switchScene("ACCUSE");
             }
         });
         endturn.setOnAction(new EventHandler<ActionEvent>() {
@@ -170,7 +168,7 @@ public final class BoardScene {
         quit.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(final ActionEvent event) {
-                //observer.quitClick();
+                observer.quitClick();
             }
         });
         return pane;

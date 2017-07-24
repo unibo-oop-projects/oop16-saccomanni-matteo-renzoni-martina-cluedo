@@ -8,6 +8,7 @@ import javax.swing.Icon;
 import application.ViewObserver;
 import javafx.application.Application;
 import model.player.PlayerInfo;
+import utilities.enumerations.IconType;
 import utilities.enumerations.RoomCard;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
@@ -43,10 +44,9 @@ public class ViewImpl extends Application implements View {
     private static Stage primaryStage;
 
    @Override 
-   public void setObserver(ViewObserver observer) {
-       
+   public void setObserver(final ViewObserver observer) {
    }
-     
+
     /**
      * Utility method to set the Stage.
      * 
@@ -133,7 +133,7 @@ public class ViewImpl extends Application implements View {
     }
 
     @Override
-    public void drawNotification(final String str, final Icon icon) {
+    public void drawNotification(final String str, final IconType icon) {
         Notification.drawNotification(getPrimaryStage(), str, icon);
     }
 

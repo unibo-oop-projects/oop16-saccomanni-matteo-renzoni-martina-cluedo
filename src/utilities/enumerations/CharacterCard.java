@@ -57,6 +57,28 @@ public enum CharacterCard implements Card {
     }
 
     /**
+     * Method which return the path of the character cards images.
+     * @return pathim
+     *          path of the image
+     */
+    public String getImagePath() {
+        String pathim = "/images/" + this.name.replace('.', ' ') + ".png";
+        pathim = pathim.replaceAll(" ", "");
+        return pathim;
+    }
+
+    /**
+     * Method which return the right pawn color acociate with the character.
+     * @return pathpawn
+     *          path of the pawn
+     */
+    public String getPawnPath() {
+        String pathpawn = "/images/" + this.name.replace('.', ' ') + "pawn.png";
+        pathpawn = pathpawn.replaceAll(" ", "");
+        return pathpawn;
+    }
+
+    /**
      * Returns all character cards.
      * 
      * @return a list of character cards

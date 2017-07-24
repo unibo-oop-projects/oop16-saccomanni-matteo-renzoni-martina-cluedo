@@ -3,6 +3,7 @@ package view;
 import java.util.List;
 import java.util.Set;
 import model.player.PlayerInfo;
+import utilities.enumerations.IconType;
 import utilities.enumerations.RoomCard;
 import javax.swing.Icon;
 
@@ -48,7 +49,7 @@ public interface View {
      * @param icon
      *            icon to show in the window.
      */
-    void drawNotification(String str, Icon icon);
+    void drawNotification(String str, IconType icon);
 
     /**
      * Method which show Exit or/and Save the play after quitclick.
@@ -71,8 +72,7 @@ public interface View {
      * @param player
      *            it take the new position from the model.
      */
-    void updatePlayerPosition(PlayerInfo player); //PLAYER PERCHE' DENTRO HA GIA' INTEGRATA LA POSIZIONE.
- // PLAYER PERCHE' DENTRO HA GIA'
+    void updatePlayerPosition(PlayerInfo player);
     /**
      * Show the list of saved game on screen.
      * 

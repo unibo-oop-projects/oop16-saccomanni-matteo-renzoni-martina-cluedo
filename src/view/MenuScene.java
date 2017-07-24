@@ -56,7 +56,7 @@ public final class MenuScene {
                 if (results.isPresent()) {
 
                     if (results.get() == ButtonType.OK) {
-                        // observer.closeApp();
+                        //observer.closeApp();
                     } else {
                         alert.close();
                     }
@@ -69,14 +69,14 @@ public final class MenuScene {
         newgame.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(final ActionEvent event) {
-                //observer.switchScene("SETUPGAME");
+                observer.switchScene("SETUPGAME");
             }
         });
 
         loadgame.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(final ActionEvent event) {
-                //observer.switchScene("UPLOADGAME");
+                observer.switchScene("UPLOADGAME");
             }
         });
 
