@@ -25,7 +25,7 @@ public interface ViewObserver {
     /**
      * Quit game.
      */
-    void quit();
+    void quitClick();
 
     /**
      * End your turn.
@@ -115,5 +115,6 @@ public interface ViewObserver {
      *            the selected room.
      */
     void resumeSelectedClick(String roomname);
+
 
 }
