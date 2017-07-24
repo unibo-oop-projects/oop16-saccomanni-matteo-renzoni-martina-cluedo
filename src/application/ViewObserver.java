@@ -23,7 +23,7 @@ public interface ViewObserver {
     void chooseRoom(RoomCard selectedRoom, int dado);
 
     /**
-     * Quit game.
+     * Quit game and return to the menu scene.
      */
     void quitClick();
 
@@ -121,6 +121,10 @@ public interface ViewObserver {
      *          name of the new scene
      */
     void switchScene(String name);
+    /**
+     * Close the application.
+     */
+    void closeApp();
 
 
 }

@@ -133,7 +133,7 @@ public final class Controller implements ViewObserver {
             Notification.showExitOption(this);
         }
     }
-
+    @Override
     public void closeApp() {
         stopMusic();
         System.exit(0);
