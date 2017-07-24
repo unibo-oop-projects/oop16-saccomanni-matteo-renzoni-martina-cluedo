@@ -15,6 +15,7 @@ import com.google.common.base.Optional;
 import com.google.common.base.Preconditions;
 
 import model.board.Cell;
+import model.board.Position;
 import model.cards.Card;
 import model.cards.Solution;
 import utilities.Pair;
@@ -31,9 +32,8 @@ public class HumanPlayer implements Player {
 
     private final CharacterCard name;
     private final PlayerType type;
-    private Cell position;
+    private Cell occupiedCell;
     private final ImmutableSet<Card> cards;
-    private final Set<Card> commonCards;
     private final Map<Card, Boolean> hints;
     private String notes;
     private Optional<RoomCard> lastSuspectRoom;
@@ -60,19 +60,17 @@ public class HumanPlayer implements Player {
             final Set<Card> cards, final Set<Card> commonCards) {
         this.name = name;
         this.type = type;
-        this.position = initialPosition;
+        this.occupiedCell = initialPosition;
+        this.occupiedCell.setOccupied();
         this.cards = ImmutableSet.copyOf(cards);
-        this.commonCards = Sets.newHashSet(commonCards);
         this.notes = "";
         this.history = new ArrayList<>();
         this.lastSuspectRoom = Optional.absent();
-
         this.hints = new HashMap<>();
         final List<Card> allCards = Card.getAllCards();
         allCards.forEach(c -> this.hints.put(c, false));
         this.cards.forEach(c -> this.hints.put(c, true));
-        this.commonCards.forEach(c -> this.hints.put(c, true));
-
+        commonCards.forEach(c -> this.hints.put(c, true));
         this.outOfGame = false;
         this.shownCards = HashMultimap.create();
     }
@@ -89,29 +87,38 @@ public class HumanPlayer implements Player {
 
     @Override
     public Set<Card> getCards() {
-        return Sets.union(this.cards, this.commonCards);
+        return ImmutableSet.copyOf(this.cards);
     }
 
     @Override
-    public void addPlayerCards(final Player player) {
+    public void registerPlayerCards(final PlayerInfo player) {
+        Preconditions.checkNotNull(player);
         Preconditions.checkState(player.isOut(), "Player doesn't left the game");
-        this.commonCards.addAll(player.getCards());
         player.getCards().forEach(c -> this.hints.put(c, true));
     }
 
     @Override
-    public Cell getCell() {
-        return this.position;
+    public void setCell(final Cell destinationCell) {
+        Preconditions.checkNotNull(destinationCell);
+        Preconditions.checkState(!destinationCell.isOccupied());
+        this.occupiedCell.setFree();
+        this.occupiedCell = destinationCell;
+        this.occupiedCell.setOccupied();
     }
 
     @Override
-    public void setCell(final Cell newPosition) {
-        this.position = newPosition;
+    public Optional<RoomCard> getRoom() {
+        return this.occupiedCell.getRoom();
+    }
+
+    @Override
+    public Position getPosition() {
+        return this.occupiedCell.getPosition();
     }
 
     @Override
     public boolean canSuspect() {
-        return !this.getCell().getRoom().equals(this.lastSuspectRoom) && this.getCell().getRoom().isPresent();
+        return !getRoom().equals(this.lastSuspectRoom) && getRoom().isPresent();
     }
 
     @Override
@@ -151,12 +158,7 @@ public class HumanPlayer implements Player {
     }
 
     @Override
-    public boolean holdsCard(final Card card) {
-        return this.cards.contains(card) || this.commonCards.contains(card);
-    }
-
-    @Override
-    public Optional<Card> showCard(final Player opponent, final Solution reqCards) {
+    public Optional<Card> showCard(final PlayerInfo opponent, final Solution reqCards) {
         final Set<Card> availableCards = Sets
                 .newHashSet(Iterables.filter(this.cards, c -> reqCards.getCards().contains(c)));
         final Set<Card> oldCards = Sets.intersection(availableCards, this.shownCards.get(opponent.getName()));
@@ -195,9 +197,8 @@ public class HumanPlayer implements Player {
 
     @Override
     public String toString() {
-        return "HumanPlayer [name=" + name + ", type=" + type + ", position=" + position + ", cards=" + cards
-                + ", commonCards=" + commonCards + ", hints=" + hints + ", notes=" + notes + ", lastSuspectRoom="
-                + lastSuspectRoom + ", history=" + history + ", outOfGame=" + outOfGame + ", shownCards=" + shownCards
-                + "]";
+        return "HumanPlayer [name=" + name + ", type=" + type + ", position=" + occupiedCell + ", cards=" + cards
+                + ", hints=" + hints + ", notes=" + notes + ", lastSuspectRoom=" + lastSuspectRoom + ", history="
+                + history + ", outOfGame=" + outOfGame + ", shownCards=" + shownCards + "]";
     }
 }

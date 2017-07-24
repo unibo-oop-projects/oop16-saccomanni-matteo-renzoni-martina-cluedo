@@ -2,8 +2,10 @@ package model;
 
 import java.io.Serializable;
 import java.util.List;
+import java.util.Set;
 
 import model.board.Board;
+import model.cards.Card;
 import model.cards.Solution;
 import model.player.Player;
 
@@ -18,26 +20,30 @@ public final class ModelMemento implements Serializable {
     private final Board gameBoard;
     private final List<Player> players;
     private final Solution solution;
-    private final int currentPlayer;
+    private final int curPlayer;
+    private final Set<Card> commonCards;
 
     /**
      * Creates an instance of ModelMemento.
      * 
      * @param gameBoard
      *            the game board
-     * @param players
-     *            the players of the game
      * @param solution
      *            the solution of the game
-     * @param currentPlayer
+     * @param players
+     *            the players of the game
+     * @param curPlayer
      *            the current player
+     * @param commonCards
+     *            the cards known to all players
      */
-    public ModelMemento(final Board gameBoard, final List<Player> players, final Solution solution,
-            final int currentPlayer) {
+    public ModelMemento(final Board gameBoard, final Solution solution, final List<Player> players, final int curPlayer,
+            final Set<Card> commonCards) {
         this.gameBoard = gameBoard;
         this.players = players;
         this.solution = solution;
-        this.currentPlayer = currentPlayer;
+        this.curPlayer = curPlayer;
+        this.commonCards = commonCards;
     }
 
     /**
@@ -55,7 +61,7 @@ public final class ModelMemento implements Serializable {
      * @return the list of players
      */
     public List<Player> getPlayers() {
-        return players;
+        return this.players;
     }
 
     /**
@@ -64,7 +70,7 @@ public final class ModelMemento implements Serializable {
      * @return the solution of the game
      */
     public Solution getSolution() {
-        return solution;
+        return this.solution;
     }
 
     /**
@@ -73,6 +79,15 @@ public final class ModelMemento implements Serializable {
      * @return the current player
      */
     public int getCurrentPlayer() {
-        return currentPlayer;
+        return this.curPlayer;
+    }
+
+    /**
+     * Returns the cards known to all players.
+     * 
+     * @return the cards known to all players
+     */
+    public Set<Card> getCommonCards() {
+        return this.commonCards;
     }
 }

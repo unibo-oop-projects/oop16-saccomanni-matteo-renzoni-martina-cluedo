@@ -104,8 +104,8 @@ public final class GameInit {
             }
         });
 
-        final Model model = new ModelImpl(gameBoard, gamePlayers, gameSolution, rand.nextInt(gamePlayers.size()));
-        AIManager.getInstance().init(model);
+        final Model model = new ModelImpl(gameBoard, gameSolution, gamePlayers, rand.nextInt(gamePlayers.size()),
+                commonCards);
         return model;
     }
 
@@ -119,9 +119,8 @@ public final class GameInit {
      */
     public Model loadGame(final ModelMemento memento) {
         Preconditions.checkNotNull(memento);
-        final Model model = new ModelImpl(memento.getGameBoard(), memento.getPlayers(), memento.getSolution(),
-                memento.getCurrentPlayer());
-        AIManager.getInstance().init(model);
+        final Model model = new ModelImpl(memento.getGameBoard(), memento.getSolution(), memento.getPlayers(),
+                memento.getCurrentPlayer(), memento.getCommonCards());
         return model;
     }
 
@@ -131,7 +130,6 @@ public final class GameInit {
     public void reset() {
         this.alreadyInitialized = false;
         this.rand = new Random();
-        AIManager.getInstance().reset();
     }
 
     private Cell startPosition(final Board gameBoard) {

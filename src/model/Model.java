@@ -8,13 +8,13 @@ import com.google.common.base.Optional;
 import model.board.Position;
 import model.cards.Card;
 import model.cards.Solution;
-import model.player.Player;
+import model.player.PlayerInfo;
 import utilities.Pair;
 import utilities.enumerations.RoomCard;
 
 /**
- * Model interface in MVC pattern. It contains the main methods of the logic of
- * the game.
+ * It represents the interface of the model in MVC pattern. It contains the main
+ * methods of the logic of the game.
  */
 public interface Model {
 
@@ -23,17 +23,24 @@ public interface Model {
      * 
      * @return the current player.
      */
-    Player getCurrentPlayer();
+    PlayerInfo getCurrentPlayer();
 
     /**
      * Returns all the players of the current game.
      * 
      * @return the players of the current game.
      */
-    List<Player> getPlayers();
+    List<PlayerInfo> getPlayers();
 
     /**
-     * Ends a player turn and change the current player to the next one.
+     * Returns a set containing the cards known to all players.
+     * 
+     * @return a set containing the cards known to all players
+     */
+    Set<Card> getCommonCards();
+
+    /**
+     * Ends a player turn and changes the current player to the next one.
      */
     void nextTurn();
 
@@ -50,7 +57,7 @@ public interface Model {
      * @param steps
      *            the number of steps the player can do from his current
      *            position
-     * @return a list of the reachable rooms from the current position.
+     * @return a list of the reachable rooms from the current position
      */
     Set<RoomCard> getReachableRooms(int steps);
 
@@ -59,7 +66,7 @@ public interface Model {
      * will be placed in the nearest cell on the board he could reach.
      * 
      * @param destinationRoom
-     *            the room where the player want to reach
+     *            the room the player want to reach
      * @param steps
      *            the number of steps the player can do from his current
      *            position
@@ -69,21 +76,23 @@ public interface Model {
 
     /**
      * Checks a suspect. If one of the other players have one of the cards
-     * contained in the suspect, it returns that card that for sure it isn't
-     * contained in the game solution. Otherwise returns nothing.
+     * contained in the suspect, it returns a pair containing that card, that
+     * for sure it isn't in the game solution, and the player that owns it.
+     * Otherwise returns nothing.
      * 
      * @param suspect
-     *            The suspect of the player: triple of cards, one of each type
-     * @return if possible, a card of another player that disprove the suspect
+     *            the suspect of the player: triple of cards, one of each type
+     * @return a pair containing a card of another player and the player itself
+     *         that can disprove the suspect
      */
-    Optional<Pair<Player, Card>> disproveSuspect(Solution suspect);
+    Optional<Pair<PlayerInfo, Card>> disproveSuspect(Solution suspect);
 
     /**
-     * Checks the indicated solution. If the solution is correct (match the
+     * Checks the indicated solution. If the solution is correct (matches the
      * solution of the game) the player wins, otherwise the player is out.
      * 
      * @param possibleSolution
-     *            The proposed solution: a triple of cards, one of each type
+     *            the proposed solution: a triple of cards, one of each type
      * @return true if the solution is correct, false otherwise
      */
     boolean checkSolution(Solution possibleSolution);
@@ -95,7 +104,7 @@ public interface Model {
      * @param player
      *            the player to be removed
      */
-    void removePlayer(Player player);
+    void removePlayer(PlayerInfo player);
 
     /**
      * Quits the game.
@@ -103,9 +112,16 @@ public interface Model {
     void endGame();
 
     /**
-     * Returns the AIManager singleton.
+     * Returns true if the game is over, false otherwise.
      * 
-     * @return the AIManager singleton
+     * @return true if the game is over, false otherwise
      */
-    AIManagerInterface getAIManager();
+    boolean isOver();
+
+    /**
+     * Returns the AIManager.
+     * 
+     * @return the AIManager
+     */
+    AIManager getAIManager();
 }

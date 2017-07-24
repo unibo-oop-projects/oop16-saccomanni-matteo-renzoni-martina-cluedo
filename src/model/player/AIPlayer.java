@@ -12,9 +12,9 @@ import java.util.stream.Collectors;
 import com.google.common.collect.ArrayListMultimap;
 import com.google.common.collect.ArrayTable;
 import com.google.common.collect.HashMultimap;
-import com.google.common.collect.ImmutableTable;
 import com.google.common.collect.Iterables;
 import com.google.common.collect.ListMultimap;
+import com.google.common.collect.Sets;
 
 import model.board.Cell;
 import model.cards.Card;
@@ -35,6 +35,7 @@ public class AIPlayer extends HumanPlayer {
     private final HashMultimap<CharacterCard, Set<Card>> unknownClues;
     private final ArrayTable<Card, CharacterCard, HoldingStatus> decks;
     private final Map<CardType, Card> solution;
+    private final Set<Card> commonCards;
 
     /**
      * Creates an instance of PlayerImpl.
@@ -58,9 +59,10 @@ public class AIPlayer extends HumanPlayer {
         this.solution = new HashMap<>();
         this.unknownClues = HashMultimap.create();
         this.decks = ArrayTable.create(Card.getAllCards(), players);
+        this.commonCards = commonCards;
         this.decks.rowKeyList().forEach(card -> {
             this.decks.columnKeyList().forEach(player -> this.decks.put(card, player, HoldingStatus.MAYBE));
-            if (holdsCard(card)) {
+            if (getCards().contains(card) || this.commonCards.contains(card)) {
                 playerHasCard(card, name);
             } else {
                 playerNoCard(card, name);
@@ -69,8 +71,8 @@ public class AIPlayer extends HumanPlayer {
     }
 
     @Override
-    public void addPlayerCards(final Player player) {
-        super.addPlayerCards(player);
+    public void registerPlayerCards(final PlayerInfo player) {
+        super.registerPlayerCards(player);
         player.getCards().forEach(c -> playerHasCard(c, getName()));
         this.decks.column(player.getName()).forEach((card, value) -> {
             if (value.equals(HoldingStatus.MAYBE)) {
@@ -78,15 +80,6 @@ public class AIPlayer extends HumanPlayer {
             }
         });
         this.unknownClues.removeAll(player.getName());
-    }
-
-    /**
-     * Returns the table of decks. Used by AI players.
-     * 
-     * @return the table of decks.
-     */
-    public ImmutableTable<Card, CharacterCard, HoldingStatus> getDecks() {
-        return ImmutableTable.copyOf(this.decks);
     }
 
     /**
@@ -181,8 +174,8 @@ public class AIPlayer extends HumanPlayer {
      * @return a set of cards of a certain type that no other player owns
      */
     public Set<Card> getSafeCards(final CardType type) {
-        final Set<Card> cards = this.getCards().stream().filter(c -> c.getCardType().equals(type))
-                .collect(Collectors.toSet());
+        final Set<Card> cards = Sets.union(getCards(), this.commonCards).stream()
+                .filter(c -> c.getCardType().equals(type)).collect(Collectors.toSet());
         if (this.solution.containsKey(type)) {
             cards.add(this.solution.get(type));
         }
@@ -222,7 +215,7 @@ public class AIPlayer extends HumanPlayer {
                 modified = true;
             }
         }
-        updateHint();
+        updateHints();
         // Then checks if there's only one card for each type of cards that no
         // one still owns. If yes, that card is part of the solution
         final ListMultimap<CardType, Card> uknownCards = ArrayListMultimap.create();
@@ -253,7 +246,7 @@ public class AIPlayer extends HumanPlayer {
         return false;
     }
 
-    private void updateHint() {
+    private void updateHints() {
         // It updates the hints map by marking true the cards that aren't
         // in the solution
         final Map<Card, Boolean> hints = new HashMap<>();
