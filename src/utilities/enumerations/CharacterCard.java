@@ -11,9 +11,9 @@ import model.cards.Card;
 public enum CharacterCard implements Card {
 
     /**
-     * Rev. Green card.
+     * Reverend Green card.
      */
-    GREEN("Rev. Green"),
+    GREEN("Reverend Green"),
 
     /**
      * Mrs. Peacock card.
