@@ -11,9 +11,9 @@ import model.cards.Card;
 public enum RoomCard implements Card {
 
     /**
-     * Study card.
+     * Studio card.
      */
-    STUDY("Study"),
+    STUDIO("Studio"),
 
     /**
      * Kitchen card.
@@ -26,9 +26,9 @@ public enum RoomCard implements Card {
     TROPHYHALL("Trophy Hall"),
 
     /**
-     * Conservatory card.
+     * Greenhouse card.
      */
-    CONSERVATORY("Conservatory"),
+    GREENHOUSE("Greenhouse"),
 
     /**
      * Lounge card.
@@ -41,9 +41,9 @@ public enum RoomCard implements Card {
     BEDROOM("Bedroom"),
 
     /**
-     * Stairs card.
+     * Entrance card.
      */
-    STAIRS("Stairs"),
+    ENTRANCE("Entrance"),
 
     /**
      * Library card.

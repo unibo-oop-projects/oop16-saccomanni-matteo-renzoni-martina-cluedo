@@ -37,7 +37,7 @@ import view.MenuScene;
  */
 public final class SetUpGameScene {
 
-    private static final String BACKGROUND = "images/background.png";
+    private static final String BACKGROUND = "icons/background.png";
 
     /**
      * Constructor.
@@ -52,10 +52,11 @@ public final class SetUpGameScene {
      * @return pane pane to show.
      */
     public static Parent createScene() {
-        ViewObserver observer = Controller.getController();
+        final ViewObserver observer = Controller.getController();
 
         final GridPane pane = new GridPane();
         pane.setAlignment(Pos.CENTER);
+        final Button quit = new Button("QUIT");
 
         Label label = null;
         label = new Label("Select characters:");
@@ -72,19 +73,21 @@ public final class SetUpGameScene {
         c2.setPercentWidth(40);
         final ColumnConstraints c3 = new ColumnConstraints();
         c3.setPercentWidth(30);
+        
         pane.getColumnConstraints().addAll(c1, c2, c3);
         Map<CharacterCard, Pair<ComboBox, ComboBox>> selections = new HashMap<CharacterCard, Pair<ComboBox, ComboBox>>();
 
         for (final CharacterCard personaggio : CharacterCard.getCharacterCards()) {
             label = (new Label(personaggio.toString()));
 
-            System.out.println(" path : #" + personaggio.getImagePath() + "#");
-            final ImageView iv = new ImageView(new Image(MenuScene.class.getResourceAsStream(personaggio.getImagePath())));
+
+            final ImageView iv = new ImageView(
+                    new Image(MenuScene.class.getResourceAsStream(personaggio.getImagePath())));
             iv.setPreserveRatio(true);
             iv.setFitHeight(100);
             label.setGraphic(iv);
             pane.setHalignment(label, HPos.LEFT);
-            pane.add(label, 0, i); // immagini
+            pane.add(label, 0, i);
 
             i++;
         }
@@ -97,14 +100,14 @@ public final class SetUpGameScene {
 
             comboBox1 = new ComboBox();
             comboBox1.getItems().addAll("YES", "NO");
-            comboBox1.setValue("YES");
+            comboBox1.setValue("NO");
 
             pane.setHalignment(comboBox1, HPos.CENTER);
             pane.add(comboBox1, 1, j);
             comboBox2 = new ComboBox();
             comboBox2.getItems().addAll("AI", "HUMAN");
             comboBox2.setValue("HUMAN");
-            pane.setHalignment(comboBox2, HPos.LEFT);
+            pane.setHalignment(comboBox2, HPos.CENTER);
             pane.add(comboBox2, 2, j);
 
             selections.put(pers, new Pair(comboBox1, comboBox2));
@@ -118,25 +121,28 @@ public final class SetUpGameScene {
         final RowConstraints r2 = new RowConstraints();
         r2.setPercentHeight(70);
         final RowConstraints r3 = new RowConstraints();
-        r3.setPercentHeight(15);
+        r3.setPercentHeight(8);
+        final RowConstraints r4 = new RowConstraints();
+        r4.setPercentHeight(7);
 
         panelCenter.getColumnConstraints().addAll(c1, c2, c3);
-        panelCenter.getRowConstraints().addAll(r1, r2, r3);
+        panelCenter.getRowConstraints().addAll(r1, r2, r3, r4);
 
         final BackgroundPosition pos = new BackgroundPosition(Side.LEFT, 0, false, Side.TOP, 0, false);
         final BackgroundSize size = new BackgroundSize(10, 10, false, false, false, false);
 
         panelCenter.setHalignment(pane, HPos.CENTER);
         panelCenter.add(pane, 1, 1);
-        panelCenter.add(new Label("SCEGLI IL TUO PERSONAGGIO"), 1, 0);
+        panelCenter.add(new Label("CHOOSE PLAYERS" ), 1, 0);
         panelCenter.setPrefSize(Toolkit.getDefaultToolkit().getScreenSize().getWidth(),
                 Toolkit.getDefaultToolkit().getScreenSize().getHeight());
 
-        final Button confirm = new Button("Confirm");
+        final Button confirm = new Button("CONFIRM");
 
         panelCenter.add(confirm, 2, 2);
+        panelCenter.add(quit, 2, 3);
 
-        confirm.setOnAction(new EventHandler<ActionEvent>() {
+        confirm.setOnAction(new EventHandler<ActionEvent>() { 
             @Override
             public void handle(final ActionEvent arg0) {
                 final Map<CharacterCard, PlayerType> l = new HashMap<>();
@@ -148,6 +154,13 @@ public final class SetUpGameScene {
                     }
                 }
                 observer.startClick(l);
+            }
+        });
+
+        quit.setOnAction(new EventHandler<ActionEvent>() {
+            @Override
+            public void handle(final ActionEvent arg0) {
+                observer.quitClick();
             }
         });
 

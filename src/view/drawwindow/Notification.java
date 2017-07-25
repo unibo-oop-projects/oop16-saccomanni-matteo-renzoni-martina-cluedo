@@ -1,6 +1,8 @@
 package view.drawwindow;
 
+import java.util.ArrayList;
 import java.util.List;
+import application.Controller;
 import application.ViewObserver;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
@@ -110,12 +112,14 @@ public final class Notification {
 
         pane.setCenter(comboBox);
         for (final Object l2 : l) {
-            comboBox.getItems().add("Partita: " + (String) l2);
+            comboBox.getItems().add((String) l2);
         }
         comboBox.setValue("<Choose which game you want to resume.>");
-        // nel metodo che lo riceve deve controllare prima di
-        // cambiare scena che sia stato selezionayo qualcosa.
-        drawDialog("caricamento salvataggi", pane);
+        // QUALCOSA DEVE ESSERE SELEZIONATO PER FORZA.
+
+        List input = new ArrayList();
+        input.add(comboBox);
+        drawDialog("upload", pane, input);
 
     }
 
@@ -126,7 +130,7 @@ public final class Notification {
      * @param title
      *            title of the dialog box.
      */
-    public static void drawGuessDialog(final String title) {
+    public static void drawGuessDialog(final String type) {
         final GridPane pane = new GridPane();
         pane.setAlignment(Pos.CENTER);
 
@@ -143,48 +147,60 @@ public final class Notification {
         r2.setPercentHeight(60);
         pane.getRowConstraints().addAll(r1, r2);
 
-        final ComboBox<CharacterCard> comboBoxChar = new ComboBox<CharacterCard>();
-        final ComboBox<WeaponCard> comboBoxWea = new ComboBox<WeaponCard>();
         final ComboBox<RoomCard> comboBoxRoom = new ComboBox<RoomCard>();
 
-        for (final CharacterCard pers : CharacterCard.getCharacterCards()) {
-            comboBoxChar.getItems().add(pers);
-        }
-        for (final WeaponCard weap : WeaponCard.getWeaponCards()) {
-            comboBoxWea.getItems().add(weap);
-        }
         for (final RoomCard room : RoomCard.getRoomCards()) {
             comboBoxRoom.getItems().add(room);
         }
 
-        comboBoxChar.setValue(CharacterCard.SCARLETT);
-        comboBoxWea.setValue(WeaponCard.REVOLVER);
         comboBoxRoom.setValue(RoomCard.BILLIARDS);
 
-        comboBoxChar.getValue();
+        List input = new ArrayList();
 
-        System.out.println(" path : #" + comboBoxChar.getValue().getImagePath() + "#");
-        final ImageView iv = new ImageView(
-                new Image(MenuScene.class.getResourceAsStream(comboBoxChar.getValue().getImagePath())));
-        iv.setPreserveRatio(true);
-        iv.setFitHeight(100);
-        pane.setHalignment(iv, HPos.CENTER);
-        comboBoxChar.getSelectionModel().selectedItemProperty().addListener(new ChangeListener() {
-            @Override
-            public void changed(final ObservableValue arg0, final Object arg1, final Object arg2) {
-                iv.setImage(new Image(MenuScene.class.getResourceAsStream(((CharacterCard) arg2).getImagePath())));
+        input.add(comboBoxRoom);
 
-                System.out.println("prova " + ((CharacterCard) arg2).getImagePath());
+        if (!type.equals("choose")) {
+            final ComboBox<CharacterCard> comboBoxChar = new ComboBox<CharacterCard>();
+            final ComboBox<WeaponCard> comboBoxWea = new ComboBox<WeaponCard>();
+
+            for (final CharacterCard pers : CharacterCard.getCharacterCards()) {
+                comboBoxChar.getItems().add(pers);
+            }
+            for (final WeaponCard weap : WeaponCard.getWeaponCards()) {
+                comboBoxWea.getItems().add(weap);
             }
 
-        });
+            comboBoxChar.setValue(CharacterCard.SCARLETT);
+            comboBoxWea.setValue(WeaponCard.REVOLVER);
+            comboBoxChar.getValue();
 
-        pane.add(comboBoxChar, 0, 0);
-        pane.add(comboBoxWea, 1, 0);
+            System.out.println(" path : #" + comboBoxChar.getValue().getImagePath() + "#");
+            final ImageView iv = new ImageView(
+                    new Image(MenuScene.class.getResourceAsStream(comboBoxChar.getValue().getImagePath())));
+            iv.setPreserveRatio(true);
+            iv.setFitHeight(100);
+            pane.setHalignment(iv, HPos.CENTER);
+            comboBoxChar.getSelectionModel().selectedItemProperty().addListener(new ChangeListener() {
+                @Override
+                public void changed(final ObservableValue arg0, final Object arg1, final Object arg2) {
+                    iv.setImage(new Image(MenuScene.class.getResourceAsStream(((CharacterCard) arg2).getImagePath())));
+
+                    System.out.println("prova " + ((CharacterCard) arg2).getImagePath());
+                }
+
+            });
+
+            pane.add(comboBoxChar, 0, 0);
+            pane.add(comboBoxWea, 1, 0);
+            pane.add(iv, 0, 1);
+            input.add(comboBoxChar);
+
+            input.add(comboBoxWea);
+        }
+
         pane.add(comboBoxRoom, 2, 0);
-        pane.add(iv, 0, 1);
 
-        drawDialog(title, pane);
+        drawDialog(type, pane, input);
     }
 
     /**
@@ -192,18 +208,39 @@ public final class Notification {
      * @param string
      * @param pane
      */
-    private static void drawDialog(final String title, final Pane body) {
+    private static void drawDialog(final String type, final Pane body, List input) {
         final GridPane pane = new GridPane();
 
         pane.setAlignment(Pos.CENTER);
         pane.setMinSize(500, 200);
+        String title = "";
+        switch (type) {
+        case "save":
+            title = "Do you want to save before exit?";
+            break;
+        case "upload":
+            title = "Game saved. ";
+            break;
+        case "guess":
+            title = "Choose the character, the weapon and the room for your hypothesis.";
+            break;
+        case "accuse":
+            title = "Choose the character, the weapon and the room for your formal accuse.";
+            break;
+        case "choose":
+            title = "Choose the room where you want to go or the room you want to approach.";
+            break;
+        }
+
         pane.add(new Label(title), 0, 0);
 
         pane.add(body, 0, 1);
 
         pane.setAlignment(Pos.BOTTOM_RIGHT);
         final Button ok = new Button("OK");
-        final Button annulla = new Button("annulla");
+        final Button annulla = new Button("CANCEL");
+        final Button exit = new Button("EXIT");
+
         pane.add(ok, 0, 2);
         pane.add(annulla, 1, 2);
 
@@ -216,10 +253,58 @@ public final class Notification {
         pane.setBackground(new Background(new BackgroundImage(new Image(IconType.DIALOG.getBackgound()),
                 BackgroundRepeat.REPEAT, BackgroundRepeat.REPEAT, pos, size)));
 
+        if (type.equals("save")) {
+            pane.add(exit, 2, 2);
+            exit.setOnAction(new EventHandler<ActionEvent>() {
+                @Override
+                public void handle(final ActionEvent event) {
+                    System.out.println("opkkkkkkkkkkkkkkkkkkkkk" + type);
+                    dialog.close();
+
+                    Controller.getController().switchScene("MENUSCENE");
+
+                }
+            });
+        }
+
         ok.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(final ActionEvent event) {
                 dialog.close();
+                switch (type) {
+                case "save": {
+                    Controller.getController().switchScene("MENUSCENE");
+                    drawNotification(ViewImpl.getPrimaryStage(), "salvataggio effetturato", IconType.INFO);
+                }
+                    ;
+                    break;
+
+                case "upload": {
+                    // System.out.println("ok hai deciso di apririe " +
+                    // ((ComboBox)(input.get(0))).getValue().toString() );
+                    Controller.getController().resumeSelectedClick(((ComboBox) (input.get(0))).getValue().toString());
+                }
+                    ;
+                    break;
+                case "guess": {
+
+                    CharacterCard ch = ((CharacterCard) ((ComboBox) input.get(0)).getValue());
+                    RoomCard room = ((RoomCard) ((ComboBox) input.get(2)).getValue());
+                    WeaponCard we = ((WeaponCard) ((ComboBox) input.get(1)).getValue());
+                    Controller.getController().guessClick(room, we, ch);
+                }
+                    ;
+                    break;
+                case "accuse": {
+                    CharacterCard ch = ((CharacterCard) ((ComboBox) input.get(0)).getValue());
+                    RoomCard room = ((RoomCard) ((ComboBox) input.get(2)).getValue());
+                    WeaponCard we = ((WeaponCard) ((ComboBox) input.get(1)).getValue());
+                    Controller.getController().accuseClick(room, we, ch);
+                }
+                    ;
+                    break;
+
+                }
             }
         });
         annulla.setOnAction(new EventHandler<ActionEvent>() {
@@ -248,36 +333,6 @@ public final class Notification {
      */
     public static void showExitOption(final ViewObserver ob) {
 
-        ViewImpl view = null;
-        view.drawNotification("Do you want to save before exit?", IconType.INFO);
-        /*
-         * final BorderPane pane = new BorderPane(); final Button save = new
-         * Button("SAVE AND EXIT"); final Button exit = new
-         * Button("EXIT WITHOUT SAVE"); final Button cancel = new
-         * Button("CANCEL"); pane.setLeft(save); pane.setCenter(exit);
-         * pane.setRight(cancel);
-         * 
-         * save.setOnAction(new EventHandler<ActionEvent>() {
-         * 
-         * @Override public void handle(final ActionEvent event) {
-         * ob.saveClick(); ob.switchScene("MENUSCENE"); } });
-         * 
-         * exit.setOnAction(new EventHandler<ActionEvent>() {
-         * 
-         * @Override public void handle(final ActionEvent event) {
-         * ob.switchScene("MENUSCENE"); } });
-         * 
-         * cancel.setOnAction(new EventHandler<ActionEvent>() {
-         * 
-         * @Override public void handle(final ActionEvent event) {
-         * 
-         * } });
-         * 
-         * SAVE --> SI CLOSE + OBSERVER.SAVECLICK --> PBSERVER.SIWTCHsTAGE
-         * (MENU) ANNULLA --> SI CLOSE EXIT --> SI CLOSE, OBSERVER.SWITCH TO
-         * MENU
-         */
-
-        // drawDialog("Do you want to save before exit?", pane);
+        drawDialog("save", new Pane(), new ArrayList());
     }
 }

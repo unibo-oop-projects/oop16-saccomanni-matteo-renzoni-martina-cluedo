@@ -3,8 +3,6 @@ package view;
 import java.awt.Toolkit;
 import java.util.List;
 import java.util.Set;
-import javax.swing.Icon;
-
 import application.ViewObserver;
 import javafx.application.Application;
 import model.player.PlayerInfo;
@@ -43,9 +41,9 @@ public class ViewImpl extends Application implements View {
     public static final double BOARD_H = SCREEN_H * 0.95;
     private static Stage primaryStage;
 
-   @Override 
-   public void setObserver(final ViewObserver observer) {
-   }
+    @Override
+    public void setObserver(final ViewObserver observer) {
+    }
 
     /**
      * Utility method to set the Stage.
@@ -75,15 +73,17 @@ public class ViewImpl extends Application implements View {
     public void start(final Stage arg0) throws Exception {
 
         this.setPrimaryStage(arg0);
-        final Scene scene = MenuScene.createScene();
-        // scene.setFill(Color.BLUE);
+        Scene scene = new Scene(MenuScene.createScene());
+        //scene.setFill(Color.BLUE);
         getPrimaryStage().setHeight(SCREEN_H);
         getPrimaryStage().setWidth(SCREEN_W);
         getPrimaryStage().getIcons().add(new Image(ICON));
         getPrimaryStage().setFullScreen(true);
         getPrimaryStage().setFullScreenExitKeyCombination(KeyCombination.NO_MATCH);
         getPrimaryStage().centerOnScreen();
-        getPrimaryStage().setOnCloseRequest(evt -> {evt.consume();});
+        getPrimaryStage().setOnCloseRequest(evt -> {
+            evt.consume();
+        });
         getPrimaryStage().setScene(scene);
         getPrimaryStage().show();
         getPrimaryStage().setResizable(false);
@@ -98,18 +98,27 @@ public class ViewImpl extends Application implements View {
     public void switchScene(final String newScene) {
         Parent scene = null;
         switch (newScene) {
-        case "SETUPGAME":
-            System.out.println("SET UP GAME SCENE");
+        case "MENUSCENE":{
+            scene = MenuScene.createScene();
+            getPrimaryStage().getScene().setRoot(scene);
+        }break;
+        case "SETUPGAME": {
             scene = SetUpGameScene.createScene();
             getPrimaryStage().getScene().setRoot(scene);
+            //ci entra e crea la schermata, ma non la apre.
+        }
             break;
-        case "GUESS":
+        case "GUESS": {
             Notification.drawGuessDialog("Try to guess!");
+        }
             break;
-        case "ACCUSE":
+        case "ACCUSE": {
             Notification.drawGuessDialog("Try your formal accuse!");
+        }
             break;
-        default:
+        default: {
+            System.out.println("NON CI DEVO FINIRE QUA!");
+        }
             break;
 
         }
@@ -157,7 +166,7 @@ public class ViewImpl extends Application implements View {
 
     @Override
     public void showReachableRooms(final Set<RoomCard> r, final int d) {
-        // TODO Auto-generated method stub
+        Notification.drawGuessDialog("choose");
     }
 
 }

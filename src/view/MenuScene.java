@@ -7,6 +7,7 @@ import application.ViewObserver;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.geometry.Pos;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
@@ -28,9 +29,9 @@ public final class MenuScene {
     /**
      * Method which create the menù scene.
      * 
-     * @return scene the scene created to show.
+     * @return parent to show.
      */
-    public static Scene createScene() {
+    public static Parent createScene() {
         ViewObserver observer= Controller.getController();
 
         final GridPane pane = new GridPane();
@@ -92,8 +93,7 @@ public final class MenuScene {
             }
         });
 
-        final Scene scene = new Scene(pane);
-        return scene;
+        return pane;
 
     }
 

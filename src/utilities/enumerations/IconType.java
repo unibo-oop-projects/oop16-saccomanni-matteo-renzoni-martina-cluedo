@@ -11,11 +11,20 @@ public enum IconType {
     /**
      * Error icon.
      */
+    
     ERROR("error"),
     /**
-     * Dice icon.
+     * Yes icon.
      */
-    DICE("dice"),
+    YES("yes"),
+    /**
+     * Game Over icon.
+     */
+    GAMEOVER("game over"),
+    /**
+     * Winner icon.
+     */
+    WINNER("winner"),
     /**
      * Dialog icon.
      */

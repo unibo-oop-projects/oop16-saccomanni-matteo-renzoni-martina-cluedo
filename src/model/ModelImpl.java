@@ -209,7 +209,7 @@ public class ModelImpl implements Model {
     }
 
     private void checkState() {
-        Preconditions.checkState(this.gameOver, "Game is over");
+        Preconditions.checkState(!this.gameOver, "Game is over");
     }
 
     private void saveMemento() {

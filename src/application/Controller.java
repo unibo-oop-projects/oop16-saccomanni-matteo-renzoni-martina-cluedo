@@ -19,6 +19,7 @@ import com.google.common.base.Optional;
 import model.GameInit;
 import model.CareMementoTaker;
 import model.Model;
+import model.ModelImpl;
 import model.ModelMemento;
 import model.board.Position;
 import model.cards.Card;
@@ -78,7 +79,7 @@ public final class Controller implements ViewObserver {
      * 
      * @return the list of the games saved.
      */
-    List savedGameList() {
+    List<String> savedGameList() {
         final File dir = new File("C:/Users/Marti/Desktop/salvataggi");
         final String[] list = dir.list();
         Arrays.sort(list);
@@ -86,17 +87,17 @@ public final class Controller implements ViewObserver {
     }
 
     @Override
-    public void switchScene(final String nome) {
-        if (nome == "UPLOADGAME") {
+    public void switchScene(final String name) {
+        if (name == "UPLOADGAME") {
             if (savedGameList() != null) {
                 Notification.drawUploadDialog(savedGameList());
-                this.view.switchScene(nome, savedGameList());
             } else {
                 view.drawNotification("There aren't game to upload, create a new one! Click 'NEW GAME'!",
                         IconType.INFO);
             }
         } else {
-            this.view.switchScene(nome);
+            // se il nome non è "UPLOADGAME"
+            this.view.switchScene(name);
         }
     }
 
@@ -114,8 +115,12 @@ public final class Controller implements ViewObserver {
     public void newGame(final Map<CharacterCard, PlayerType> m) {
         try {
             model = GameInit.getInstance().initGame(m);
+            String text = "";
+            for (PlayerInfo p : model.getPlayers()) {
+                text += "\n" + p.getName().toString();
+            }
             view.drawNotification("I TURNI SONO: ", IconType.INFO);
-            view.drawNotification("It's " + model.getCurrentPlayer().getName() + " turn!", IconType.INFO);
+            view.drawNotification("It's " + model.getCurrentPlayer().getName() + " turn.", IconType.INFO);
             this.view.switchScene("BOARDSCENE", model.getPlayers());
             this.playGame();
         } catch (IOException e) {
@@ -164,12 +169,12 @@ public final class Controller implements ViewObserver {
         try {
             model.nextTurn();
             view.setCurrentPlayer(model.getCurrentPlayer());
-            view.drawNotification("It's " + model.getCurrentPlayer().getName().toString() + "turn!", IconType.INFO);
+            view.drawNotification("It's " + model.getCurrentPlayer().getName().toString() + "turn.", IconType.INFO);
             playGame();
         } catch (Exception e) {
             e.printStackTrace();
             // dovrebbe accorgersi un turno prima
-            view.drawNotification("Players are over " + model.getCurrentPlayer() + "it's the winner!", IconType.ERROR);
+            view.drawNotification("Players are over " + model.getCurrentPlayer() + "it's the winner!", IconType.WINNER);
             view.switchScene("MENUSCENE");
         }
     }
@@ -177,6 +182,7 @@ public final class Controller implements ViewObserver {
     @Override
     public void accuseClick(final RoomCard stanza, final WeaponCard arma, final CharacterCard personaggio) {
         if (checkPermission == 1) {
+            checkPermission = 0;
             String str = "";
             final boolean win = model.checkSolution(new SolutionImpl(personaggio, arma, stanza));
             if (win) {
@@ -185,24 +191,23 @@ public final class Controller implements ViewObserver {
                         + " with the cards: " + stanza + " " + arma + " " + personaggio;
                 PlayMusic.getInstance().play("./res/sounds/win.wav", false);
                 view.drawNotification(str, IconType.INFO);
-                for (final PlayerInfo p : model.getPlayers()) {
+                for (final PlayerInfo p : model.getPlayers()) { //NON SERVE, SE HA VINTO IL GIOCO E' FINITO
                     p.addHistoryEvent(str);
                 }
                 view.drawNotification("The player" + model.getCurrentPlayer()
-                        + " guessed the solution and win the game! Game is over!", IconType.INFO);
+                        + " guessed the solution and win the game! Game is over!", IconType.WINNER);
                 view.switchScene("MENUSCENE");
             } else {
                 str = "Accuse: lose of the player " + model.getCurrentPlayer().getName().toString()
                         + " with the cards: " + stanza + " " + arma + " " + personaggio;
                 PlayMusic.getInstance().play("./res/sounds/lose.wav", false);
-                view.drawNotification(str, IconType.INFO);
+                view.drawNotification(str, IconType.ERROR);
                 for (final PlayerInfo p : model.getPlayers()) {
                     p.addHistoryEvent(str);
                 }
                 model.removePlayer(model.getCurrentPlayer());
             }
 
-            checkPermission = 0; // permesso di accusare negato
             if (win) {
                 gameFinished();
             } else {
@@ -214,6 +219,7 @@ public final class Controller implements ViewObserver {
     @Override
     public void guessClick(final RoomCard stanza, final WeaponCard arma, final CharacterCard personaggio) {
         if (checkPermission == 1) {
+            checkPermission = 0;
             String str = "";
             final Optional<utilities.Pair<PlayerInfo, Card>> sol = model
                     .disproveSuspect(new SolutionImpl(personaggio, arma, stanza));
@@ -267,7 +273,6 @@ public final class Controller implements ViewObserver {
                 view.refreshHistoryCurrentPlayer(str);
 
             }
-            checkPermission = 0;
         } else {
             view.drawNotification("You can't guess now!", IconType.ERROR);
         }
@@ -295,22 +300,19 @@ public final class Controller implements ViewObserver {
      * Manage the closing with or without the savege.
      */
     public void gameFinished() {
-        if (!vittoria) {
-            view.showExitSave();
-        }
+        switchScene("MENUSCENE");
     }
 
     private void playGame() {
         int dado;
         PlayerInfo pAttual;
-        pAttual = model.getCurrentPlayer();
-
         checkPermission = 1;
 
         if (!vittoria) {
             pAttual = model.getCurrentPlayer();
             dado = model.rollDices();
-            // view.drawNotification("Dice result: " + dado, IconType.DICE);
+            // Set<RoomCard> stanze = model.getReachableRooms(dado);
+            view.drawNotification("Dice result: " + dado, IconType.YES);
             final Set<RoomCard> stanze = model.getReachableRooms(dado);
             if (pAttual.getType() == PlayerType.AI) {
 
@@ -337,14 +339,14 @@ public final class Controller implements ViewObserver {
                 // ALTRI METODI CHE RIGUARDANO L'IA --> li scrivo qui
 
             } else {
-                view.drawNotification("Dice result: " + dado, IconType.DICE);
+                // view.drawNotification("Dice result: " + dado, IconType.DICE);
                 view.showReachableRooms(stanze, dado);
                 // verranno mostrate le carte a video e si segue su chooseroom,
                 // magari si fa la stessa notifica con tutte e due le cose.
             }
 
         } else {
-            view.drawNotification("PARTITA TERMINATA", IconType.INFO);
+            view.drawNotification("PARTITA TERMINATA", IconType.GAMEOVER);
             this.quitClick();
         }
     }
@@ -361,11 +363,20 @@ public final class Controller implements ViewObserver {
     @Override
     public void resumeSelectedClick(final String gamename) {
         try {
-            final InputStream file2 = new FileInputStream(gamename);
+
+            final InputStream file2 = new FileInputStream("C:/Users/Marti/Desktop/salvataggi/" + gamename);
             final InputStream bstream2 = new BufferedInputStream(file2);
             ObjectInputStream ostream2 = new ObjectInputStream(bstream2);
             meme = CareMementoTaker.getInstance().getMemento();
-
+            model = new ModelImpl(meme.getGameBoard(), meme.getSolution(), meme.getPlayers(), meme.getCurrentPlayer(),
+                    meme.getCommonCards());
+            String text = "";
+            for (PlayerInfo p : model.getPlayers()) {
+                text += "\n" + p.getName().toString();
+            }
+            view.drawNotification("I TURNI SONO  .... " + text, IconType.INFO);
+            view.drawNotification("It's " + model.getCurrentPlayer().getName() + " turn.", IconType.INFO);
+            this.view.switchScene("BOARDSCENE", model.getPlayers());
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -373,7 +384,14 @@ public final class Controller implements ViewObserver {
 
     @Override
     public void giveUp() {
-        model.removePlayer(model.getCurrentPlayer());
-        endTurnClick();
+        if (model.getPlayers().size() == 2) {
+            model.removePlayer(model.getCurrentPlayer());
+            model.nextTurn();
+            view.drawNotification("The winner is: " + model.getCurrentPlayer(), IconType.WINNER);
+            gameFinished();
+        } else {
+            model.removePlayer(model.getCurrentPlayer());
+            endTurnClick();
+        }
     }
 }

@@ -24,15 +24,16 @@ import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import model.player.Player;
 import model.player.PlayerInfo;
+import view.MenuScene;
 
 /**
  * Grafical User Interface in javaFx for the principal game scene.
  *
  */
 public final class BoardScene {
-    private static final String BOARD = "images/board.jpg";
+    private static final String BOARD = "images/board.png";
     // private static final String PAWN = "images/ColonelMustardPawn.png";
-    private static final String BACKGROUND = "images/background.png";
+    private static final String BACKGROUND = "icons/background.png";
     /**
      * Screen Height.
      */
@@ -101,25 +102,32 @@ public final class BoardScene {
         final Button endturn = new Button("END TURN");
         final Button giveup = new Button("GIVE UP");
         final Button quit = new Button("QUIT");
-        // in alto a destra ci va l'avatar, lo tiro fuori da getImagePath in
-        // utilities.
-        /*
-         * Label label = new Label(); int i = 0; for (CharacterCard personaggio
-         * : CharacterCard.getCharacterCards()) { if (personaggio == null){ //ci
-         * deve essere current player. ma la view non sa chi è se non dal
-         * controller. come? metodo? System.out.println(" path : #" +
-         * personaggio.getImagePath() + "#"); ImageView iv = new ImageView(new
-         * Image(MenuScene.class.getResourceAsStream(personaggio.getImagePath())
-         * )); iv.setPreserveRatio(true); iv.setFitHeight(100);
-         * label.setGraphic(iv); rightPane.add(label,0,0); i++; } }
-         */
+        //avatar, va fatto dinamico.. perciò un metodo che si richiama ogni volta che inizia un nuovo turno.
+        Label label = new Label();
+        
+        System.out.println(" path : #" + ((Player)l.get(0)).getName().getImagePath()+ "#");
+        ImageView iv = new ImageView(new Image(MenuScene.class.getResourceAsStream((((Player)l.get(0)).getName().getImagePath()))));
+        iv.setPreserveRatio(true);
+        iv.setFitHeight(300);
+        label.setGraphic(iv);
+        rightPane.add(label,0,0);
 
         rightPane.add(guess, 0, 1);
         rightPane.add(accuse, 0, 2);
         rightPane.add(endturn, 0, 3);
         rightPane.add(giveup, 0, 4);
         rightPane.add(quit, 0, 5);
-        rightPane.add(new Label("right -> bottom -> CARTE"), 0, 6);//perchè lo sovrappone? sta nella riga sotto...
+        
+        
+        /*PER LE CARTE
+         Iterator<Card> it = ((Player)l.get(0)).getCards().iterator();
+        while(it.hasNext()){
+            
+            it.next().getCardType().
+            
+        }*/ 
+        
+        rightPane.add(new Label("right -> bottom -> CARTE"), 0, 6); //perchè lo sovrappone? sta nella riga sotto...
         leftPane.setTop(new Label("left -> top -> TACQUINO"));
         leftPane.setCenter(new Label("left -> bottom -> HISTORY"));
 
@@ -173,5 +181,13 @@ public final class BoardScene {
             }
         });
         return pane;
+        
     }
+    
+    /*private static void move(ImageView pawnIm, int x, int y) {
+        final double pawnStartPosX = boardStartPositionX + x * cellSize + pawnIm.getBoundsInParent().getWidth() / 2 + 3;
+        final double pawnStartPosY = boardStartPositionY + y * (cellSize) + (cellSize - pawnIm.getFitHeight()) / 2
+                + 2;
+        pawnIm.setY(pawnStartPosY);
+    }*/
 }
