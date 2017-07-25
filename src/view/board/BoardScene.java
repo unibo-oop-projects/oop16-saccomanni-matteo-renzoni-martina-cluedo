@@ -22,12 +22,11 @@ import javafx.scene.layout.BackgroundSize;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
-import model.player.Player;
 import model.player.PlayerInfo;
 import view.MenuScene;
 
 /**
- * Grafical User Interface in javaFx for the principal game scene.
+ * Graphical User Interface in javaFx for the principal game scene.
  *
  */
 public final class BoardScene {
@@ -50,9 +49,9 @@ public final class BoardScene {
      * ToolBar Width.
      */
     public static final double TOOLBAR_W = SCREEN_W * 0.3;
-    private static final double boardStartPositionX = (SCREEN_W - BOARD_H - TOOLBAR_W) / 2;
-    private static final double boardStartPositionY = (SCREEN_H - BOARD_H) / 2;
-    private static final double cellSize = BOARD_H / 19;
+    private static final double BOARD_START_POSITION_X = (SCREEN_W - BOARD_H - TOOLBAR_W) / 2;
+    private static final double BOARD_START_POSITION_Y = (SCREEN_H - BOARD_H) / 2;
+    private static final double CELL_SIZE = BOARD_H / 19;
 
     /**
      * Constructor.
@@ -69,29 +68,27 @@ public final class BoardScene {
      * @return pane pane to show.
      */
     public static Parent createScene(final List<PlayerInfo> l) {
-        ViewObserver observer = Controller.getController();
+        final ViewObserver observer = Controller.getController();
 
         final GridPane pane = new GridPane();
         final BorderPane leftPane = new BorderPane();
         final BorderPane centerPane = new BorderPane();
 
-        final BackgroundPosition pos = new BackgroundPosition(Side.LEFT, boardStartPositionX, false, Side.TOP,
-                boardStartPositionY, false);
+        final BackgroundPosition pos = new BackgroundPosition(Side.LEFT, BOARD_START_POSITION_X, false, Side.TOP,
+                BOARD_START_POSITION_Y, false);
         final BackgroundSize size = new BackgroundSize(BOARD_H, BOARD_H, false, false, false, false);
 
         final Background bg = new Background(new BackgroundImage(new Image(BOARD), BackgroundRepeat.NO_REPEAT,
                 BackgroundRepeat.NO_REPEAT, pos, size));
         centerPane.setBackground(bg);
 
-        final double pawnHeight = cellSize * 0.8;
+        final double pawnHeight = CELL_SIZE * 0.8;
         ImageView pawnIm;
-        Player pl;
-        for (final Object p : l) {
-            pl = (Player) p;
-            pawnIm = new ImageView(pl.getName().getPawnPath());
+        for (final PlayerInfo p : l) {
+            pawnIm = new ImageView(p.getName().getPawnPath());
             pawnIm.setFitHeight(pawnHeight);
             pawnIm.setPreserveRatio(true);
-            //move(pawnIm, pl.getCell().getX(), pl.getCell().getY());
+            // move(pawnIm, pl.getCell().getX(), pl.getCell().getY());
             centerPane.getChildren().add(pawnIm);
         }
 
@@ -102,32 +99,37 @@ public final class BoardScene {
         final Button endturn = new Button("END TURN");
         final Button giveup = new Button("GIVE UP");
         final Button quit = new Button("QUIT");
-        //avatar, va fatto dinamico.. perciò un metodo che si richiama ogni volta che inizia un nuovo turno.
-        Label label = new Label();
-        
-        System.out.println(" path : #" + ((Player)l.get(0)).getName().getImagePath()+ "#");
-        ImageView iv = new ImageView(new Image(MenuScene.class.getResourceAsStream((((Player)l.get(0)).getName().getImagePath()))));
+        // avatar, va fatto dinamico.. perciò un metodo che si richiama ogni
+        // volta che inizia un nuovo turno.
+        final Label label = new Label();
+
+        final ImageView iv = new ImageView(
+                new Image(MenuScene.class.getResourceAsStream(l.get(0).getName().getImagePath())));
         iv.setPreserveRatio(true);
         iv.setFitHeight(300);
         label.setGraphic(iv);
-        rightPane.add(label,0,0);
+        rightPane.add(label, 0, 0);
 
         rightPane.add(guess, 0, 1);
         rightPane.add(accuse, 0, 2);
         rightPane.add(endturn, 0, 3);
         rightPane.add(giveup, 0, 4);
         rightPane.add(quit, 0, 5);
-        
-        
-        /*PER LE CARTE
-         Iterator<Card> it = ((Player)l.get(0)).getCards().iterator();
-        while(it.hasNext()){
-            
-            it.next().getCardType().
-            
-        }*/ 
-        
-        rightPane.add(new Label("right -> bottom -> CARTE"), 0, 6); //perchè lo sovrappone? sta nella riga sotto...
+
+        /*
+         * PER LE CARTE Iterator<Card> it =
+         * ((Player)l.get(0)).getCards().iterator(); while(it.hasNext()){
+         * 
+         * it.next().getCardType().
+         * 
+         * }
+         */
+
+        rightPane.add(new Label("right -> bottom -> CARTE"), 0, 6); // perchè lo
+                                                                    // sovrappone?
+                                                                    // sta nella
+                                                                    // riga
+                                                                    // sotto...
         leftPane.setTop(new Label("left -> top -> TACQUINO"));
         leftPane.setCenter(new Label("left -> bottom -> HISTORY"));
 
@@ -181,13 +183,14 @@ public final class BoardScene {
             }
         });
         return pane;
-        
+
     }
-    
-    /*private static void move(ImageView pawnIm, int x, int y) {
-        final double pawnStartPosX = boardStartPositionX + x * cellSize + pawnIm.getBoundsInParent().getWidth() / 2 + 3;
-        final double pawnStartPosY = boardStartPositionY + y * (cellSize) + (cellSize - pawnIm.getFitHeight()) / 2
-                + 2;
-        pawnIm.setY(pawnStartPosY);
-    }*/
+
+    /*
+     * private static void move(ImageView pawnIm, int x, int y) { final double
+     * pawnStartPosX = boardStartPositionX + x * cellSize +
+     * pawnIm.getBoundsInParent().getWidth() / 2 + 3; final double pawnStartPosY
+     * = boardStartPositionY + y * (cellSize) + (cellSize -
+     * pawnIm.getFitHeight()) / 2 + 2; pawnIm.setY(pawnStartPosY); }
+     */
 }

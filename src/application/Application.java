@@ -16,7 +16,7 @@ public final class Application {
     /**
      * Start the application.
      */
-    private void startApplication(final String[] args) {
+    private void startApplication(final String... args) {
         this.controller.init(args);
     }
 

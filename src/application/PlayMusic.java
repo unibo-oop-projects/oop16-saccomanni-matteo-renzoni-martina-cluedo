@@ -44,8 +44,8 @@ public final class PlayMusic {
      *            boolean control if it has to play loop.
      */
     public void play(final String fileName, final boolean loopBool) {
-        final AudioPlayer MGP = AudioPlayer.player;
-        final AudioStream BGM;
+        final AudioPlayer mgp = AudioPlayer.player;
+        final AudioStream bgm;
 
         (new Thread() {
             public void run() {

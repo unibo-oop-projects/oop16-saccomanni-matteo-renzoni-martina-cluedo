@@ -11,6 +11,7 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.OutputStream;
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
@@ -40,11 +41,10 @@ import view.drawwindow.Notification;
  */
 public final class Controller implements ViewObserver {
     private static final Controller SINGLETON = new Controller();
-    private Model model = null;
-    private ModelMemento meme;
-    private boolean vittoria = false;
-    private View view;
-    private int checkPermission = 0;
+    private Model model;
+    private boolean vittoria;
+    private final View view;
+    private int checkPermission;
 
     /**
      * Constructor.
@@ -68,9 +68,9 @@ public final class Controller implements ViewObserver {
      * View initialization, it start the GUI.
      * 
      * @param args
-     *            param to pass at the view
+     *            parameter to pass at the view
      */
-    public void init(final String[] args) {
+    public void init(final String... args) {
         view.init(args);
     }
 
@@ -79,16 +79,21 @@ public final class Controller implements ViewObserver {
      * 
      * @return the list of the games saved.
      */
-    List<String> savedGameList() {
+    private List<String> savedGameList() {
         final File dir = new File("C:/Users/Marti/Desktop/salvataggi");
         final String[] list = dir.list();
-        Arrays.sort(list);
-        return Arrays.asList(list);
+        if (list != null) {
+            Arrays.sort(list);
+            return Arrays.asList(list);
+        } else {
+            return new ArrayList<>();
+        }
+
     }
 
     @Override
     public void switchScene(final String name) {
-        if (name == "UPLOADGAME") {
+        if (name.equals("UPLOADGAME")) {
             if (savedGameList() != null) {
                 Notification.drawUploadDialog(savedGameList());
             } else {
@@ -116,7 +121,7 @@ public final class Controller implements ViewObserver {
         try {
             model = GameInit.getInstance().initGame(m);
             String text = "";
-            for (PlayerInfo p : model.getPlayers()) {
+            for (final PlayerInfo p : model.getPlayers()) {
                 text += "\n" + p.getName().toString();
             }
             view.drawNotification("I TURNI SONO: ", IconType.INFO);
@@ -139,8 +144,6 @@ public final class Controller implements ViewObserver {
     @Override
     public void closeApp() {
         stopMusic();
-        System.exit(0);
-
     }
 
     @Override
@@ -149,7 +152,7 @@ public final class Controller implements ViewObserver {
             String nameFile = "Cluedo_" + Instant.now();
             nameFile = nameFile.trim();
             nameFile = nameFile.replace(':', '-');
-            nameFile = nameFile.substring(0, nameFile.lastIndexOf("."));
+            nameFile = nameFile.substring(0, nameFile.lastIndexOf('.'));
             nameFile = "C:/Users/Marti/Desktop/salvataggi/" + nameFile;
             final OutputStream file = new FileOutputStream("Cluedo_" + Instant.now());
             final OutputStream bstream = new BufferedOutputStream(file);
@@ -191,7 +194,10 @@ public final class Controller implements ViewObserver {
                         + " with the cards: " + stanza + " " + arma + " " + personaggio;
                 PlayMusic.getInstance().play("./res/sounds/win.wav", false);
                 view.drawNotification(str, IconType.INFO);
-                for (final PlayerInfo p : model.getPlayers()) { //NON SERVE, SE HA VINTO IL GIOCO E' FINITO
+                for (final PlayerInfo p : model.getPlayers()) { // NON SERVE, SE
+                                                                // HA VINTO IL
+                                                                // GIOCO E'
+                                                                // FINITO
                     p.addHistoryEvent(str);
                 }
                 view.drawNotification("The player" + model.getCurrentPlayer()
@@ -252,11 +258,11 @@ public final class Controller implements ViewObserver {
                     }
 
                 }
+                // la storia va aggiornata da tutti durante tutti i turni.
+                // TUTTO.
+                // l'IA aggiorna "da sola" anche mentre giocano gli altri.
+            } else {
 
-            }
-            // la storia va aggiornata da tutti durante tutti i turni. TUTTO.
-            // l'IA aggiorna "da sola" anche mentre giocano gli altri.
-            else {
                 // non si è ottenuta alcuna carta
                 view.drawNotification("No one had cards to show you!", IconType.INFO);
                 str = "Hypothesis: No one had cards to show to " + model.getCurrentPlayer().getName().toString()
@@ -363,17 +369,18 @@ public final class Controller implements ViewObserver {
     @Override
     public void resumeSelectedClick(final String gamename) {
         try {
-
+            final ModelMemento meme;
             final InputStream file2 = new FileInputStream("C:/Users/Marti/Desktop/salvataggi/" + gamename);
             final InputStream bstream2 = new BufferedInputStream(file2);
-            ObjectInputStream ostream2 = new ObjectInputStream(bstream2);
+            final ObjectInputStream ostream2 = new ObjectInputStream(bstream2);
             meme = CareMementoTaker.getInstance().getMemento();
             model = new ModelImpl(meme.getGameBoard(), meme.getSolution(), meme.getPlayers(), meme.getCurrentPlayer(),
                     meme.getCommonCards());
             String text = "";
-            for (PlayerInfo p : model.getPlayers()) {
+            for (final PlayerInfo p : model.getPlayers()) {
                 text += "\n" + p.getName().toString();
             }
+            ostream2.close();
             view.drawNotification("I TURNI SONO  .... " + text, IconType.INFO);
             view.drawNotification("It's " + model.getCurrentPlayer().getName() + " turn.", IconType.INFO);
             this.view.switchScene("BOARDSCENE", model.getPlayers());

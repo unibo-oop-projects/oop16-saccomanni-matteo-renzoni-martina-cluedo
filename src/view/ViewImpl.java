@@ -13,7 +13,6 @@ import javafx.scene.Scene;
 import javafx.scene.image.Image;
 import javafx.scene.input.KeyCombination;
 import javafx.stage.Stage;
-import model.player.Player;
 import view.board.BoardScene;
 import view.drawwindow.Notification;
 import view.setupgame.SetUpGameScene;
@@ -51,7 +50,7 @@ public class ViewImpl extends Application implements View {
      * @param stage
      *            stage to set.
      */
-    public void setPrimaryStage(final Stage stage) {
+    public static void setPrimaryStage(final Stage stage) {
         ViewImpl.primaryStage = stage;
     }
 
@@ -65,16 +64,16 @@ public class ViewImpl extends Application implements View {
     }
 
     @Override
-    public void init(final String[] args) {
+    public void init(final String... args) {
         Application.launch(ViewImpl.class);
     }
 
     @Override
-    public void start(final Stage arg0) throws Exception {
+    public void start(final Stage arg0) {
 
-        this.setPrimaryStage(arg0);
-        Scene scene = new Scene(MenuScene.createScene());
-        //scene.setFill(Color.BLUE);
+        ViewImpl.setPrimaryStage(arg0);
+        final Scene scene = new Scene(MenuScene.createScene());
+        // scene.setFill(Color.BLUE);
         getPrimaryStage().setHeight(SCREEN_H);
         getPrimaryStage().setWidth(SCREEN_W);
         getPrimaryStage().getIcons().add(new Image(ICON));
@@ -98,27 +97,23 @@ public class ViewImpl extends Application implements View {
     public void switchScene(final String newScene) {
         Parent scene = null;
         switch (newScene) {
-        case "MENUSCENE":{
+        case "MENUSCENE":
             scene = MenuScene.createScene();
             getPrimaryStage().getScene().setRoot(scene);
-        }break;
-        case "SETUPGAME": {
+            break;
+        case "SETUPGAME":
             scene = SetUpGameScene.createScene();
             getPrimaryStage().getScene().setRoot(scene);
-            //ci entra e crea la schermata, ma non la apre.
-        }
+            // ci entra e crea la schermata, ma non la apre.
             break;
-        case "GUESS": {
+        case "GUESS":
             Notification.drawGuessDialog("Try to guess!");
-        }
             break;
-        case "ACCUSE": {
+        case "ACCUSE":
             Notification.drawGuessDialog("Try your formal accuse!");
-        }
             break;
-        default: {
+        default:
             System.out.println("NON CI DEVO FINIRE QUA!");
-        }
             break;
 
         }
@@ -127,9 +122,7 @@ public class ViewImpl extends Application implements View {
     @Override
     public void switchScene(final String newScene, final List<PlayerInfo> l) {
         Parent scene = null;
-        if (l.get(0) instanceof Player) {
-            scene = BoardScene.createScene(l);
-        }
+        scene = BoardScene.createScene(l);
         getPrimaryStage().getScene().setRoot(scene);
     }
 
@@ -168,5 +161,4 @@ public class ViewImpl extends Application implements View {
     public void showReachableRooms(final Set<RoomCard> r, final int d) {
         Notification.drawGuessDialog("choose");
     }
-
 }

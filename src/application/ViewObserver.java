@@ -57,6 +57,7 @@ public interface ViewObserver {
      *            figure the Character on which you want to investigate.
      */
     void guessClick(RoomCard s, WeaponCard a, CharacterCard p);
+
     /**
      * Save the notes about a character.
      */

@@ -8,7 +8,6 @@ import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.geometry.Pos;
 import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
@@ -32,7 +31,7 @@ public final class MenuScene {
      * @return parent to show.
      */
     public static Parent createScene() {
-        ViewObserver observer= Controller.getController();
+        final ViewObserver observer = Controller.getController();
 
         final GridPane pane = new GridPane();
         pane.setAlignment(Pos.CENTER);
@@ -46,25 +45,21 @@ public final class MenuScene {
         pane.add(instruction, 0, 2);
         pane.add(quit, 0, 3);
 
-        quit.setOnAction(new EventHandler<ActionEvent>() {
-            @Override
-            public void handle(final ActionEvent event) {
-                final Alert alert = new Alert(AlertType.CONFIRMATION);
-                alert.setTitle("Quit");
-                alert.initModality(Modality.WINDOW_MODAL);
-                alert.setContentText("Are you sure you want to quit?");
-                final Optional<ButtonType> results = alert.showAndWait();
-                if (results.isPresent()) {
+        quit.setOnAction(e -> {
+            final Alert alert = new Alert(AlertType.CONFIRMATION);
+            alert.setTitle("Quit");
+            alert.initModality(Modality.WINDOW_MODAL);
+            alert.setContentText("Are you sure you want to quit?");
+            final Optional<ButtonType> results = alert.showAndWait();
+            if (results.isPresent()) {
 
-                    if (results.get() == ButtonType.OK) {
-                        observer.closeApp();
-                    } else {
-                        alert.close();
-                    }
+                if (results.get() == ButtonType.OK) {
+                    observer.closeApp();
+                    System.exit(0);
+                } else {
+                    alert.close();
                 }
             }
-            //Notification.drawDialog("sei sicuro di voler uscire? " , new Pane());
-
         });
 
         newgame.setOnAction(new EventHandler<ActionEvent>() {

@@ -60,10 +60,10 @@ public final class SetUpGameScene {
 
         Label label = null;
         label = new Label("Select characters:");
-        pane.setHalignment(label, HPos.CENTER);
+        GridPane.setHalignment(label, HPos.CENTER);
         pane.add(label, 1, 0);
         label = new Label("Player type:");
-        pane.setHalignment(label, HPos.CENTER);
+        GridPane.setHalignment(label, HPos.CENTER);
         pane.add(label, 2, 0);
 
         int i = 1;
@@ -73,20 +73,19 @@ public final class SetUpGameScene {
         c2.setPercentWidth(40);
         final ColumnConstraints c3 = new ColumnConstraints();
         c3.setPercentWidth(30);
-        
+
         pane.getColumnConstraints().addAll(c1, c2, c3);
         Map<CharacterCard, Pair<ComboBox, ComboBox>> selections = new HashMap<CharacterCard, Pair<ComboBox, ComboBox>>();
 
         for (final CharacterCard personaggio : CharacterCard.getCharacterCards()) {
             label = (new Label(personaggio.toString()));
 
-
             final ImageView iv = new ImageView(
                     new Image(MenuScene.class.getResourceAsStream(personaggio.getImagePath())));
             iv.setPreserveRatio(true);
             iv.setFitHeight(100);
             label.setGraphic(iv);
-            pane.setHalignment(label, HPos.LEFT);
+            GridPane.setHalignment(label, HPos.LEFT);
             pane.add(label, 0, i);
 
             i++;
@@ -98,16 +97,16 @@ public final class SetUpGameScene {
         int j = 1;
         for (final CharacterCard pers : CharacterCard.getCharacterCards()) {
 
-            comboBox1 = new ComboBox();
+            comboBox1 = new ComboBox<String>();
             comboBox1.getItems().addAll("YES", "NO");
             comboBox1.setValue("NO");
 
-            pane.setHalignment(comboBox1, HPos.CENTER);
+            GridPane.setHalignment(comboBox1, HPos.CENTER);
             pane.add(comboBox1, 1, j);
             comboBox2 = new ComboBox();
             comboBox2.getItems().addAll("AI", "HUMAN");
             comboBox2.setValue("HUMAN");
-            pane.setHalignment(comboBox2, HPos.CENTER);
+            GridPane.setHalignment(comboBox2, HPos.CENTER);
             pane.add(comboBox2, 2, j);
 
             selections.put(pers, new Pair(comboBox1, comboBox2));
@@ -131,9 +130,9 @@ public final class SetUpGameScene {
         final BackgroundPosition pos = new BackgroundPosition(Side.LEFT, 0, false, Side.TOP, 0, false);
         final BackgroundSize size = new BackgroundSize(10, 10, false, false, false, false);
 
-        panelCenter.setHalignment(pane, HPos.CENTER);
+        GridPane.setHalignment(pane, HPos.CENTER);
         panelCenter.add(pane, 1, 1);
-        panelCenter.add(new Label("CHOOSE PLAYERS" ), 1, 0);
+        panelCenter.add(new Label("CHOOSE PLAYERS"), 1, 0);
         panelCenter.setPrefSize(Toolkit.getDefaultToolkit().getScreenSize().getWidth(),
                 Toolkit.getDefaultToolkit().getScreenSize().getHeight());
 
@@ -142,7 +141,7 @@ public final class SetUpGameScene {
         panelCenter.add(confirm, 2, 2);
         panelCenter.add(quit, 2, 3);
 
-        confirm.setOnAction(new EventHandler<ActionEvent>() { 
+        confirm.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(final ActionEvent arg0) {
                 final Map<CharacterCard, PlayerType> l = new HashMap<>();
@@ -150,7 +149,8 @@ public final class SetUpGameScene {
                 for (final CharacterCard chiave : selections.keySet()) {
                     Pair<ComboBox, ComboBox> scelteUtente = selections.get(chiave);
                     if (scelteUtente.getX().getValue().equals("YES")) {
-                        l.put(chiave, scelteUtente.getY().getValue().equals("HUMAN") ? PlayerType.HUMAN : PlayerType.AI);
+                        l.put(chiave,
+                                scelteUtente.getY().getValue().equals("HUMAN") ? PlayerType.HUMAN : PlayerType.AI);
                     }
                 }
                 observer.startClick(l);

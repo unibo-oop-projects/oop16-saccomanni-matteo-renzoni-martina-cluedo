@@ -30,6 +30,7 @@ import javafx.scene.layout.RowConstraints;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
+import model.cards.Card;
 import utilities.enumerations.CharacterCard;
 import utilities.enumerations.IconType;
 import utilities.enumerations.RoomCard;
@@ -97,7 +98,6 @@ public final class Notification {
 
         dialog.centerOnScreen();
         dialog.showAndWait();
-
     }
 
     /**
@@ -106,7 +106,7 @@ public final class Notification {
      * @param l
      *            list of game saved.
      */
-    public static void drawUploadDialog(List l) {
+    public static void drawUploadDialog(final List l) {
         final BorderPane pane = new BorderPane();
         final ComboBox<String> comboBox = new ComboBox<String>();
 
@@ -117,7 +117,7 @@ public final class Notification {
         comboBox.setValue("<Choose which game you want to resume.>");
         // QUALCOSA DEVE ESSERE SELEZIONATO PER FORZA.
 
-        List input = new ArrayList();
+        final List<ComboBox<String>> input = new ArrayList<>();
         input.add(comboBox);
         drawDialog("upload", pane, input);
 
@@ -127,8 +127,8 @@ public final class Notification {
      * Dialog which create the body to show the combo box and the card to guess
      * or accuse.
      * 
-     * @param title
-     *            title of the dialog box.
+     * @param type
+     *            type of the dialog box.
      */
     public static void drawGuessDialog(final String type) {
         final GridPane pane = new GridPane();
@@ -147,7 +147,7 @@ public final class Notification {
         r2.setPercentHeight(60);
         pane.getRowConstraints().addAll(r1, r2);
 
-        final ComboBox<RoomCard> comboBoxRoom = new ComboBox<RoomCard>();
+        final ComboBox<Card> comboBoxRoom = new ComboBox<>();
 
         for (final RoomCard room : RoomCard.getRoomCards()) {
             comboBoxRoom.getItems().add(room);
@@ -155,13 +155,13 @@ public final class Notification {
 
         comboBoxRoom.setValue(RoomCard.BILLIARDS);
 
-        List input = new ArrayList();
+        final List<ComboBox<Card>> input = new ArrayList<>();
 
         input.add(comboBoxRoom);
 
         if (!type.equals("choose")) {
-            final ComboBox<CharacterCard> comboBoxChar = new ComboBox<CharacterCard>();
-            final ComboBox<WeaponCard> comboBoxWea = new ComboBox<WeaponCard>();
+            final ComboBox<Card> comboBoxChar = new ComboBox<>();
+            final ComboBox<Card> comboBoxWea = new ComboBox<>();
 
             for (final CharacterCard pers : CharacterCard.getCharacterCards()) {
                 comboBoxChar.getItems().add(pers);
@@ -174,12 +174,11 @@ public final class Notification {
             comboBoxWea.setValue(WeaponCard.REVOLVER);
             comboBoxChar.getValue();
 
-            System.out.println(" path : #" + comboBoxChar.getValue().getImagePath() + "#");
-            final ImageView iv = new ImageView(
-                    new Image(MenuScene.class.getResourceAsStream(comboBoxChar.getValue().getImagePath())));
+            final ImageView iv = new ImageView(new Image(
+                    MenuScene.class.getResourceAsStream(((CharacterCard) comboBoxChar.getValue()).getImagePath())));
             iv.setPreserveRatio(true);
             iv.setFitHeight(100);
-            pane.setHalignment(iv, HPos.CENTER);
+            GridPane.setHalignment(iv, HPos.CENTER);
             comboBoxChar.getSelectionModel().selectedItemProperty().addListener(new ChangeListener() {
                 @Override
                 public void changed(final ObservableValue arg0, final Object arg1, final Object arg2) {
@@ -208,7 +207,7 @@ public final class Notification {
      * @param string
      * @param pane
      */
-    private static void drawDialog(final String type, final Pane body, List input) {
+    private static void drawDialog(final String type, final Pane body, final List input) {
         final GridPane pane = new GridPane();
 
         pane.setAlignment(Pos.CENTER);
@@ -229,6 +228,8 @@ public final class Notification {
             break;
         case "choose":
             title = "Choose the room where you want to go or the room you want to approach.";
+            break;
+        default:
             break;
         }
 
@@ -272,36 +273,24 @@ public final class Notification {
             public void handle(final ActionEvent event) {
                 dialog.close();
                 switch (type) {
-                case "save": {
+                case "save":
                     Controller.getController().switchScene("MENUSCENE");
                     drawNotification(ViewImpl.getPrimaryStage(), "salvataggio effetturato", IconType.INFO);
-                }
-                    ;
                     break;
 
-                case "upload": {
+                case "upload":
                     // System.out.println("ok hai deciso di apririe " +
                     // ((ComboBox)(input.get(0))).getValue().toString() );
                     Controller.getController().resumeSelectedClick(((ComboBox) (input.get(0))).getValue().toString());
-                }
-                    ;
                     break;
-                case "guess": {
-
+                case "guess":
+                case "accuse":
                     CharacterCard ch = ((CharacterCard) ((ComboBox) input.get(0)).getValue());
                     RoomCard room = ((RoomCard) ((ComboBox) input.get(2)).getValue());
                     WeaponCard we = ((WeaponCard) ((ComboBox) input.get(1)).getValue());
                     Controller.getController().guessClick(room, we, ch);
-                }
-                    ;
                     break;
-                case "accuse": {
-                    CharacterCard ch = ((CharacterCard) ((ComboBox) input.get(0)).getValue());
-                    RoomCard room = ((RoomCard) ((ComboBox) input.get(2)).getValue());
-                    WeaponCard we = ((WeaponCard) ((ComboBox) input.get(1)).getValue());
-                    Controller.getController().accuseClick(room, we, ch);
-                }
-                    ;
+                default:
                     break;
 
                 }

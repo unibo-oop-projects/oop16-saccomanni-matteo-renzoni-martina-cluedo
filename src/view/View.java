@@ -69,6 +69,7 @@ public interface View {
      *            it take the new position from the model.
      */
     void updatePlayerPosition(PlayerInfo player);
+
     /**
      * Show the list of saved game on screen.
      * 
@@ -83,7 +84,7 @@ public interface View {
      * @param args
      *            default args
      */
-    void init(String[] args);
+    void init(String... args);
 
     /**
      * Switch the stage to change scene on screen.
@@ -97,7 +98,7 @@ public interface View {
      * Set the observer to call controller methods.
      * 
      * @param observer
-     *          observer of controller
+     *            observer of controller
      */
     void setObserver(ViewObserver observer);
 
@@ -110,6 +111,4 @@ public interface View {
      *            list of string
      */
     void switchScene(String newScene, List<PlayerInfo> list);
-
-
 }
