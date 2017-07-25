@@ -98,8 +98,8 @@ public class ViewImpl extends Application implements View {
     public void switchScene(final String newScene) {
         Parent scene = null;
         switch (newScene) {
-
         case "SETUPGAME":
+            System.out.println("SET UP GAME SCENE");
             scene = SetUpGameScene.createScene();
             getPrimaryStage().getScene().setRoot(scene);
             break;
@@ -116,7 +116,7 @@ public class ViewImpl extends Application implements View {
     }
 
     @Override
-    public void switchScene(final String newScene, final List<Object> l) {
+    public void switchScene(final String newScene, final List<PlayerInfo> l) {
         Parent scene = null;
         if (l.get(0) instanceof Player) {
             scene = BoardScene.createScene(l);

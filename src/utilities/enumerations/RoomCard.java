@@ -21,14 +21,14 @@ public enum RoomCard implements Card {
     KITCHEN("Kitchen"),
 
     /**
-     * Hall card.
+     * Trophy Hall card.
      */
-    HALL("Hall"),
+    TROPHYHALL("Trophy Hall"),
 
     /**
-     * Greenhouse card.
+     * Conservatory card.
      */
-    GREENHOUSE("Greenhouse"),
+    CONSERVATORY("Conservatory"),
 
     /**
      * Lounge card.
@@ -36,14 +36,14 @@ public enum RoomCard implements Card {
     LOUNGE("Lounge"),
 
     /**
-     * Ballroom card.
+     * Bedroom card.
      */
-    BALLROOM("Ballroom"),
+    BEDROOM("Bedroom"),
 
     /**
-     * Dining room card.
+     * Stairs card.
      */
-    DINING_ROOM("Dining Room"),
+    STAIRS("Stairs"),
 
     /**
      * Library card.
@@ -51,9 +51,9 @@ public enum RoomCard implements Card {
     LIBRARY("Library"),
 
     /**
-     * Billiard room card.
+     * Billiards room card.
      */
-    BILLIARD_ROOM("Billiard Room");
+    BILLIARDS("Billiards");
 
     private final String name;
 
@@ -69,6 +69,17 @@ public enum RoomCard implements Card {
     @Override
     public CardType getCardType() {
         return CardType.ROOM;
+    }
+
+    /**
+     * Method which return the path of the room cards images.
+     * 
+     * @return pathim path of the image
+     */
+    public String getImagePath() {
+        String pathim = "/images/rooms/" + this.name.replace('.', ' ') + ".png";
+        pathim = pathim.replaceAll(" ", "");
+        return pathim;
     }
 
     /**

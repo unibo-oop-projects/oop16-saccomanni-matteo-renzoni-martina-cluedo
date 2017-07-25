@@ -159,7 +159,7 @@ public final class Notification {
 
         comboBoxChar.setValue(CharacterCard.SCARLETT);
         comboBoxWea.setValue(WeaponCard.REVOLVER);
-        comboBoxRoom.setValue(RoomCard.BILLIARD_ROOM);
+        comboBoxRoom.setValue(RoomCard.BILLIARDS);
 
         comboBoxChar.getValue();
 
@@ -242,47 +242,42 @@ public final class Notification {
 
     /**
      * Dialog window to ask if you want to save.
+     * 
      * @param ob
-     *          observer.
+     *            observer.
      */
     public static void showExitOption(final ViewObserver ob) {
 
         ViewImpl view = null;
         view.drawNotification("Do you want to save before exit?", IconType.INFO);
-        /*final BorderPane pane = new BorderPane();
-        final Button save = new Button("SAVE AND EXIT");
-        final Button exit = new Button("EXIT WITHOUT SAVE");
-        final Button cancel = new Button("CANCEL");
-        pane.setLeft(save);
-        pane.setCenter(exit);
-        pane.setRight(cancel);
-
-        save.setOnAction(new EventHandler<ActionEvent>() {
-            @Override
-            public void handle(final ActionEvent event) {
-                ob.saveClick();
-                ob.switchScene("MENUSCENE");
-            }
-        });
-
-        exit.setOnAction(new EventHandler<ActionEvent>() {
-            @Override
-            public void handle(final ActionEvent event) {
-                ob.switchScene("MENUSCENE");
-            }
-        });
-
-        cancel.setOnAction(new EventHandler<ActionEvent>() {
-            @Override
-            public void handle(final ActionEvent event) {
-
-            }
-        });
-        
+        /*
+         * final BorderPane pane = new BorderPane(); final Button save = new
+         * Button("SAVE AND EXIT"); final Button exit = new
+         * Button("EXIT WITHOUT SAVE"); final Button cancel = new
+         * Button("CANCEL"); pane.setLeft(save); pane.setCenter(exit);
+         * pane.setRight(cancel);
+         * 
+         * save.setOnAction(new EventHandler<ActionEvent>() {
+         * 
+         * @Override public void handle(final ActionEvent event) {
+         * ob.saveClick(); ob.switchScene("MENUSCENE"); } });
+         * 
+         * exit.setOnAction(new EventHandler<ActionEvent>() {
+         * 
+         * @Override public void handle(final ActionEvent event) {
+         * ob.switchScene("MENUSCENE"); } });
+         * 
+         * cancel.setOnAction(new EventHandler<ActionEvent>() {
+         * 
+         * @Override public void handle(final ActionEvent event) {
+         * 
+         * } });
+         * 
          * SAVE --> SI CLOSE + OBSERVER.SAVECLICK --> PBSERVER.SIWTCHsTAGE
          * (MENU) ANNULLA --> SI CLOSE EXIT --> SI CLOSE, OBSERVER.SWITCH TO
-         * MENU*/
-         
+         * MENU
+         */
+
         // drawDialog("Do you want to save before exit?", pane);
     }
 }

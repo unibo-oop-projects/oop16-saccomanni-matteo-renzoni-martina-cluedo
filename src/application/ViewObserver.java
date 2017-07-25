@@ -60,7 +60,6 @@ public interface ViewObserver {
     /**
      * Save the notes about a character.
      */
-    // void saveNotes(); //inutile, metodo non usato dalla view, solo controller
 
     /**
      * Start the music.
@@ -94,11 +93,6 @@ public interface ViewObserver {
     void startClick(Map<CharacterCard, PlayerType> m);
 
     /**
-     * Resume a game.
-     */
-    void resume();
-
-    /**
      * Close the game and show the first scenery.
      */
     void giveUp();
@@ -115,16 +109,18 @@ public interface ViewObserver {
      *            the selected room.
      */
     void resumeSelectedClick(String roomname);
+
     /**
      * Change scene on scren.
+     * 
      * @param name
-     *          name of the new scene
+     *            name of the new scene
      */
     void switchScene(String name);
+
     /**
      * Close the application.
      */
     void closeApp();
-
 
 }

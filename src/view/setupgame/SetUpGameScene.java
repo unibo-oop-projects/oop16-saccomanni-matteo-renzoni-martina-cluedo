@@ -79,8 +79,7 @@ public final class SetUpGameScene {
             label = (new Label(personaggio.toString()));
 
             System.out.println(" path : #" + personaggio.getImagePath() + "#");
-            final ImageView iv = new ImageView(
-                    new Image(MenuScene.class.getResourceAsStream(personaggio.getImagePath())));
+            final ImageView iv = new ImageView(new Image(MenuScene.class.getResourceAsStream(personaggio.getImagePath())));
             iv.setPreserveRatio(true);
             iv.setFitHeight(100);
             label.setGraphic(iv);

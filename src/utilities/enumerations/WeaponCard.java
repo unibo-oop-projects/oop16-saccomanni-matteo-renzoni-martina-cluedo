@@ -16,14 +16,19 @@ public enum WeaponCard implements Card {
     CANDLESTICK("Candlestick"),
 
     /**
-     * Knife card.
+     * Ice Pick card.
      */
-    KNIFE("Knife"),
+    ICEPICK("Ice Pick"),
 
     /**
-     * Lead Pipe card.
+     * Poison card.
      */
-    LEAD_PIPE("Lead Pipe"),
+    POISON("Poison"),
+
+    /**
+     * Poker card.
+     */
+    POKER("Poker"),
 
     /**
      * Revolver card.
@@ -31,14 +36,9 @@ public enum WeaponCard implements Card {
     REVOLVER("Revolver"),
 
     /**
-     * Rope card.
+     * Shears card.
      */
-    ROPE("Rope"),
-
-    /**
-     * Wrench card.
-     */
-    WRENCH("Wrench");
+    SHEARS("Shears");
 
     private final String name;
 
@@ -54,6 +54,17 @@ public enum WeaponCard implements Card {
     @Override
     public CardType getCardType() {
         return CardType.WEAPON;
+    }
+
+    /**
+     * Method which return the path of the weapon cards images.
+     * 
+     * @return pathim path of the image
+     */
+    public String getImagePath() {
+        String pathim = "/images/weapons/" + this.name.replace('.', ' ') + ".png";
+        pathim = pathim.replaceAll(" ", "");
+        return pathim;
     }
 
     /**

@@ -110,10 +110,10 @@ public interface View {
      * 
      * @param newScene
      *            the new scene to show
-     * @param l
+     * @param list
      *            list of string
      */
-    void switchScene(String newScene, List<Object> l);
+    void switchScene(String newScene, List<PlayerInfo> list);
 
 
 }

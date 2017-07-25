@@ -62,7 +62,7 @@ public enum CharacterCard implements Card {
      *          path of the image
      */
     public String getImagePath() {
-        String pathim = "/images/" + this.name.replace('.', ' ') + ".png";
+        String pathim = "/images/characters/" + this.name.replace('.', ' ') + ".png";
         pathim = pathim.replaceAll(" ", "");
         return pathim;
     }
@@ -73,7 +73,7 @@ public enum CharacterCard implements Card {
      *          path of the pawn
      */
     public String getPawnPath() {
-        String pathpawn = "/images/" + this.name.replace('.', ' ') + "pawn.png";
+        String pathpawn = "/images/pawns/" + this.name.replace('.', ' ') + "pawn.png";
         pathpawn = pathpawn.replaceAll(" ", "");
         return pathpawn;
     }

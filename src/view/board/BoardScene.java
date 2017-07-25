@@ -23,6 +23,7 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import model.player.Player;
+import model.player.PlayerInfo;
 
 /**
  * Grafical User Interface in javaFx for the principal game scene.
@@ -66,7 +67,7 @@ public final class BoardScene {
      *            list of player selected to play.
      * @return pane pane to show.
      */
-    public static Parent createScene(final List<Object> l) {
+    public static Parent createScene(final List<PlayerInfo> l) {
         ViewObserver observer = Controller.getController();
 
         final GridPane pane = new GridPane();
