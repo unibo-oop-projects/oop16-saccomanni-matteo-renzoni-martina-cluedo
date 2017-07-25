@@ -1,34 +1,33 @@
 package utilities.enumerations;
 
 /**
- * Enumeration of the rooms.
+ * Enumeration of the icons.
  */
 public enum IconType {
     /**
      * Info icon.
      */
     INFO("info"),
+
     /**
      * Error icon.
      */
-    
     ERROR("error"),
+
     /**
      * Yes icon.
      */
     YES("yes"),
+
     /**
      * Game Over icon.
      */
     GAMEOVER("game over"),
+
     /**
      * Winner icon.
      */
-    WINNER("winner"),
-    /**
-     * Dialog icon.
-     */
-    DIALOG("dialog");
+    WINNER("winner");
 
     private final String name;
 
@@ -42,25 +41,22 @@ public enum IconType {
     }
 
     /**
-     * to take the icons path.
+     * Returns the icon image path.
      * 
-     * @return path the path of the icon.
+     * @return the icon image path
      */
-    public String getPath() {
-        String path = "/icons/" + this.name.replace('.', ' ') + ".png";
-        path = path.replaceAll(" ", "");
-        return path;
+    public String getIconPath() {
+        final String path = "/icons/" + this.name.replace('.', ' ') + ".png";
+        return path.replaceAll(" ", "");
     }
 
     /**
-     * to take the background accociate to the type of icon and dialog.
+     * Returns the background image of the dialog associated to the icon.
      * 
-     * @return path the path of the background.
+     * @return the background image path
      */
     public String getBackgound() {
-        String path = "/icons/" + this.name.replace('.', ' ') + "Background.png";
-        path = path.replaceAll(" ", "");
-        return path;
+        final String path = "/icons/" + this.name.replace('.', ' ') + "Background.png";
+        return path.replaceAll(" ", "");
     }
-
 };

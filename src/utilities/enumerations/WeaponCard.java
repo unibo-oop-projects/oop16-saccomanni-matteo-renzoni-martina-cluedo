@@ -57,14 +57,13 @@ public enum WeaponCard implements Card {
     }
 
     /**
-     * Method which return the path of the weapon cards images.
+     * Returns the path of the room weapon image.
      * 
-     * @return pathim path of the image
+     * @return the path of the room weapon image
      */
     public String getImagePath() {
-        String pathim = "/images/weapons/" + this.name.replace('.', ' ') + ".png";
-        pathim = pathim.replaceAll(" ", "");
-        return pathim;
+        final String pathim = "/images/weapons/" + this.name.replace('.', ' ') + ".png";
+        return pathim.replaceAll(" ", "");
     }
 
     /**

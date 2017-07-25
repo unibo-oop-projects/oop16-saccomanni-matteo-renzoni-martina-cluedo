@@ -13,7 +13,6 @@ import com.google.common.collect.Sets;
 import com.google.common.base.Optional;
 import com.google.common.base.Preconditions;
 
-
 import model.board.Board;
 import model.board.Cell;
 import model.board.Position;
@@ -25,7 +24,6 @@ import model.player.PlayerInfo;
 import utilities.Pair;
 import utilities.enumerations.CellType;
 import utilities.enumerations.RoomCard;
-
 
 /**
  * Implementation of Model interface.

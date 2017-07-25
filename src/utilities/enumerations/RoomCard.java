@@ -72,14 +72,13 @@ public enum RoomCard implements Card {
     }
 
     /**
-     * Method which return the path of the room cards images.
+     * Returns the path of the room card image.
      * 
-     * @return pathim path of the image
+     * @return the path of the room card image
      */
     public String getImagePath() {
-        String pathim = "/images/rooms/" + this.name.replace('.', ' ') + ".png";
-        pathim = pathim.replaceAll(" ", "");
-        return pathim;
+        final String pathim = "/images/rooms/" + this.name.replace('.', ' ') + ".png";
+        return pathim.replaceAll(" ", "");
     }
 
     /**

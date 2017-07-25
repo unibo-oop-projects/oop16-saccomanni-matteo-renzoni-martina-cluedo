@@ -8,7 +8,7 @@ public enum BoardType {
     /**
      * Default game board.
      */
-     DEFAULT_BOARD(19, 19, "/boards/defaultBoard.txt");
+    DEFAULT_BOARD(19, 19, "/boards/defaultBoard.txt");
 
     private final int height;
 

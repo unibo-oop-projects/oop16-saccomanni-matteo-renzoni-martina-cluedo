@@ -91,4 +91,3 @@ public final class ModelMemento implements Serializable {
         return this.commonCards;
     }
 }
-

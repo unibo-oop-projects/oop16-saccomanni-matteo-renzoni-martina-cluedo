@@ -78,7 +78,7 @@ public final class Notification {
         homePane.setBackground(new Background(new BackgroundImage(new Image(icon.getBackgound()),
                 BackgroundRepeat.REPEAT, BackgroundRepeat.REPEAT, pos, size)));
 
-        final ImageView imageIcon = new ImageView(icon.getPath());
+        final ImageView imageIcon = new ImageView(icon.getIconPath());
         imageIcon.setFitHeight(100);
         imageIcon.setPreserveRatio(true);
         homePane.add(imageIcon, 1, 0);
@@ -250,7 +250,7 @@ public final class Notification {
         final BackgroundPosition pos = new BackgroundPosition(Side.LEFT, 0, false, Side.TOP, 0, false);
         final BackgroundSize size = new BackgroundSize(10, 10, false, false, false, false);
 
-        pane.setBackground(new Background(new BackgroundImage(new Image(IconType.DIALOG.getBackgound()),
+        pane.setBackground(new Background(new BackgroundImage(new Image(IconType.WINNER.getBackgound()),
                 BackgroundRepeat.REPEAT, BackgroundRepeat.REPEAT, pos, size)));
 
         if (type.equals("save")) {
