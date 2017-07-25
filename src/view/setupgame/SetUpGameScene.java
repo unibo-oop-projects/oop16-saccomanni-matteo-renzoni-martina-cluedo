@@ -1,6 +1,12 @@
 package view.setupgame;
 
 import java.awt.Toolkit;
+import java.util.HashMap;
+import java.util.Map;
+import application.Controller;
+import application.ViewObserver;
+import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
 import javafx.geometry.HPos;
 import javafx.geometry.Pos;
 import javafx.geometry.Side;
@@ -11,6 +17,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.ScrollPane.ScrollBarPolicy;
 import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundImage;
 import javafx.scene.layout.BackgroundPosition;
@@ -19,7 +26,10 @@ import javafx.scene.layout.BackgroundSize;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.RowConstraints;
+import utilities.Pair;
 import utilities.enumerations.CharacterCard;
+import utilities.enumerations.PlayerType;
+import view.MenuScene;
 
 /**
  * Scene to start a new game where you can choose the Players characteristics.
@@ -28,19 +38,21 @@ import utilities.enumerations.CharacterCard;
 public final class SetUpGameScene {
 
     private static final String BACKGROUND = "images/background.png";
+
     /**
      * Constructor.
      */
     private SetUpGameScene() {
 
     }
+
     /**
      * Create the set up game scene.
-     * @return pane
-     *          pane to show.
+     * 
+     * @return pane pane to show.
      */
     public static Parent createScene() {
-        // ViewObserver observer = Controller.getController();
+        ViewObserver observer = Controller.getController();
 
         final GridPane pane = new GridPane();
         pane.setAlignment(Pos.CENTER);
@@ -61,20 +73,20 @@ public final class SetUpGameScene {
         final ColumnConstraints c3 = new ColumnConstraints();
         c3.setPercentWidth(30);
         pane.getColumnConstraints().addAll(c1, c2, c3);
-        // Map<CharacterCard, Pair<ComboBox, ComboBox>> selections = new
-        // HashMap<CharacterCard, Pair<ComboBox, ComboBox>>();
+        Map<CharacterCard, Pair<ComboBox, ComboBox>> selections = new HashMap<CharacterCard, Pair<ComboBox, ComboBox>>();
 
         for (final CharacterCard personaggio : CharacterCard.getCharacterCards()) {
             label = (new Label(personaggio.toString()));
-            /*
-             * System.out.println(" path : #" + personaggio.getImagePath() +
-             * "#"); ImageView iv = new ImageView(new
-             * Image(MenuScene.class.getResourceAsStream(personaggio.
-             * getImagePath()))); iv.setPreserveRatio(true);
-             * iv.setFitHeight(100); label.setGraphic(iv);
-             * selectedCharacterPane.setHalignment(label, HPos.LEFT);
-             * selectedCharacterPane.add(label, 0, i); // immagini
-             */
+
+            System.out.println(" path : #" + personaggio.getImagePath() + "#");
+            final ImageView iv = new ImageView(
+                    new Image(MenuScene.class.getResourceAsStream(personaggio.getImagePath())));
+            iv.setPreserveRatio(true);
+            iv.setFitHeight(100);
+            label.setGraphic(iv);
+            pane.setHalignment(label, HPos.LEFT);
+            pane.add(label, 0, i); // immagini
+
             i++;
         }
 
@@ -82,21 +94,21 @@ public final class SetUpGameScene {
         ComboBox<String> comboBox2 = null;
 
         int j = 1;
-        for (CharacterCard pers : CharacterCard.getCharacterCards()) {
+        for (final CharacterCard pers : CharacterCard.getCharacterCards()) {
 
             comboBox1 = new ComboBox();
             comboBox1.getItems().addAll("YES", "NO");
             comboBox1.setValue("YES");
 
             pane.setHalignment(comboBox1, HPos.CENTER);
-            pane.add(comboBox1, 1, j); // menù a tendina
+            pane.add(comboBox1, 1, j);
             comboBox2 = new ComboBox();
             comboBox2.getItems().addAll("AI", "HUMAN");
             comboBox2.setValue("HUMAN");
             pane.setHalignment(comboBox2, HPos.LEFT);
             pane.add(comboBox2, 2, j);
 
-            // selections.put(pers, new Pair(comboBox1, comboBox2));
+            selections.put(pers, new Pair(comboBox1, comboBox2));
             j++;
         }
 
@@ -110,7 +122,6 @@ public final class SetUpGameScene {
         r3.setPercentHeight(15);
 
         panelCenter.getColumnConstraints().addAll(c1, c2, c3);
-
         panelCenter.getRowConstraints().addAll(r1, r2, r3);
 
         final BackgroundPosition pos = new BackgroundPosition(Side.LEFT, 0, false, Side.TOP, 0, false);
@@ -126,24 +137,25 @@ public final class SetUpGameScene {
 
         panelCenter.add(confirm, 2, 2);
 
-        /*
-         * confirm.setOnAction(new EventHandler<ActionEvent>() {
-         * 
-         * @Override public void handle(final ActionEvent arg0) {
-         * Map<CharacterCard, TypeOfPlayer> l = new HashMap<>();
-         * 
-         * for (CharacterCard chiave : selections.keySet()) { // scorro le //
-         * chiavi che // sono i // personaggi Pair<ComboBox, ComboBox>
-         * scelteUtente = selections.get(chiave); if
-         * (scelteUtente.getX().getValue().equals("YES")) { l.put(chiave,
-         * scelteUtente.getY().getValue().equals("HUMAN") ? TypeOfPlayer.HUMAN :
-         * TypeOfPlayer.AI); } } // observer.startClick(l); } });
-         * 
-         * for (CharacterCard pers : CharacterCard.getCharacterCards()) {
-         * System.out.println(" \n " + pers.toString() + " " +
-         * selections.get(pers).getX().getValue() + " " +
-         * selections.get(pers).getY().getValue()); }
-         */
+        confirm.setOnAction(new EventHandler<ActionEvent>() {
+            @Override
+            public void handle(final ActionEvent arg0) {
+                final Map<CharacterCard, PlayerType> l = new HashMap<>();
+
+                for (final CharacterCard chiave : selections.keySet()) {
+                    Pair<ComboBox, ComboBox> scelteUtente = selections.get(chiave);
+                    if (scelteUtente.getX().getValue().equals("YES")) {
+                        l.put(chiave, scelteUtente.getY().getValue().equals("HUMAN") ? PlayerType.HUMAN : PlayerType.AI);
+                    }
+                }
+                observer.startClick(l);
+            }
+        });
+
+        for (final CharacterCard pers : CharacterCard.getCharacterCards()) {
+            System.out.println(" \n " + pers.toString() + " " + selections.get(pers).getX().getValue() + " "
+                    + selections.get(pers).getY().getValue());
+        }
 
         panelCenter.setBackground(new Background(new BackgroundImage(new Image(BACKGROUND), BackgroundRepeat.REPEAT,
                 BackgroundRepeat.REPEAT, pos, size)));

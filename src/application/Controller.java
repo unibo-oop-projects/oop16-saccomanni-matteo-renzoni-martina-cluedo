@@ -329,9 +329,7 @@ public final class Controller implements ViewObserver {
     private void playGame() {
         int dado;
         PlayerInfo pAttual;
-        pAttual = model.getCurrentPlayer(); // mi restituisce il giocatore a cui
-                                            // tocca successivo (ha detto che se
-                                            // è opzionale va il .get();)
+        pAttual = model.getCurrentPlayer();
 
         checkPermission = 1;
 

@@ -56,7 +56,7 @@ public final class MenuScene {
                 if (results.isPresent()) {
 
                     if (results.get() == ButtonType.OK) {
-                        //observer.closeApp();
+                        observer.closeApp();
                     } else {
                         alert.close();
                     }

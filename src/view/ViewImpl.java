@@ -77,13 +77,16 @@ public class ViewImpl extends Application implements View {
         this.setPrimaryStage(arg0);
         final Scene scene = MenuScene.createScene();
         // scene.setFill(Color.BLUE);
+        getPrimaryStage().setHeight(SCREEN_H);
+        getPrimaryStage().setWidth(SCREEN_W);
         getPrimaryStage().getIcons().add(new Image(ICON));
         getPrimaryStage().setFullScreen(true);
         getPrimaryStage().setFullScreenExitKeyCombination(KeyCombination.NO_MATCH);
         getPrimaryStage().centerOnScreen();
-        getPrimaryStage().setResizable(false);
+        getPrimaryStage().setOnCloseRequest(evt -> {evt.consume();});
         getPrimaryStage().setScene(scene);
         getPrimaryStage().show();
+        getPrimaryStage().setResizable(false);
     }
 
     @Override

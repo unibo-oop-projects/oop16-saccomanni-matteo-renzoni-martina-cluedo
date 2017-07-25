@@ -247,7 +247,9 @@ public final class Notification {
      */
     public static void showExitOption(final ViewObserver ob) {
 
-        final BorderPane pane = new BorderPane();
+        ViewImpl view = null;
+        view.drawNotification("Do you want to save before exit?", IconType.INFO);
+        /*final BorderPane pane = new BorderPane();
         final Button save = new Button("SAVE AND EXIT");
         final Button exit = new Button("EXIT WITHOUT SAVE");
         final Button cancel = new Button("CANCEL");
@@ -276,11 +278,11 @@ public final class Notification {
 
             }
         });
-        /*
+        
          * SAVE --> SI CLOSE + OBSERVER.SAVECLICK --> PBSERVER.SIWTCHsTAGE
          * (MENU) ANNULLA --> SI CLOSE EXIT --> SI CLOSE, OBSERVER.SWITCH TO
-         * MENU
-         */
+         * MENU*/
+         
         // drawDialog("Do you want to save before exit?", pane);
     }
 }

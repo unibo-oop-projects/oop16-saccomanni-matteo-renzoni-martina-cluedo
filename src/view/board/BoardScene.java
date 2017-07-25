@@ -118,7 +118,7 @@ public final class BoardScene {
         rightPane.add(endturn, 0, 3);
         rightPane.add(giveup, 0, 4);
         rightPane.add(quit, 0, 5);
-        rightPane.add(new Label("right -> bottom -> CARTE"), 0, 6);
+        rightPane.add(new Label("right -> bottom -> CARTE"), 0, 6);//perchè lo sovrappone? sta nella riga sotto...
         leftPane.setTop(new Label("left -> top -> TACQUINO"));
         leftPane.setCenter(new Label("left -> bottom -> HISTORY"));
 
