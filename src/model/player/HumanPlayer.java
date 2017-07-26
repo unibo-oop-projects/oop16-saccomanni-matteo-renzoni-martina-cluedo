@@ -31,7 +31,6 @@ public class HumanPlayer implements Player {
     private static final long serialVersionUID = 4720872327788276724L;
 
     private final CharacterCard name;
-    private final PlayerType type;
     private Cell occupiedCell;
     private final ImmutableSet<Card> cards;
     private final Map<Card, Boolean> hints;
@@ -47,20 +46,17 @@ public class HumanPlayer implements Player {
      * 
      * @param name
      *            the name of the player (the character)
-     * @param type
-     *            the type of player (human or AI)
-     * @param initialPosition
-     *            the position of the player on the board
+     * @param initialCell
+     *            the cell occupied by the player on the board
      * @param cards
      *            player cards deck
      * @param commonCards
      *            cards known to all players
      */
-    public HumanPlayer(final CharacterCard name, final PlayerType type, final Cell initialPosition,
-            final Set<Card> cards, final Set<Card> commonCards) {
+    public HumanPlayer(final CharacterCard name, final Cell initialCell, final Set<Card> cards,
+            final Set<Card> commonCards) {
         this.name = name;
-        this.type = type;
-        this.occupiedCell = initialPosition;
+        this.occupiedCell = initialCell;
         this.occupiedCell.setOccupied();
         this.cards = ImmutableSet.copyOf(cards);
         this.notes = "";
@@ -82,7 +78,7 @@ public class HumanPlayer implements Player {
 
     @Override
     public PlayerType getType() {
-        return this.type;
+        return PlayerType.HUMAN;
     }
 
     @Override
@@ -197,8 +193,8 @@ public class HumanPlayer implements Player {
 
     @Override
     public String toString() {
-        return "HumanPlayer [name=" + name + ", type=" + type + ", position=" + occupiedCell + ", cards=" + cards
-                + ", hints=" + hints + ", notes=" + notes + ", lastSuspectRoom=" + lastSuspectRoom + ", history="
-                + history + ", outOfGame=" + outOfGame + ", shownCards=" + shownCards + "]";
+        return "HumanPlayer [name=" + name + ", position=" + occupiedCell + ", cards=" + cards + ", hints=" + hints
+                + ", notes=" + notes + ", lastSuspectRoom=" + lastSuspectRoom + ", history=" + history + ", outOfGame="
+                + outOfGame + ", shownCards=" + shownCards + "]";
     }
 }

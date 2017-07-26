@@ -42,10 +42,8 @@ public class AIPlayer extends HumanPlayer {
      * 
      * @param name
      *            the name of the player (the character)
-     * @param type
-     *            the type of player (human or AI)
-     * @param initialPosition
-     *            the position of the player on the board
+     * @param initialCell
+     *            the cell occupied by the player on the board
      * @param cards
      *            player cards deck
      * @param commonCards
@@ -53,9 +51,9 @@ public class AIPlayer extends HumanPlayer {
      * @param players
      *            the list of all current game players
      */
-    public AIPlayer(final CharacterCard name, final PlayerType type, final Cell initialPosition, final Set<Card> cards,
+    public AIPlayer(final CharacterCard name, final Cell initialCell, final Set<Card> cards,
             final Set<Card> commonCards, final Set<CharacterCard> players) {
-        super(name, type, initialPosition, cards, commonCards);
+        super(name, initialCell, cards, commonCards);
         this.solution = new HashMap<>();
         this.unknownClues = HashMultimap.create();
         this.decks = ArrayTable.create(Card.getAllCards(), players);
@@ -68,6 +66,11 @@ public class AIPlayer extends HumanPlayer {
                 playerNoCard(card, name);
             }
         });
+    }
+
+    @Override
+    public PlayerType getType() {
+        return PlayerType.AI;
     }
 
     @Override

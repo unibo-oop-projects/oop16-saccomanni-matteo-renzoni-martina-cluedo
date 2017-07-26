@@ -1,8 +1,11 @@
 package tests;
 
+import java.io.IOException;
+
 import org.junit.Test;
 
 import tests.model.BoardTest;
+import tests.model.MementoTest;
 
 /**
  * This class calls all JUnit tests within the package 'tests' in order to test
@@ -22,5 +25,12 @@ public final class TestsLauncher {
         boardTest.testTrapDoors();
         boardTest.testRoomsStructure();
         boardTest.testDimensions();
+
+        final MementoTest mementoTest = new MementoTest();
+        try {
+            mementoTest.testMemento();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 }

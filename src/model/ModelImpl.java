@@ -184,6 +184,7 @@ public class ModelImpl implements Model {
 
     @Override
     public void removePlayer(final PlayerInfo player) {
+        Preconditions.checkNotNull(player);
         ((Player) player).gameOver();
         this.commonCards.addAll(player.getCards());
         allPlayers().forEach(p -> p.registerPlayerCards(player));

@@ -96,11 +96,10 @@ public final class GameInit {
             final Set<Card> playerCards = new HashSet<>(allCards.subList(0, cardsPerPlayer));
             allCards.removeAll(playerCards);
             if (typeOfPlayer.equals(PlayerType.HUMAN)) {
-                gamePlayers.add(
-                        new HumanPlayer(character, typeOfPlayer, startPosition(gameBoard), playerCards, commonCards));
+                gamePlayers.add(new HumanPlayer(character, startPosition(gameBoard), playerCards, commonCards));
             } else {
-                gamePlayers.add(new AIPlayer(character, typeOfPlayer, startPosition(gameBoard), playerCards,
-                        commonCards, players.keySet()));
+                gamePlayers.add(
+                        new AIPlayer(character, startPosition(gameBoard), playerCards, commonCards, players.keySet()));
             }
         });
 
