@@ -287,7 +287,7 @@ public final class Notification {
         pane.setMinSize(NUM500, NUM200);
         String title = "";
         switch (type) {
-        case "showCards": 
+        case "showCards":
             title = "showCards tue";
             break;
         case "close":
@@ -345,44 +345,41 @@ public final class Notification {
             });
         }
 
-        ok.setOnAction(new EventHandler<ActionEvent>() {
-            @Override
-            public void handle(final ActionEvent event) {
-                dialog.close();
-                System.out.println("HO PREMUTO " + type);
-                switch (type) {
-                case "choose":
-                    RoomCard r = ((RoomCard) ((ComboBox<Card>) input.get(0)).getValue());
-                    Controller.getController().chooseRoom(r);
-                    break;
-                case "close":
-                    Controller.getController().closeApp();
-                    break;
-                case "save":
-                    Controller.getController().switchScene("MENUSCENE");
-                    drawNotification(ViewImpl.getPrimaryStage(), "salvataggio effetturato", IconType.INFO);
-                    break;
-                case "upload":
-                    Controller.getController()
-                            .resumeSelectedClick(((ComboBox<Card>) (input.get(0))).getValue().toString());
-                    break;
-                case "guess":
-                    CharacterCard ch = ((CharacterCard) ((ComboBox<Card>) input.get(1)).getValue());
-                    RoomCard room = ((RoomCard) ((ComboBox<Card>) input.get(0)).getValue());
-                    WeaponCard we = ((WeaponCard) ((ComboBox<Card>) input.get(2)).getValue());
-                    Controller.getController().guessClick(room, we, ch);
-                    break;
+        ok.setOnAction(e -> {
+            dialog.close();
+            System.out.println("HO PREMUTO " + type);
+            switch (type) {
+            case "choose":
+                RoomCard r = ((RoomCard) ((ComboBox<Card>) input.get(0)).getValue());
+                Controller.getController().chooseRoom(r);
+                break;
+            case "close":
+                Controller.getController().closeApp();
+                System.exit(0);
+                break;
+            case "save":
+                Controller.getController().switchScene("MENUSCENE");
+                drawNotification(ViewImpl.getPrimaryStage(), "salvataggio effetturato", IconType.INFO);
+                break;
+            case "upload":
+                Controller.getController().resumeSelectedClick(((ComboBox<Card>) (input.get(0))).getValue().toString());
+                break;
+            case "guess":
+                CharacterCard ch = ((CharacterCard) ((ComboBox<Card>) input.get(1)).getValue());
+                RoomCard room = ((RoomCard) ((ComboBox<Card>) input.get(0)).getValue());
+                WeaponCard we = ((WeaponCard) ((ComboBox<Card>) input.get(2)).getValue());
+                Controller.getController().guessClick(room, we, ch);
+                break;
 
-                case "accuse":
-                    CharacterCard c = ((CharacterCard) ((ComboBox<Card>) input.get(1)).getValue());
-                    RoomCard ro = ((RoomCard) ((ComboBox<Card>) input.get(0)).getValue());
-                    WeaponCard w = ((WeaponCard) ((ComboBox<Card>) input.get(2)).getValue());
-                    Controller.getController().accuseClick(ro, w, c);
-                    break;
-                default:
-                    break;
+            case "accuse":
+                CharacterCard c = ((CharacterCard) ((ComboBox<Card>) input.get(1)).getValue());
+                RoomCard ro = ((RoomCard) ((ComboBox<Card>) input.get(0)).getValue());
+                WeaponCard w = ((WeaponCard) ((ComboBox<Card>) input.get(2)).getValue());
+                Controller.getController().accuseClick(ro, w, c);
+                break;
+            default:
+                break;
 
-                }
             }
         });
         annulla.setOnAction(new EventHandler<ActionEvent>() {
@@ -413,10 +410,13 @@ public final class Notification {
 
         drawDialog("save", new Pane(), new ArrayList<Object>());
     }
+
     /**
-     * Create a Pane to show the cards of a player in a dialog box after click button.
+     * Create a Pane to show the cards of a player in a dialog box after click
+     * button.
+     * 
      * @param set
-     *           cards of the current player.
+     *            cards of the current player.
      */
     public static void createCardsDialog(final Set<Card> set) {
 

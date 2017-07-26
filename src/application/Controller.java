@@ -150,6 +150,7 @@ public final class Controller implements ViewObserver {
 
     @Override
     public void quitClick() {
+        model.endGame();
         if (!vittoria) {
             Notification.showExitOption(this);
         }
@@ -158,7 +159,6 @@ public final class Controller implements ViewObserver {
     @Override
     public void closeApp() {
         stopMusic();
-        System.exit(0);
     }
 
     @Override
