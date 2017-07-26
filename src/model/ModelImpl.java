@@ -221,6 +221,7 @@ public class ModelImpl implements Model {
     }
 
     private List<Player> allPlayers() {
+        
         return Lists.newArrayList(Iterables.filter(this.players, p -> !p.isOut()));
     }
 }

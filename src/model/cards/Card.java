@@ -22,6 +22,12 @@ public interface Card {
     CardType getCardType();
 
     /**
+     * Return the path of the image of the card.
+     * @return the path of the card.
+     */
+    String getImagePath();
+
+    /**
      * Returns a list containing all the cards.
      * 
      * @return a list containing all the cards

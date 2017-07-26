@@ -20,7 +20,7 @@ public interface ViewObserver {
      * @param dado
      *            how many cells you can do.
      */
-    void chooseRoom(RoomCard selectedRoom, int dado);
+ //   void chooseRoom(RoomCard selectedRoom, int dado);
 
     /**
      * Quit game and return to the menu scene.
@@ -124,4 +124,7 @@ public interface ViewObserver {
      */
     void closeApp();
 
+    void chooseRoom(RoomCard selectedRoom);
+
+    void showCardsClick();
 }

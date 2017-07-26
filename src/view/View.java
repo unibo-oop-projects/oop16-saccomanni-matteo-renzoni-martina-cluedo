@@ -5,7 +5,6 @@ import java.util.Set;
 import model.player.PlayerInfo;
 import utilities.enumerations.IconType;
 import utilities.enumerations.RoomCard;
-
 import application.ViewObserver;
 
 /**
@@ -111,4 +110,13 @@ public interface View {
      *            list of string
      */
     void switchScene(String newScene, List<PlayerInfo> list);
+
+    /**
+     * Update avatar, notes and history for the player.
+     * 
+     * @param pAttual
+     *            the player which is the turn to update.
+     */
+    void updateNextPlayerView(PlayerInfo pAttual);
+
 }
