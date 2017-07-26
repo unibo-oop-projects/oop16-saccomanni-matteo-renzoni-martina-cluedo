@@ -1,15 +1,13 @@
 package model;
 
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Random;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
-import com.google.common.collect.Iterables;
-import com.google.common.collect.Lists;
 import com.google.common.collect.Sets;
 import com.google.common.base.Optional;
 import com.google.common.base.Preconditions;
@@ -78,7 +76,7 @@ public class ModelImpl implements Model {
 
     @Override
     public List<PlayerInfo> getPlayers() {
-        return ImmutableList.copyOf(allPlayers());
+        return ImmutableList.copyOf(activePlayers());
     }
 
     @Override
@@ -164,12 +162,12 @@ public class ModelImpl implements Model {
         Preconditions.checkState(getCurrentPlayer().canSuspect());
         Preconditions.checkState(suspect.getRoom().equals(currentPlayer().getRoom().get()));
         currentPlayer().setLastSuspectRoom(suspect.getRoom());
-        final List<Player> activePlayers = allPlayers();
-        final int startPos = activePlayers.indexOf(getCurrentPlayer());
-        for (int i = startPos + 1; i == startPos; i = (i + 1) % activePlayers.size()) {
-            final Optional<Card> result = this.players.get(i).showCard(currentPlayer(), suspect);
+        final List<Player> otherPlayers = activePlayers();
+        otherPlayers.remove(0);
+        for (final Player p : otherPlayers) {
+            final Optional<Card> result = p.showCard(currentPlayer(), suspect);
             if (result.isPresent()) {
-                return Optional.of(new Pair<>(this.players.get(i), result.get()));
+                return Optional.of(new Pair<>(p, result.get()));
             }
         }
         return Optional.absent();
@@ -187,7 +185,7 @@ public class ModelImpl implements Model {
         Preconditions.checkNotNull(player);
         ((Player) player).gameOver();
         this.commonCards.addAll(player.getCards());
-        allPlayers().forEach(p -> p.registerPlayerCards(player));
+        activePlayers().forEach(p -> p.registerPlayerCards(player));
     }
 
     @Override
@@ -220,7 +218,16 @@ public class ModelImpl implements Model {
         return this.players.get(this.curPlayer);
     }
 
-    private List<Player> allPlayers() {
-        return Lists.newArrayList(Iterables.filter(this.players, p -> !p.isOut()));
+    private List<Player> activePlayers() {
+        final List<Player> activePlayers = new ArrayList<>();
+        final int startPos = this.players.indexOf(currentPlayer());
+        int i = startPos;
+        do {
+            if (!this.players.get(i).isOut()) {
+                activePlayers.add(this.players.get(i));
+            }
+            i = (i + 1) % this.players.size();
+        } while (i != startPos);
+        return activePlayers;
     }
 }
