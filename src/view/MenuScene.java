@@ -62,20 +62,20 @@ public final class MenuScene {
         });
 
         newgame.setOnAction(e -> {
-                observer.switchScene("SETUPGAME");
+            observer.switchScene("SETUPGAME");
         });
 
         loadgame.setOnAction(e -> {
-                observer.switchScene("UPLOADGAME");
+            observer.switchScene("UPLOADGAME");
         });
 
         instruction.setOnAction(e -> {
-                // ci vorrà un altro metodo del controller che restituirà un
-                // file di testo o simile con tutte le istruzioni.
-                // Controller.getinstruction(); non torna nulla, chiamerà un
-                // metodo della view
-                // --> View.setInstruction(file.txt); che avrà come parametro le
-                // istruzioni in un file.txt
+            // ci vorrà un altro metodo del controller che restituirà un
+            // file di testo o simile con tutte le istruzioni.
+            // Controller.getinstruction(); non torna nulla, chiamerà un
+            // metodo della view
+            // --> View.setInstruction(file.txt); che avrà come parametro le
+            // istruzioni in un file.txt
         });
 
         return pane;

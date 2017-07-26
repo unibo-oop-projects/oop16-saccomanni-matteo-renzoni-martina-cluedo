@@ -5,7 +5,6 @@ import java.io.BufferedOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
-import java.io.IOException;
 import java.io.InputStream;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
@@ -18,7 +17,6 @@ import java.util.Map;
 import java.util.Set;
 import com.google.common.base.Optional;
 
-import javafx.scene.control.Button;
 import model.GameInit;
 import model.CareMementoTaker;
 import model.Model;
@@ -228,8 +226,8 @@ public final class Controller implements ViewObserver {
 
             if (win) {
                 gameFinished();
-            } 
-        }else {
+            }
+        } else {
             view.drawNotification("You can't accuse now!", IconType.ERROR);
         }
     }
@@ -332,9 +330,9 @@ public final class Controller implements ViewObserver {
 
     private void playGame() {
         PlayerInfo pAttual;
-        
+
         checkPermission = 1;
-   
+
         if (!vittoria) {
             pAttual = model.getCurrentPlayer();
             view.updateNextPlayerView(pAttual);
@@ -430,7 +428,7 @@ public final class Controller implements ViewObserver {
 
     @Override
     public void showCardsClick() {
-       Notification.createCardsDialog(model.getCurrentPlayer().getCards());
+        Notification.createCardsDialog(model.getCurrentPlayer().getCards());
     }
 
 }

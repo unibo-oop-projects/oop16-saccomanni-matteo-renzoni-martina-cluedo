@@ -93,12 +93,12 @@ public final class BoardScene {
     /**
      * Board Height.
      */
-    public static final double BOARD_H = SCREEN_H;
+    public static final double BOARD_H = SCREEN_H * 0.95;
     /**
      * ToolBar Width.
      */
-    public static final double TOOLBAR_W = SCREEN_W * 0.3;
-    private static final double BOARD_START_POSITION_X = (SCREEN_W - BOARD_H - TOOLBAR_W) / 2;
+    public static final double TOOLBAR_W = SCREEN_W * NUM20 / 100;
+    private static final double BOARD_START_POSITION_X = (SCREEN_W - BOARD_H - 2 * TOOLBAR_W) / 2;
     private static final double BOARD_START_POSITION_Y = (SCREEN_H - BOARD_H) / 2;
     private static final double CELL_SIZE = BOARD_H / 19;
 
@@ -111,14 +111,15 @@ public final class BoardScene {
 
     }
 
-/**
- * Method which create the game scene.
- * @param l
- *              list of player selected to play.
- * @param mapImage
- *              map which accociate pawn to players.
- * @return pane to show.
- */
+    /**
+     * Method which create the game scene.
+     * 
+     * @param l
+     *            list of player selected to play.
+     * @param mapImage
+     *            map which accociate pawn to players.
+     * @return pane to show.
+     */
     public static Parent createPane(final List<PlayerInfo> l, final Map<String, ImageView> mapImage) {
 
         final ViewObserver observer = Controller.getController();
@@ -156,7 +157,7 @@ public final class BoardScene {
         final Button quit = new Button("QUIT");
 
         ImageView cardsIm = new ImageView();
-         final Button showCards = new Button("CARDS");
+        final Button showCards = new Button("CARDS");
         cardsIm = new ImageView("images/initlogo.jpg");
         cardsIm.setFitHeight(pawnHeight);
         cardsIm.setPreserveRatio(true);
@@ -182,7 +183,6 @@ public final class BoardScene {
         comboBoxRoom.setValue(RoomCard.BILLIARDS);
         comboBoxRoom.getValue();
 
-
         leftPane.setTop(new Label("left -> top -> TACQUINO"));
         leftPane.setCenter(new Label("left -> bottom -> HISTORY"));
 
@@ -195,14 +195,16 @@ public final class BoardScene {
         pane.getColumnConstraints().addAll(c1, c2, c3);
 
         pane.add(leftPane, 0, 0);
+        leftPane.setBackground(new Background(new BackgroundImage(new Image(BACKGROUND), BackgroundRepeat.REPEAT,
+                BackgroundRepeat.REPEAT, pos, size)));
         rightPane.setBackground(new Background(new BackgroundImage(new Image(BACKGROUND), BackgroundRepeat.REPEAT,
                 BackgroundRepeat.REPEAT, pos, size)));
         pane.add(centerPane, 1, 0);
         pane.add(rightPane, 2, 0);
-        centerPane.setMinHeight(BOARD_H);
-        centerPane.setMinWidth(BOARD_H);
-        rightPane.setMinHeight(BOARD_H);
-        leftPane.setMinHeight(BOARD_H);
+        centerPane.setMinHeight(SCREEN_H);
+        centerPane.setMinWidth(SCREEN_H);
+        rightPane.setMinHeight(SCREEN_H);
+        leftPane.setMinHeight(SCREEN_H);
 
         guess.setOnAction(new EventHandler<ActionEvent>() {
             @Override
@@ -268,9 +270,9 @@ public final class BoardScene {
     public static void updatePlayerPos(final ImageView pawnImage, final Position position) {
         // TODO Auto-generated method stub
         final double pawnStartPosX = BOARD_START_POSITION_X + position.getX() * CELL_SIZE
-                + pawnImage.getBoundsInParent().getWidth() / 2 + 3;
+                + pawnImage.getBoundsInParent().getWidth() / 2 + 1;
         final double pawnStartPosY = BOARD_START_POSITION_Y + position.getY() * (CELL_SIZE)
-                + (CELL_SIZE - pawnImage.getFitHeight()) / 2 + 2;
+                + (CELL_SIZE - pawnImage.getFitHeight()) / 2;
 
         pawnImage.setX(pawnStartPosX);
         pawnImage.setY(pawnStartPosY);
