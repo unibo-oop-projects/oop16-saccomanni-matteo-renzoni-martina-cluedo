@@ -123,6 +123,6 @@ public final class BoardFactory {
     private Position convertToPosition(final Integer cellNumber) {
         final int height = cellNumber / this.width;
         final int width = cellNumber % this.width;
-        return new Position(height, width);
+        return new Position(width, height);
     }
 }

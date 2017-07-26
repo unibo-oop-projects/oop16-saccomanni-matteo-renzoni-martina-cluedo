@@ -4,6 +4,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Random;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
@@ -118,7 +119,7 @@ public class ModelImpl implements Model {
         }
         for (final RoomCard r : RoomCard.getRoomCards()) {
             final Cell d = this.gameBoard.getDoor(r);
-            if (this.gameBoard.getDistance(currentPosition, d.getPosition()) < remainingSteps) {
+            if (this.gameBoard.getDistance(currentPosition, d.getPosition()) <= remainingSteps) {
                 reachableRooms.add(r);
             }
         }
@@ -136,12 +137,11 @@ public class ModelImpl implements Model {
             final Set<Cell> rechableCells;
             if (currentPlayer().getRoom().isPresent()) {
                 rechableCells = Sets.filter(this.gameBoard.getHallwayCells(),
-                        cell -> !cell.isOccupied() && this.gameBoard.getDistance(destinationDoor.getPosition(),
-                                this.gameBoard.getDoor(currentPlayer().getRoom().get()).getPosition()) <= steps - 1);
+                        cell -> !cell.isOccupied() && this.gameBoard.getDistance(cell.getPosition(), this.gameBoard
+                                .getDoor(currentPlayer().getRoom().get()).getDestination().getPosition()) <= steps);
             } else {
-                rechableCells = Sets.filter(this.gameBoard.getHallwayCells(),
-                        cell -> !cell.isOccupied() && this.gameBoard.getDistance(destinationDoor.getPosition(),
-                                currentPlayer().getPosition()) <= steps);
+                rechableCells = Sets.filter(this.gameBoard.getHallwayCells(), cell -> !cell.isOccupied()
+                        && this.gameBoard.getDistance(cell.getPosition(), currentPlayer().getPosition()) <= steps);
             }
             destination = rechableCells.iterator().next();
             int bestDistance = this.gameBoard.getDistance(destination.getPosition(), destinationDoor.getPosition());
@@ -221,7 +221,6 @@ public class ModelImpl implements Model {
     }
 
     private List<Player> allPlayers() {
-        
         return Lists.newArrayList(Iterables.filter(this.players, p -> !p.isOut()));
     }
 }
