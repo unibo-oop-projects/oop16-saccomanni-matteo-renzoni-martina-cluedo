@@ -1,6 +1,7 @@
 package view;
 
 import java.awt.Toolkit;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Set;
 import application.ViewObserver;
@@ -11,6 +12,7 @@ import utilities.enumerations.RoomCard;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCombination;
 import javafx.stage.Stage;
 import view.board.BoardScene;
@@ -41,6 +43,8 @@ public class ViewImpl extends Application implements View {
      */
     public static final double BOARD_H = SCREEN_H * 0.95;
     private static Stage primaryStage;
+
+    private java.util.Map<String, ImageView> playersImage;
 
     @Override
     public void setObserver(final ViewObserver observer) {
@@ -104,15 +108,15 @@ public class ViewImpl extends Application implements View {
             getPrimaryStage().getScene().setRoot(scene);
             break;
         case "SETUPGAME":
+
             scene = SetUpGameScene.createPane();
             getPrimaryStage().getScene().setRoot(scene);
-            // ci entra e crea la schermata, ma non la apre.
             break;
         case "GUESS":
-            Notification.drawGuessDialog("Try to guess!");
+            Notification.drawDialogType("guess");
             break;
         case "ACCUSE":
-            Notification.drawGuessDialog("Try your formal accuse!");
+            Notification.drawDialogType("accuse");
             break;
         default:
             System.out.println("NON CI DEVO FINIRE QUA!");
@@ -124,7 +128,8 @@ public class ViewImpl extends Application implements View {
     @Override
     public void switchScene(final String newScene, final List<PlayerInfo> l) {
         Parent scene = null;
-        scene = BoardScene.createPane(l);
+        playersImage = new HashMap<>();
+        scene = BoardScene.createPane(l, playersImage);
         getPrimaryStage().getScene().setRoot(scene);
     }
 
@@ -150,8 +155,14 @@ public class ViewImpl extends Application implements View {
     }
 
     @Override
-    public void updatePlayerPosition(final PlayerInfo player) {
-        // TODO Auto-generated method stub
+    public void updatePlayerPosition(final PlayerInfo p) {
+
+        if (playersImage.containsKey(p.getName().toString())) {
+
+            BoardScene.updatePlayerPos(playersImage.get(p.getName().toString()), p.getPosition());
+
+        }
+
     }
 
     @Override
@@ -161,18 +172,11 @@ public class ViewImpl extends Application implements View {
 
     @Override
     public void showReachableRooms(final Set<RoomCard> r, final int d) {
-        Notification.drawGuessDialog("choose");
+        Notification.drawDialogType("choose");
     }
 
-   /* @Override
-    public Label getAvatar(final String string) {
-        final Label label = new Label();
-        final ImageView iv = new ImageView(
-                new Image(MenuScene.class.getResourceAsStream(string)));
-        iv.setPreserveRatio(true);
-        iv.setFitHeight(NUM300);
-        label.setGraphic(iv);
-        return label;
-    }*/
-
+    @Override
+    public void updateNextPlayerView(final PlayerInfo pAttual) {
+        BoardScene.updateCurrentAvatar(pAttual.getName().getImagePath());
+    }
 }

@@ -1,21 +1,15 @@
 package view;
 
-import java.util.Optional;
 import application.Controller;
 import application.ViewObserver;
-import javafx.event.ActionEvent;
-import javafx.event.EventHandler;
 import javafx.geometry.Pos;
 import javafx.scene.Parent;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
-import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.control.Alert.AlertType;
 import javafx.scene.layout.GridPane;
-import javafx.stage.Modality;
+import view.drawwindow.Notification;
 
 /**
  * First scene.
@@ -63,48 +57,25 @@ public final class MenuScene {
         pane.add(quit, 0, 4);
         pane.setVgap(NUM30);
 
-
         quit.setOnAction(e -> {
-            final Alert alert = new Alert(AlertType.CONFIRMATION);
-            alert.setTitle("Quit");
-            alert.initModality(Modality.WINDOW_MODAL);
-            alert.setContentText("Are you sure you want to quit?");
-            final Optional<ButtonType> results = alert.showAndWait();
-            if (results.isPresent()) {
-
-                if (results.get() == ButtonType.OK) {
-                    observer.closeApp();
-                    System.exit(0);
-                } else {
-                    alert.close();
-                }
-            }
+            Notification.drawDialogType("close");
         });
 
-        newgame.setOnAction(new EventHandler<ActionEvent>() {
-            @Override
-            public void handle(final ActionEvent event) {
+        newgame.setOnAction(e -> {
                 observer.switchScene("SETUPGAME");
-            }
         });
 
-        loadgame.setOnAction(new EventHandler<ActionEvent>() {
-            @Override
-            public void handle(final ActionEvent event) {
+        loadgame.setOnAction(e -> {
                 observer.switchScene("UPLOADGAME");
-            }
         });
 
-        instruction.setOnAction(new EventHandler<ActionEvent>() {
-            @Override
-            public void handle(final ActionEvent event) {
+        instruction.setOnAction(e -> {
                 // ci vorrà un altro metodo del controller che restituirà un
                 // file di testo o simile con tutte le istruzioni.
                 // Controller.getinstruction(); non torna nulla, chiamerà un
                 // metodo della view
                 // --> View.setInstruction(file.txt); che avrà come parametro le
                 // istruzioni in un file.txt
-            }
         });
 
         return pane;

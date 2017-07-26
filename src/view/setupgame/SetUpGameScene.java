@@ -36,39 +36,43 @@ import view.MenuScene;
  * 
  */
 public final class SetUpGameScene {
-
-    //magic number--> andranno tolti da qui
     /**
-     * Magic Number for the dimensions of the different columns or the row of the scene.
+     * Magic Number for the dimensions of the different columns or the row of
+     * the scene.
      */
     public static final int NUM30 = 30;
     /**
-     * Magic Number for the dimensions of the different columns or the row of the scene.
+     * Magic Number for the dimensions of the different columns or the row of
+     * the scene.
      */
     public static final int NUM40 = 40;
     /**
-     * Magic Number for the dimensions of the different columns or the row of the scene.
+     * Magic Number for the dimensions of the different columns or the row of
+     * the scene.
      */
     public static final int NUM60 = 60;
     /**
-     * Magic Number for the dimensions of the different columns or the row of the scene.
+     * Magic Number for the dimensions of the different columns or the row of
+     * the scene.
      */
     public static final int NUM10 = 10;
     /**
-     * Magic Number for the dimensions of the different columns or the row of the scene.
+     * Magic Number for the dimensions of the different columns or the row of
+     * the scene.
      */
     public static final int NUM15 = 15;
     /**
-     * Magic Number for the dimensions of the different columns or the row of the scene.
+     * Magic Number for the dimensions of the different columns or the row of
+     * the scene.
      */
     public static final int NUM70 = 70;
     /**
-     * Magic Number for the dimensions of the different columns or the row of the scene.
+     * Magic Number for the dimensions of the different columns or the row of
+     * the scene.
      */
     public static final int NUM8 = 8;
 
     private static final String BACKGROUND = "icons/background.png";
-
 
     /**
      * Constructor.
@@ -118,7 +122,6 @@ public final class SetUpGameScene {
             label.setGraphic(iv);
             GridPane.setHalignment(label, HPos.LEFT);
             pane.add(label, 0, i);
-
             i++;
         }
 

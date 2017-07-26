@@ -2,6 +2,8 @@ package view.drawwindow;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
+
 import application.Controller;
 import application.ViewObserver;
 import javafx.beans.value.ChangeListener;
@@ -24,6 +26,7 @@ import javafx.scene.layout.BackgroundRepeat;
 import javafx.scene.layout.BackgroundSize;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.ColumnConstraints;
+import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.RowConstraints;
@@ -152,110 +155,117 @@ public final class Notification {
      * @param type
      *            type of the dialog box.
      */
-    public static void drawGuessDialog(final String type) {
-        final GridPane pane = new GridPane();
-        pane.setAlignment(Pos.CENTER);
+    public static void drawDialogType(final String type) {
 
-        final ColumnConstraints c1 = new ColumnConstraints();
-        c1.setPercentWidth(NUM33);
-        final ColumnConstraints c2 = new ColumnConstraints();
-        c2.setPercentWidth(NUM33);
-        final ColumnConstraints c3 = new ColumnConstraints();
-        c3.setPercentWidth(NUM33);
-        pane.getColumnConstraints().addAll(c1, c2, c3);
-        final RowConstraints r1 = new RowConstraints();
-        r1.setPercentHeight(NUM40);
-        final RowConstraints r2 = new RowConstraints();
-        r2.setPercentHeight(NUM60);
-        pane.getRowConstraints().addAll(r1, r2);
+        if (!type.equals("close")) {
 
-        final ComboBox<Card> comboBoxRoom = new ComboBox<>();
+            final GridPane pane = new GridPane();
+            pane.setAlignment(Pos.CENTER);
 
-        for (final RoomCard room : RoomCard.getRoomCards()) {
-            comboBoxRoom.getItems().add(room);
-        }
+            final ColumnConstraints c1 = new ColumnConstraints();
+            c1.setPercentWidth(NUM33);
+            final ColumnConstraints c2 = new ColumnConstraints();
+            c2.setPercentWidth(NUM33);
+            final ColumnConstraints c3 = new ColumnConstraints();
+            c3.setPercentWidth(NUM33);
+            pane.getColumnConstraints().addAll(c1, c2, c3);
+            final RowConstraints r1 = new RowConstraints();
+            r1.setPercentHeight(NUM40);
+            final RowConstraints r2 = new RowConstraints();
+            r2.setPercentHeight(NUM60);
+            pane.getRowConstraints().addAll(r1, r2);
 
-        comboBoxRoom.setValue(RoomCard.BILLIARDS);
-        comboBoxRoom.getValue();
+            final ComboBox<Card> comboBoxRoom = new ComboBox<>();
 
-        final ImageView ivroo = new ImageView(
-                new Image(MenuScene.class.getResourceAsStream(((RoomCard) comboBoxRoom.getValue()).getImagePath())));
-        ivroo.setPreserveRatio(true);
-        ivroo.setFitHeight(100);
-
-        comboBoxRoom.getSelectionModel().selectedItemProperty().addListener(new ChangeListener() {
-            @Override
-            public void changed(final ObservableValue arg0, final Object arg1, final Object arg2) {
-                ivroo.setImage(new Image(MenuScene.class.getResourceAsStream(((RoomCard) arg2).getImagePath())));
-
+            for (final RoomCard room : RoomCard.getRoomCards()) {
+                comboBoxRoom.getItems().add(room);
             }
 
-        });
+            comboBoxRoom.setValue(RoomCard.BILLIARDS);
+            comboBoxRoom.getValue();
 
-        final List<ComboBox<Card>> input = new ArrayList<>();
+            final ImageView ivroo = new ImageView(new Image(
+                    MenuScene.class.getResourceAsStream(((RoomCard) comboBoxRoom.getValue()).getImagePath())));
+            ivroo.setPreserveRatio(true);
+            ivroo.setFitHeight(100);
 
-        input.add(comboBoxRoom);
-
-        if (!type.equals("choose")) {
-            final ComboBox<Card> comboBoxChar = new ComboBox<>();
-            final ComboBox<Card> comboBoxWea = new ComboBox<>();
-
-            for (final CharacterCard pers : CharacterCard.getCharacterCards()) {
-                comboBoxChar.getItems().add(pers);
-            }
-            for (final WeaponCard wea : WeaponCard.getWeaponCards()) {
-                comboBoxWea.getItems().add(wea);
-            }
-
-            comboBoxChar.setValue(CharacterCard.SCARLETT);
-            comboBoxWea.setValue(WeaponCard.REVOLVER);
-            comboBoxChar.getValue();
-            comboBoxWea.getValue();
-
-            final ImageView ivcha = new ImageView(new Image(
-                    MenuScene.class.getResourceAsStream(((CharacterCard) comboBoxChar.getValue()).getImagePath())));
-            ivcha.setPreserveRatio(true);
-            ivcha.setFitHeight(100);
-            GridPane.setHalignment(ivcha, HPos.CENTER);
-
-            final ImageView ivwea = new ImageView(new Image(
-                    MenuScene.class.getResourceAsStream(((WeaponCard) comboBoxWea.getValue()).getImagePath())));
-            ivwea.setPreserveRatio(true);
-            ivwea.setFitHeight(100);
-            GridPane.setHalignment(ivwea, HPos.CENTER);
-
-            comboBoxChar.getSelectionModel().selectedItemProperty().addListener(new ChangeListener() {
+            comboBoxRoom.getSelectionModel().selectedItemProperty().addListener(new ChangeListener() {
                 @Override
                 public void changed(final ObservableValue arg0, final Object arg1, final Object arg2) {
-                    ivcha.setImage(
-                            new Image(MenuScene.class.getResourceAsStream(((CharacterCard) arg2).getImagePath())));
-
-                }
-
-            });
-            comboBoxWea.getSelectionModel().selectedItemProperty().addListener(new ChangeListener() {
-                @Override
-                public void changed(final ObservableValue arg0, final Object arg1, final Object arg2) {
-                    ivwea.setImage(new Image(MenuScene.class.getResourceAsStream(((WeaponCard) arg2).getImagePath())));
+                    ivroo.setImage(new Image(MenuScene.class.getResourceAsStream(((RoomCard) arg2).getImagePath())));
 
                 }
 
             });
 
-            pane.add(comboBoxChar, 0, 0);
-            pane.add(ivcha, 0, 1);
-            pane.add(comboBoxWea, 1, 0);
-            pane.add(ivwea, 1, 1);
+            final List<ComboBox<Card>> input = new ArrayList<>();
 
-            input.add(comboBoxChar);
+            input.add(comboBoxRoom);
 
-            input.add(comboBoxWea);
+            if (!type.equals("choose")) {
+                final ComboBox<Card> comboBoxChar = new ComboBox<>();
+                final ComboBox<Card> comboBoxWea = new ComboBox<>();
+
+                for (final CharacterCard pers : CharacterCard.getCharacterCards()) {
+                    comboBoxChar.getItems().add(pers);
+                }
+                for (final WeaponCard wea : WeaponCard.getWeaponCards()) {
+                    comboBoxWea.getItems().add(wea);
+                }
+
+                comboBoxChar.setValue(CharacterCard.SCARLETT);
+                comboBoxWea.setValue(WeaponCard.REVOLVER);
+                comboBoxChar.getValue();
+                comboBoxWea.getValue();
+
+                final ImageView ivcha = new ImageView(new Image(
+                        MenuScene.class.getResourceAsStream(((CharacterCard) comboBoxChar.getValue()).getImagePath())));
+                ivcha.setPreserveRatio(true);
+                ivcha.setFitHeight(100);
+                GridPane.setHalignment(ivcha, HPos.CENTER);
+
+                final ImageView ivwea = new ImageView(new Image(
+                        MenuScene.class.getResourceAsStream(((WeaponCard) comboBoxWea.getValue()).getImagePath())));
+                ivwea.setPreserveRatio(true);
+                ivwea.setFitHeight(100);
+                GridPane.setHalignment(ivwea, HPos.CENTER);
+
+                comboBoxChar.getSelectionModel().selectedItemProperty().addListener(new ChangeListener() {
+                    @Override
+                    public void changed(final ObservableValue arg0, final Object arg1, final Object arg2) {
+                        ivcha.setImage(
+                                new Image(MenuScene.class.getResourceAsStream(((CharacterCard) arg2).getImagePath())));
+
+                    }
+
+                });
+                comboBoxWea.getSelectionModel().selectedItemProperty().addListener(new ChangeListener() {
+                    @Override
+                    public void changed(final ObservableValue arg0, final Object arg1, final Object arg2) {
+                        ivwea.setImage(
+                                new Image(MenuScene.class.getResourceAsStream(((WeaponCard) arg2).getImagePath())));
+
+                    }
+
+                });
+
+                pane.add(comboBoxChar, 0, 0);
+                pane.add(ivcha, 0, 1);
+                pane.add(comboBoxWea, 1, 0);
+                pane.add(ivwea, 1, 1);
+
+                input.add(comboBoxChar);
+
+                input.add(comboBoxWea);
+            }
+
+            pane.add(comboBoxRoom, 2, 0);
+            pane.add(ivroo, 2, 1);
+
+            drawDialog(type, pane, input);
+        } else {
+            drawDialog(type, new Pane(), new ArrayList<Object>());
         }
-
-        pane.add(comboBoxRoom, 2, 0);
-        pane.add(ivroo, 2, 1);
-
-        drawDialog(type, pane, input);
     }
 
     /**
@@ -277,6 +287,12 @@ public final class Notification {
         pane.setMinSize(NUM500, NUM200);
         String title = "";
         switch (type) {
+        case "showCards": 
+            title = "showCards tue";
+            break;
+        case "close":
+            title = "Do you really want to exit?";
+            break;
         case "save":
             title = "Do you want to save before exit?";
             break;
@@ -333,22 +349,35 @@ public final class Notification {
             @Override
             public void handle(final ActionEvent event) {
                 dialog.close();
+                System.out.println("HO PREMUTO " + type);
                 switch (type) {
+                case "choose":
+                    RoomCard r = ((RoomCard) ((ComboBox<Card>) input.get(0)).getValue());
+                    Controller.getController().chooseRoom(r);
+                    break;
+                case "close":
+                    Controller.getController().closeApp();
+                    break;
                 case "save":
                     Controller.getController().switchScene("MENUSCENE");
                     drawNotification(ViewImpl.getPrimaryStage(), "salvataggio effetturato", IconType.INFO);
                     break;
-
                 case "upload":
                     Controller.getController()
                             .resumeSelectedClick(((ComboBox<Card>) (input.get(0))).getValue().toString());
                     break;
                 case "guess":
-                case "accuse":
-                    CharacterCard ch = ((CharacterCard) ((ComboBox<Card>) input.get(0)).getValue());
-                    RoomCard room = ((RoomCard) ((ComboBox<Card>) input.get(2)).getValue());
-                    WeaponCard we = ((WeaponCard) ((ComboBox<Card>) input.get(1)).getValue());
+                    CharacterCard ch = ((CharacterCard) ((ComboBox<Card>) input.get(1)).getValue());
+                    RoomCard room = ((RoomCard) ((ComboBox<Card>) input.get(0)).getValue());
+                    WeaponCard we = ((WeaponCard) ((ComboBox<Card>) input.get(2)).getValue());
                     Controller.getController().guessClick(room, we, ch);
+                    break;
+
+                case "accuse":
+                    CharacterCard c = ((CharacterCard) ((ComboBox<Card>) input.get(1)).getValue());
+                    RoomCard ro = ((RoomCard) ((ComboBox<Card>) input.get(0)).getValue());
+                    WeaponCard w = ((WeaponCard) ((ComboBox<Card>) input.get(2)).getValue());
+                    Controller.getController().accuseClick(ro, w, c);
                     break;
                 default:
                     break;
@@ -382,6 +411,29 @@ public final class Notification {
      */
     public static void showExitOption(final ViewObserver ob) {
 
-        drawDialog("save", new Pane(), new ArrayList());
+        drawDialog("save", new Pane(), new ArrayList<Object>());
+    }
+    /**
+     * Create a Pane to show the cards of a player in a dialog box after click button.
+     * @param set
+     *           cards of the current player.
+     */
+    public static void createCardsDialog(final Set<Card> set) {
+
+        final FlowPane pane = new FlowPane();
+
+        ImageView ivwea = null;
+
+        final List<ComboBox<String>> input = new ArrayList<>();
+        for (final Card c : set) {
+            ivwea = new ImageView();
+            ivwea.setPreserveRatio(true);
+            ivwea.setFitHeight(100);
+            ivwea.setImage(new Image(c.getImagePath()));
+            pane.getChildren().add(ivwea);
+
+        }
+        drawDialog("showCards", pane, input);
+
     }
 }

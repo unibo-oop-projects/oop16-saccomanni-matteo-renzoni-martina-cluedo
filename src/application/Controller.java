@@ -18,14 +18,13 @@ import java.util.Map;
 import java.util.Set;
 import com.google.common.base.Optional;
 
-import javafx.scene.control.Label;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
+import javafx.scene.control.Button;
 import model.GameInit;
 import model.CareMementoTaker;
 import model.Model;
 import model.ModelImpl;
 import model.ModelMemento;
+import model.board.Position;
 import model.cards.Card;
 import model.cards.SolutionImpl;
 import model.player.PlayerInfo;
@@ -34,7 +33,6 @@ import utilities.enumerations.IconType;
 import utilities.enumerations.PlayerType;
 import utilities.enumerations.RoomCard;
 import utilities.enumerations.WeaponCard;
-import view.MenuScene;
 import view.View;
 import view.ViewImpl;
 import view.drawwindow.Notification;
@@ -54,6 +52,7 @@ public final class Controller implements ViewObserver {
     private boolean vittoria;
     private final View view;
     private int checkPermission;
+    private int dado = 0;
 
     /**
      * Constructor.
@@ -137,9 +136,15 @@ public final class Controller implements ViewObserver {
             view.drawNotification("It's " + model.getCurrentPlayer().getName() + " turn.", IconType.INFO);
             this.view.switchScene("BOARDSCENE", model.getPlayers());
             this.playGame();
-        } catch (IOException e) {
+        } catch (IllegalArgumentException e) {
             e.printStackTrace();
             view.drawNotification("You have to select minimum 3 character", IconType.ERROR);
+        } catch (IllegalStateException e) {
+            e.printStackTrace();
+            view.drawNotification("Gioco già iniziato", IconType.ERROR);
+        } catch (Exception e) {
+            e.printStackTrace();
+            view.drawNotification("errore generico non si sa ", IconType.ERROR);
         }
     }
 
@@ -153,6 +158,7 @@ public final class Controller implements ViewObserver {
     @Override
     public void closeApp() {
         stopMusic();
+        System.exit(0);
     }
 
     @Override
@@ -175,8 +181,7 @@ public final class Controller implements ViewObserver {
 
     @Override
     public void endTurnClick() {
-        //model.getCurrentPlayer().setNotes(null, null); // view.getNotes());
-        
+        // model.getCurrentPlayer().setNotes(null, null); // view.getNotes());
         // DEVO FARE UN METODO CHE PRENDERA' COME PARAMETRO CERTE COSE DAL
         // TACQUINO DELLA VIEW. PASSATE ATTRAVERSO GETNOTES.
         try {
@@ -223,9 +228,9 @@ public final class Controller implements ViewObserver {
 
             if (win) {
                 gameFinished();
-            } else {
-                view.drawNotification("You can't accuse now!", IconType.ERROR);
-            }
+            } 
+        }else {
+            view.drawNotification("You can't accuse now!", IconType.ERROR);
         }
     }
 
@@ -234,58 +239,67 @@ public final class Controller implements ViewObserver {
         if (checkPermission == 1) {
             checkPermission = 0;
             String str = "";
-            final Optional<utilities.Pair<PlayerInfo, Card>> sol = model
-                    .disproveSuspect(new SolutionImpl(personaggio, arma, stanza));
-            if (sol.isPresent()) {
-                str = "Hypothesis : descovered card --> " + sol.get().getY().getCardType().toString();
-                view.drawNotification(str, IconType.INFO);
+            try {
+                final Optional<utilities.Pair<PlayerInfo, Card>> sol = model
+                        .disproveSuspect(new SolutionImpl(personaggio, arma, stanza));
+                if (sol.isPresent()) {
+                    str = "Hypothesis : descovered card --> " + sol.get().getY().getCardType().toString();
+                    view.drawNotification(str, IconType.INFO);
 
-                final PlayerInfo p = model.getCurrentPlayer();
-                // aggiorno anche la storia perchè ho appena fatto una guess
-                p.addHistoryEvent(str + " belonging to " + sol.get().getX().getName().toString());
-                view.refreshHistoryCurrentPlayer(str + " belonging to " + sol.get().getX().getName().toString());
+                    final PlayerInfo p = model.getCurrentPlayer();
+                    // aggiorno anche la storia perchè ho appena fatto una guess
+                    p.addHistoryEvent(str + " belonging to " + sol.get().getX().getName().toString());
+                    view.refreshHistoryCurrentPlayer(str + " belonging to " + sol.get().getX().getName().toString());
 
-                // il giocatore che mi ha mostrato la carta:
-                sol.get().getX()
-                        .addHistoryEvent("Show " + sol.get().getY().toString() + " to " + model.getCurrentPlayer());
+                    // il giocatore che mi ha mostrato la carta:
+                    sol.get().getX()
+                            .addHistoryEvent("Show " + sol.get().getY().toString() + " to " + model.getCurrentPlayer());
 
-                for (final PlayerInfo ps : model.getPlayers()) {
-                    if (ps != model.getCurrentPlayer() && ps != sol.get().getX()) {
-                        ps.addHistoryEvent("Player " + model.getCurrentPlayer().getName().toString()
-                                + "tried to guess the solution with the cards: " + stanza + " " + arma + " "
-                                + personaggio + " player " + sol.get().getX().getName().toString()
-                                + "showed him a card");
+                    for (final PlayerInfo ps : model.getPlayers()) {
+                        if (ps != model.getCurrentPlayer() && ps != sol.get().getX()) {
+                            ps.addHistoryEvent("Player " + model.getCurrentPlayer().getName().toString()
+                                    + "tried to guess the solution with the cards: " + stanza + " " + arma + " "
+                                    + personaggio + " player " + sol.get().getX().getName().toString()
+                                    + "showed him a card");
 
-                        // DEVO RIPASSARE GLI UTENTI PER AGGIORNARE IL TACQUINO
-                        // -->
-                        // PER L'IA DIFFERENTE!!
-                        // dovrò passargli qualcosa come parametro che le faccia
-                        // capire qualcosa di logica del gioco.
+                            // DEVO RIPASSARE GLI UTENTI PER AGGIORNARE IL
+                            // TACQUINO
+                            // -->
+                            // PER L'IA DIFFERENTE!!
+                            // dovrò passargli qualcosa come parametro che le
+                            // faccia
+                            // capire qualcosa di logica del gioco.
+
+                        }
 
                     }
-
-                }
-                // la storia va aggiornata da tutti durante tutti i turni.
-                // TUTTO.
-                // l'IA aggiorna "da sola" anche mentre giocano gli altri.
-            } else {
-
-                // non si è ottenuta alcuna carta
-                view.drawNotification("No one had cards to show you!", IconType.INFO);
-                str = "Hypothesis: No one had cards to show to " + model.getCurrentPlayer().getName().toString()
-                        + " he did an hypothesis with the cards: " + stanza + " " + arma + " " + personaggio;
-                // a tutti la stessa frase..
-                for (final PlayerInfo p : model.getPlayers()) {
-                    p.addHistoryEvent(str);
-
                     // la storia va aggiornata da tutti durante tutti i turni.
                     // TUTTO.
                     // l'IA aggiorna "da sola" anche mentre giocano gli altri.
+                } else {
+
+                    // non si è ottenuta alcuna carta
+                    view.drawNotification("No one had cards to show you!", IconType.INFO);
+                    str = "Hypothesis: No one had cards to show to " + model.getCurrentPlayer().getName().toString()
+                            + " he did an hypothesis with the cards: " + stanza + " " + arma + " " + personaggio;
+                    // a tutti la stessa frase..
+                    for (final PlayerInfo p : model.getPlayers()) {
+                        p.addHistoryEvent(str);
+
+                        // la storia va aggiornata da tutti durante tutti i
+                        // turni.
+                        // TUTTO.
+                        // l'IA aggiorna "da sola" anche mentre giocano gli
+                        // altri.
+
+                    }
+                    view.refreshHistoryCurrentPlayer(str);
 
                 }
-                view.refreshHistoryCurrentPlayer(str);
+            } catch (IllegalStateException e) {
 
             }
+
         } else {
             view.drawNotification("You can't guess now!", IconType.ERROR);
         }
@@ -317,15 +331,13 @@ public final class Controller implements ViewObserver {
     }
 
     private void playGame() {
-        int dado;
         PlayerInfo pAttual;
+        
         checkPermission = 1;
-
-        /*Label lab= new Label();
-        lab = view.getAvatar(model.getCurrentPlayer().getName().getImagePath());
-        view.setAvatar(lab);*/
+   
         if (!vittoria) {
             pAttual = model.getCurrentPlayer();
+            view.updateNextPlayerView(pAttual);
             dado = model.rollDices();
             // Set<RoomCard> stanze = model.getReachableRooms(dado);
             view.drawNotification("Dice result: " + dado, IconType.YES);
@@ -372,11 +384,11 @@ public final class Controller implements ViewObserver {
     }
 
     @Override
-    public void chooseRoom(final RoomCard selectedRoom, final int dado) {
+    public void chooseRoom(final RoomCard selectedRoom) {
         // se vuole restare in cucina dice la stessa stanza in cui è!!
 
         // final Position newPosition = model.movePlayer(selectedRoom, dado);
-
+        final Position newPosition = model.movePlayer(selectedRoom, dado);
         view.updatePlayerPosition(model.getCurrentPlayer());
     }
 
@@ -403,17 +415,22 @@ public final class Controller implements ViewObserver {
         }
     }
 
-
     @Override
     public void giveUp() {
-        /*if (model.getPlayers().size() == 2) {
-            model.removePlayer(model.getCurrentPlayer());
-            model.nextTurn();
-            view.drawNotification("The winner is: " + model.getCurrentPlayer(), IconType.WINNER);
-            gameFinished();
-        } else {*/
-            model.removePlayer(model.getCurrentPlayer());
-            endTurnClick();
-       /* }*/
+        /*
+         * if (model.getPlayers().size() == 2) {
+         * model.removePlayer(model.getCurrentPlayer()); model.nextTurn();
+         * view.drawNotification("The winner is: " + model.getCurrentPlayer(),
+         * IconType.WINNER); gameFinished(); } else {
+         */
+        model.removePlayer(model.getCurrentPlayer());
+        endTurnClick();
+        /* } */
     }
+
+    @Override
+    public void showCardsClick() {
+       Notification.createCardsDialog(model.getCurrentPlayer().getCards());
+    }
+
 }
