@@ -5,9 +5,7 @@ import java.util.Set;
 import model.player.PlayerInfo;
 import utilities.enumerations.IconType;
 import utilities.enumerations.RoomCard;
-
 import application.ViewObserver;
-
 /**
  * 
  * View Interface.
@@ -111,4 +109,12 @@ public interface View {
      *            list of string
      */
     void switchScene(String newScene, List<PlayerInfo> list);
+    /**
+     * To set the rigth avatr in board scene when is the turn of a player.
+     * 
+     * @param string
+     *            the path of the image to charge.
+     * @return label to add in the pane.
+     */
+
 }

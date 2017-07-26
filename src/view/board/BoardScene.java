@@ -2,7 +2,6 @@ package view.board;
 
 import java.awt.Toolkit;
 import java.util.List;
-
 import application.Controller;
 import application.ViewObserver;
 import javafx.event.ActionEvent;
@@ -11,6 +10,7 @@ import javafx.geometry.Pos;
 import javafx.geometry.Side;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -22,8 +22,9 @@ import javafx.scene.layout.BackgroundSize;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
+import model.cards.Card;
 import model.player.PlayerInfo;
-import view.MenuScene;
+import utilities.enumerations.RoomCard;
 
 /**
  * Graphical User Interface in javaFx for the principal game scene.
@@ -33,6 +34,51 @@ public final class BoardScene {
     private static final String BOARD = "images/board.png";
     // private static final String PAWN = "images/ColonelMustardPawn.png";
     private static final String BACKGROUND = "icons/background.png";
+
+    /**
+     * Magic number for the dimension of the image.
+     */
+    public static final int NUM300 = 300;
+    /**
+     * Magic number to adjust things in the right column or row in grid pane.
+     */
+    public static final int NUM1 = 1;
+    /**
+     * Magic number to adjust things in the right column or row in grid pane.
+     */
+    public static final int NUM2 = 2;
+    /**
+     * Magic number to adjust things in the right column or row in grid pane.
+     */
+    public static final int NUM3 = 3;
+    /**
+     * Magic number to adjust things in the right column or row in grid pane.
+     */
+    public static final int NUM4 = 4;
+    /**
+     * Magic number to adjust things in the right column or row in grid pane.
+     */
+    public static final int NUM5 = 5;
+    /**
+     * Magic number to adjust things in the right column or row in grid pane.
+     */
+    public static final int NUM6 = 6;
+    /**
+     * Magic Number for the dimensions of the different columns or the row of
+     * the scene.
+     */
+    public static final int NUM8 = 8;
+    /**
+     * Magic Number for the dimensions of the different columns or the row of
+     * the scene.
+     */
+    public static final int NUM60 = 60;
+    /**
+     * Magic Number for the dimensions of the different columns or the row of
+     * the scene.
+     */
+    public static final int NUM20 = 20;
+
     /**
      * Screen Height.
      */
@@ -67,7 +113,7 @@ public final class BoardScene {
      *            list of player selected to play.
      * @return pane pane to show.
      */
-    public static Parent createScene(final List<PlayerInfo> l) {
+    public static Parent createPane(final List<PlayerInfo> l) {
         final ViewObserver observer = Controller.getController();
 
         final GridPane pane = new GridPane();
@@ -99,46 +145,40 @@ public final class BoardScene {
         final Button endturn = new Button("END TURN");
         final Button giveup = new Button("GIVE UP");
         final Button quit = new Button("QUIT");
-        // avatar, va fatto dinamico.. perciò un metodo che si richiama ogni
-        // volta che inizia un nuovo turno.
-        final Label label = new Label();
 
-        final ImageView iv = new ImageView(
-                new Image(MenuScene.class.getResourceAsStream(l.get(0).getName().getImagePath())));
-        iv.setPreserveRatio(true);
-        iv.setFitHeight(300);
-        label.setGraphic(iv);
-        rightPane.add(label, 0, 0);
 
-        rightPane.add(guess, 0, 1);
-        rightPane.add(accuse, 0, 2);
-        rightPane.add(endturn, 0, 3);
-        rightPane.add(giveup, 0, 4);
-        rightPane.add(quit, 0, 5);
+        //rightPane.add(path, 0, 0);
+        rightPane.add(guess, 0, NUM1);
+        rightPane.add(accuse, 0, NUM2);
+        rightPane.add(endturn, 0, NUM3);
+        rightPane.add(giveup, 0, NUM4);
+        rightPane.add(quit, 0, NUM5);
+
+        final ComboBox<Card> comboBoxRoom = new ComboBox<>();
+
+        for (final RoomCard room : RoomCard.getRoomCards()) {
+            comboBoxRoom.getItems().add(room);
+        }
+        comboBoxRoom.setValue(RoomCard.BILLIARDS);
+        comboBoxRoom.getValue();
 
         /*
-         * PER LE CARTE Iterator<Card> it =
-         * ((Player)l.get(0)).getCards().iterator(); while(it.hasNext()){
-         * 
-         * it.next().getCardType().
-         * 
-         * }
+         * final Pane switchpane = new Pane(); final Iterator<Card> it =
+         * ((PlayerInfo) l.get(0)).getCards().iterator(); while (it.hasNext()) {
+         * it.next().getCardType(); }
          */
 
-        rightPane.add(new Label("right -> bottom -> CARTE"), 0, 6); // perchè lo
-                                                                    // sovrappone?
-                                                                    // sta nella
-                                                                    // riga
-                                                                    // sotto...
+        // rightPane.add(switchpane, 0, NUM6);
+
         leftPane.setTop(new Label("left -> top -> TACQUINO"));
         leftPane.setCenter(new Label("left -> bottom -> HISTORY"));
 
         final ColumnConstraints c1 = new ColumnConstraints();
-        c1.setPercentWidth(20);
+        c1.setPercentWidth(NUM20);
         final ColumnConstraints c2 = new ColumnConstraints();
-        c2.setPercentWidth(60);
+        c2.setPercentWidth(NUM60);
         final ColumnConstraints c3 = new ColumnConstraints();
-        c3.setPercentWidth(20);
+        c3.setPercentWidth(NUM20);
         pane.getColumnConstraints().addAll(c1, c2, c3);
 
         pane.add(leftPane, 0, 0);

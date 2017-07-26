@@ -37,7 +37,38 @@ import view.MenuScene;
  */
 public final class SetUpGameScene {
 
+    //magic number--> andranno tolti da qui
+    /**
+     * Magic Number for the dimensions of the different columns or the row of the scene.
+     */
+    public static final int NUM30 = 30;
+    /**
+     * Magic Number for the dimensions of the different columns or the row of the scene.
+     */
+    public static final int NUM40 = 40;
+    /**
+     * Magic Number for the dimensions of the different columns or the row of the scene.
+     */
+    public static final int NUM60 = 60;
+    /**
+     * Magic Number for the dimensions of the different columns or the row of the scene.
+     */
+    public static final int NUM10 = 10;
+    /**
+     * Magic Number for the dimensions of the different columns or the row of the scene.
+     */
+    public static final int NUM15 = 15;
+    /**
+     * Magic Number for the dimensions of the different columns or the row of the scene.
+     */
+    public static final int NUM70 = 70;
+    /**
+     * Magic Number for the dimensions of the different columns or the row of the scene.
+     */
+    public static final int NUM8 = 8;
+
     private static final String BACKGROUND = "icons/background.png";
+
 
     /**
      * Constructor.
@@ -51,12 +82,12 @@ public final class SetUpGameScene {
      * 
      * @return pane pane to show.
      */
-    public static Parent createScene() {
+    public static Parent createPane() {
         final ViewObserver observer = Controller.getController();
 
         final GridPane pane = new GridPane();
         pane.setAlignment(Pos.CENTER);
-        final Button quit = new Button("QUIT");
+        final Button back = new Button("BACK");
 
         Label label = null;
         label = new Label("Select characters:");
@@ -68,11 +99,11 @@ public final class SetUpGameScene {
 
         int i = 1;
         final ColumnConstraints c1 = new ColumnConstraints();
-        c1.setPercentWidth(30);
+        c1.setPercentWidth(NUM30);
         final ColumnConstraints c2 = new ColumnConstraints();
-        c2.setPercentWidth(40);
+        c2.setPercentWidth(NUM40);
         final ColumnConstraints c3 = new ColumnConstraints();
-        c3.setPercentWidth(30);
+        c3.setPercentWidth(NUM30);
 
         pane.getColumnConstraints().addAll(c1, c2, c3);
         Map<CharacterCard, Pair<ComboBox, ComboBox>> selections = new HashMap<CharacterCard, Pair<ComboBox, ComboBox>>();
@@ -116,13 +147,13 @@ public final class SetUpGameScene {
         final GridPane panelCenter = new GridPane();
 
         final RowConstraints r1 = new RowConstraints();
-        r1.setPercentHeight(15);
+        r1.setPercentHeight(NUM15);
         final RowConstraints r2 = new RowConstraints();
-        r2.setPercentHeight(70);
+        r2.setPercentHeight(NUM70);
         final RowConstraints r3 = new RowConstraints();
-        r3.setPercentHeight(8);
+        r3.setPercentHeight(NUM8);
         final RowConstraints r4 = new RowConstraints();
-        r4.setPercentHeight(7);
+        r4.setPercentHeight(NUM8);
 
         panelCenter.getColumnConstraints().addAll(c1, c2, c3);
         panelCenter.getRowConstraints().addAll(r1, r2, r3, r4);
@@ -139,7 +170,7 @@ public final class SetUpGameScene {
         final Button confirm = new Button("CONFIRM");
 
         panelCenter.add(confirm, 2, 2);
-        panelCenter.add(quit, 2, 3);
+        panelCenter.add(back, 2, 3);
 
         confirm.setOnAction(new EventHandler<ActionEvent>() {
             @Override
@@ -147,7 +178,7 @@ public final class SetUpGameScene {
                 final Map<CharacterCard, PlayerType> l = new HashMap<>();
 
                 for (final CharacterCard chiave : selections.keySet()) {
-                    Pair<ComboBox, ComboBox> scelteUtente = selections.get(chiave);
+                    final Pair<ComboBox, ComboBox> scelteUtente = selections.get(chiave);
                     if (scelteUtente.getX().getValue().equals("YES")) {
                         l.put(chiave,
                                 scelteUtente.getY().getValue().equals("HUMAN") ? PlayerType.HUMAN : PlayerType.AI);
@@ -157,10 +188,10 @@ public final class SetUpGameScene {
             }
         });
 
-        quit.setOnAction(new EventHandler<ActionEvent>() {
+        back.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(final ActionEvent arg0) {
-                observer.quitClick();
+                observer.switchScene("MENUSCENE");
             }
         });
 

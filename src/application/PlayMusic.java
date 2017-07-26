@@ -5,9 +5,6 @@ import javax.sound.sampled.AudioInputStream;
 import javax.sound.sampled.AudioSystem;
 import javax.sound.sampled.Clip;
 
-import sun.audio.AudioPlayer;
-import sun.audio.AudioStream;
-
 /**
  * Abstract Class that manage the volume of the music.
  */
@@ -44,8 +41,6 @@ public final class PlayMusic {
      *            boolean control if it has to play loop.
      */
     public void play(final String fileName, final boolean loopBool) {
-        final AudioPlayer mgp = AudioPlayer.player;
-        final AudioStream bgm;
 
         (new Thread() {
             public void run() {

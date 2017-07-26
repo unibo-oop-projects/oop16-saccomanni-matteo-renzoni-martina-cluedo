@@ -123,5 +123,4 @@ public interface ViewObserver {
      * Close the application.
      */
     void closeApp();
-
 }

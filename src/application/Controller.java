@@ -17,12 +17,15 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import com.google.common.base.Optional;
+
+import javafx.scene.control.Label;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import model.GameInit;
 import model.CareMementoTaker;
 import model.Model;
 import model.ModelImpl;
 import model.ModelMemento;
-import model.board.Position;
 import model.cards.Card;
 import model.cards.SolutionImpl;
 import model.player.PlayerInfo;
@@ -31,6 +34,7 @@ import utilities.enumerations.IconType;
 import utilities.enumerations.PlayerType;
 import utilities.enumerations.RoomCard;
 import utilities.enumerations.WeaponCard;
+import view.MenuScene;
 import view.View;
 import view.ViewImpl;
 import view.drawwindow.Notification;
@@ -40,6 +44,11 @@ import view.drawwindow.Notification;
  *
  */
 public final class Controller implements ViewObserver {
+
+    /**
+     * Magic number for the dimension of the image.
+     */
+    public static final int NUM300 = 300;
     private static final Controller SINGLETON = new Controller();
     private Model model;
     private boolean vittoria;
@@ -124,7 +133,7 @@ public final class Controller implements ViewObserver {
             for (final PlayerInfo p : model.getPlayers()) {
                 text += "\n" + p.getName().toString();
             }
-            view.drawNotification("I TURNI SONO: ", IconType.INFO);
+            view.drawNotification("I TURNI SONO: " + text, IconType.INFO);
             view.drawNotification("It's " + model.getCurrentPlayer().getName() + " turn.", IconType.INFO);
             this.view.switchScene("BOARDSCENE", model.getPlayers());
             this.playGame();
@@ -166,7 +175,8 @@ public final class Controller implements ViewObserver {
 
     @Override
     public void endTurnClick() {
-        model.getCurrentPlayer().setNotes(null, null); // view.getNotes());
+        //model.getCurrentPlayer().setNotes(null, null); // view.getNotes());
+        
         // DEVO FARE UN METODO CHE PRENDERA' COME PARAMETRO CERTE COSE DAL
         // TACQUINO DELLA VIEW. PASSATE ATTRAVERSO GETNOTES.
         try {
@@ -194,10 +204,7 @@ public final class Controller implements ViewObserver {
                         + " with the cards: " + stanza + " " + arma + " " + personaggio;
                 PlayMusic.getInstance().play("./res/sounds/win.wav", false);
                 view.drawNotification(str, IconType.INFO);
-                for (final PlayerInfo p : model.getPlayers()) { // NON SERVE, SE
-                                                                // HA VINTO IL
-                                                                // GIOCO E'
-                                                                // FINITO
+                for (final PlayerInfo p : model.getPlayers()) {
                     p.addHistoryEvent(str);
                 }
                 view.drawNotification("The player" + model.getCurrentPlayer()
@@ -314,6 +321,9 @@ public final class Controller implements ViewObserver {
         PlayerInfo pAttual;
         checkPermission = 1;
 
+        /*Label lab= new Label();
+        lab = view.getAvatar(model.getCurrentPlayer().getName().getImagePath());
+        view.setAvatar(lab);*/
         if (!vittoria) {
             pAttual = model.getCurrentPlayer();
             dado = model.rollDices();
@@ -323,14 +333,18 @@ public final class Controller implements ViewObserver {
             if (pAttual.getType() == PlayerType.AI) {
 
                 // se è una IA devo seguire con i metodi della ia.
-                final RoomCard room = model.getAIManager().chooseDestination(dado);
+
+                // final RoomCard room =
+                // model.getAIManager().chooseDestination(dado);
+
                 // IA NOTA BENE.
                 // gli passiamo il giocatore attuale, che quindi all'interno ha
                 // la sua attuale posizione, le stanze raggiungibili, e il dado
                 // avrà delle strategie sue, ma alla view dico comunque di chi è
                 // il turno, farà capitare delle cose.
 
-                Position newPosition = model.movePlayer(room, dado);
+                // Position newPosition = model.movePlayer(room, dado);
+
                 // ^^ in questya funzione si cambieranno le coordinare del
                 // giocatore in base alla decisione presa e inoltre le nuove
                 // coordinate mi vengono restituite
@@ -361,7 +375,7 @@ public final class Controller implements ViewObserver {
     public void chooseRoom(final RoomCard selectedRoom, final int dado) {
         // se vuole restare in cucina dice la stessa stanza in cui è!!
 
-        final Position newPosition = model.movePlayer(selectedRoom, dado);
+        // final Position newPosition = model.movePlayer(selectedRoom, dado);
 
         view.updatePlayerPosition(model.getCurrentPlayer());
     }
@@ -389,16 +403,17 @@ public final class Controller implements ViewObserver {
         }
     }
 
+
     @Override
     public void giveUp() {
-        if (model.getPlayers().size() == 2) {
+        /*if (model.getPlayers().size() == 2) {
             model.removePlayer(model.getCurrentPlayer());
             model.nextTurn();
             view.drawNotification("The winner is: " + model.getCurrentPlayer(), IconType.WINNER);
             gameFinished();
-        } else {
+        } else {*/
             model.removePlayer(model.getCurrentPlayer());
             endTurnClick();
-        }
+       /* }*/
     }
 }

@@ -23,9 +23,11 @@ import view.setupgame.SetUpGameScene;
  */
 public class ViewImpl extends Application implements View {
 
-    // private static final String BACKGROUNDDIALOG =
-    // "images/backgroundDialog.png";
     private static final String ICON = "images/logo.jpg";
+    /**
+     * Magic number for the dimension of the image.
+     */
+    public static final int NUM300 = 300;
     /**
      * screen height.
      */
@@ -72,7 +74,7 @@ public class ViewImpl extends Application implements View {
     public void start(final Stage arg0) {
 
         ViewImpl.setPrimaryStage(arg0);
-        final Scene scene = new Scene(MenuScene.createScene());
+        final Scene scene = new Scene(MenuScene.createPane());
         // scene.setFill(Color.BLUE);
         getPrimaryStage().setHeight(SCREEN_H);
         getPrimaryStage().setWidth(SCREEN_W);
@@ -98,11 +100,11 @@ public class ViewImpl extends Application implements View {
         Parent scene = null;
         switch (newScene) {
         case "MENUSCENE":
-            scene = MenuScene.createScene();
+            scene = MenuScene.createPane();
             getPrimaryStage().getScene().setRoot(scene);
             break;
         case "SETUPGAME":
-            scene = SetUpGameScene.createScene();
+            scene = SetUpGameScene.createPane();
             getPrimaryStage().getScene().setRoot(scene);
             // ci entra e crea la schermata, ma non la apre.
             break;
@@ -122,7 +124,7 @@ public class ViewImpl extends Application implements View {
     @Override
     public void switchScene(final String newScene, final List<PlayerInfo> l) {
         Parent scene = null;
-        scene = BoardScene.createScene(l);
+        scene = BoardScene.createPane(l);
         getPrimaryStage().getScene().setRoot(scene);
     }
 
@@ -161,4 +163,16 @@ public class ViewImpl extends Application implements View {
     public void showReachableRooms(final Set<RoomCard> r, final int d) {
         Notification.drawGuessDialog("choose");
     }
+
+   /* @Override
+    public Label getAvatar(final String string) {
+        final Label label = new Label();
+        final ImageView iv = new ImageView(
+                new Image(MenuScene.class.getResourceAsStream(string)));
+        iv.setPreserveRatio(true);
+        iv.setFitHeight(NUM300);
+        label.setGraphic(iv);
+        return label;
+    }*/
+
 }
