@@ -74,4 +74,10 @@ public enum WeaponCard implements Card {
     public static List<WeaponCard> getWeaponCards() {
         return Arrays.asList(WeaponCard.values());
     }
+    
+    @Override
+    public String getName() {
+        // TODO Auto-generated method stub
+       return  this.toString();
+    }
 }

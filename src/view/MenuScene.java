@@ -39,7 +39,7 @@ public final class MenuScene {
 
         final GridPane pane = new GridPane();
         pane.setAlignment(Pos.CENTER);
-        final Button quit = new Button("QUIT");
+        final Button exit = new Button("EXIT APP");
         final Button newgame = new Button("NEW GAME");
         final Button loadgame = new Button("LOAD GAME");
         final Button instruction = new Button("INSTRUCTIONS");
@@ -54,19 +54,19 @@ public final class MenuScene {
         pane.add(newgame, 0, 1);
         pane.add(loadgame, 0, 2);
         pane.add(instruction, 0, 3);
-        pane.add(quit, 0, 4);
+        pane.add(exit, 0, 4);
         pane.setVgap(NUM30);
 
-        quit.setOnAction(e -> {
+        exit.setOnAction(e -> {
             Notification.drawDialogType("close");
         });
 
         newgame.setOnAction(e -> {
-            observer.switchScene("SETUPGAME");
+            observer.newGameClick();
         });
 
         loadgame.setOnAction(e -> {
-            observer.switchScene("UPLOADGAME");
+            observer.uploadClick();
         });
 
         instruction.setOnAction(e -> {

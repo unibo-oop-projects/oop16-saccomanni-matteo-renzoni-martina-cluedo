@@ -1,9 +1,12 @@
 package application;
 
 import java.io.File;
+import java.io.IOException;
+
 import javax.sound.sampled.AudioInputStream;
 import javax.sound.sampled.AudioSystem;
 import javax.sound.sampled.Clip;
+import javax.sound.sampled.UnsupportedAudioFileException;
 
 /**
  * Abstract Class that manage the volume of the music.
@@ -13,14 +16,15 @@ public final class PlayMusic {
     private static final float MIN = 0;
     private static final float DEFAULT = 8;
     private static final float MUTE = -5;
-
+    private boolean mute;
+    private BackGroundMusic backgroundMusic;
     private static final PlayMusic SINGLETON = new PlayMusic();
 
     /**
      * Constructor.
      */
     private PlayMusic() {
-
+        mute = false;
     }
 
     /**
@@ -41,24 +45,37 @@ public final class PlayMusic {
      *            boolean control if it has to play loop.
      */
     public void play(final String fileName, final boolean loopBool) {
+        if (!mute) {
 
-        (new Thread() {
-            public void run() {
-                AudioInputStream is;
-                try {
-                    is = AudioSystem.getAudioInputStream(new File(fileName));
-                    final Clip clip = AudioSystem.getClip();
-                    clip.open(is);
-                    clip.loop(Clip.LOOP_CONTINUOUSLY);
-                    while (true) {
-                        clip.start();
+            if (!loopBool)
+                (new Thread() {
+                    public void run() {
+                        AudioInputStream is;
+                        try {
+                            is = AudioSystem.getAudioInputStream(new File(fileName));
+                            final Clip clip = AudioSystem.getClip();
+                            clip.open(is);
+                            clip.start();
+
+                        } catch (Exception e) {
+                            // TODO Auto-generated catch block
+                            e.printStackTrace();
+                        }
                     }
-                } catch (Exception e) {
-                    // TODO Auto-generated catch block
-                    e.printStackTrace();
-                }
+                }).start();
+            else {
+
+                backgroundMusic = new BackGroundMusic(fileName);
+                backgroundMusic.start();
             }
-        }).start();
+        }
+    }
+
+    public void changeMute() {
+        this.mute = !this.mute;
+
+        backgroundMusic.mute(this.mute);
+
     }
 
     /**
@@ -87,13 +104,6 @@ public final class PlayMusic {
     }
 
     /**
-     * Current volume.
-     * 
-     * @return current volume
-     */
-    // public float getCurrent(){}
-
-    /**
      * Default volume of music.
      * 
      * @return default volume
@@ -118,6 +128,45 @@ public final class PlayMusic {
      *            the volume to set
      */
     public void setVolume(final float volume) {
+
+    }
+
+    private class BackGroundMusic extends Thread {
+        AudioInputStream is = null;
+        Clip clip = null;
+
+        BackGroundMusic(String fileName) {
+            try {
+                is = AudioSystem.getAudioInputStream(new File(fileName));
+                clip = AudioSystem.getClip();
+                clip.open(is);
+                clip.loop(Clip.LOOP_CONTINUOUSLY);
+
+            } catch (Exception e) {
+                // TODO Auto-generated catch block
+                e.printStackTrace();
+            }
+
+        }
+
+        public void mute(boolean mute) {
+            if (mute) {
+                clip.stop();
+            } else {
+                clip.start();
+            }
+        }
+
+        public void run() {
+            try {
+
+                clip.start();
+            } catch (Exception e) {
+                // TODO Auto-generated catch block
+                e.printStackTrace();
+            }
+
+        }
 
     }
 }

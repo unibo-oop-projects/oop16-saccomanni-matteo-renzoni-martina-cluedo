@@ -5,8 +5,6 @@ import java.util.HashMap;
 import java.util.Map;
 import application.Controller;
 import application.ViewObserver;
-import javafx.event.ActionEvent;
-import javafx.event.EventHandler;
 import javafx.geometry.HPos;
 import javafx.geometry.Pos;
 import javafx.geometry.Side;
@@ -133,7 +131,7 @@ public final class SetUpGameScene {
 
             comboBox1 = new ComboBox<String>();
             comboBox1.getItems().addAll("YES", "NO");
-            comboBox1.setValue("NO");
+            comboBox1.setValue("YES");
 
             GridPane.setHalignment(comboBox1, HPos.CENTER);
             pane.add(comboBox1, 1, j);
@@ -175,11 +173,8 @@ public final class SetUpGameScene {
         panelCenter.add(confirm, 2, 2);
         panelCenter.add(back, 2, 3);
 
-        confirm.setOnAction(new EventHandler<ActionEvent>() {
-            @Override
-            public void handle(final ActionEvent arg0) {
+        confirm.setOnAction(e -> {
                 final Map<CharacterCard, PlayerType> l = new HashMap<>();
-
                 for (final CharacterCard chiave : selections.keySet()) {
                     final Pair<ComboBox, ComboBox> scelteUtente = selections.get(chiave);
                     if (scelteUtente.getX().getValue().equals("YES")) {
@@ -187,15 +182,11 @@ public final class SetUpGameScene {
                                 scelteUtente.getY().getValue().equals("HUMAN") ? PlayerType.HUMAN : PlayerType.AI);
                     }
                 }
-                observer.startClick(l);
-            }
+                observer.setupNewGameClick(l);
         });
 
-        back.setOnAction(new EventHandler<ActionEvent>() {
-            @Override
-            public void handle(final ActionEvent arg0) {
-                observer.switchScene("MENUSCENE");
-            }
+        back.setOnAction(e -> {
+                observer.backToMenu();
         });
 
         for (final CharacterCard pers : CharacterCard.getCharacterCards()) {

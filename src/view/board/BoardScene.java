@@ -3,11 +3,8 @@ package view.board;
 import java.awt.Toolkit;
 import java.util.List;
 import java.util.Map;
-
 import application.Controller;
 import application.ViewObserver;
-import javafx.event.ActionEvent;
-import javafx.event.EventHandler;
 import javafx.geometry.Pos;
 import javafx.geometry.Side;
 import javafx.scene.Parent;
@@ -28,6 +25,7 @@ import model.board.Position;
 import model.cards.Card;
 import model.player.PlayerInfo;
 import utilities.enumerations.RoomCard;
+import view.drawwindow.Notification;
 
 /**
  * Graphical User Interface in javaFx for the principal game scene.
@@ -103,6 +101,7 @@ public final class BoardScene {
     private static final double CELL_SIZE = BOARD_H / 19;
 
     private static ImageView avatar;
+    private static Label history;
 
     /**
      * Constructor.
@@ -123,7 +122,6 @@ public final class BoardScene {
     public static Parent createPane(final List<PlayerInfo> l, final Map<String, ImageView> mapImage) {
 
         final ViewObserver observer = Controller.getController();
-
         final GridPane pane = new GridPane();
         final BorderPane leftPane = new BorderPane();
         final BorderPane centerPane = new BorderPane();
@@ -183,8 +181,10 @@ public final class BoardScene {
         comboBoxRoom.setValue(RoomCard.BILLIARDS);
         comboBoxRoom.getValue();
 
-        leftPane.setTop(new Label("left -> top -> TACQUINO"));
-        leftPane.setCenter(new Label("left -> bottom -> HISTORY"));
+        history = new Label("storia");
+        leftPane.setTop(history);
+
+        leftPane.setCenter(new Label("left -> bottom -> HITACQUINOSTORY"));
 
         final ColumnConstraints c1 = new ColumnConstraints();
         c1.setPercentWidth(NUM20);
@@ -206,43 +206,26 @@ public final class BoardScene {
         rightPane.setMinHeight(SCREEN_H);
         leftPane.setMinHeight(SCREEN_H);
 
-        guess.setOnAction(new EventHandler<ActionEvent>() {
-            @Override
-            public void handle(final ActionEvent event) {
-                observer.switchScene("GUESS");
-            }
+        guess.setOnAction(e -> {
+            observer.guessClick();
         });
-        accuse.setOnAction(new EventHandler<ActionEvent>() {
-            @Override
-            public void handle(final ActionEvent event) {
-                observer.switchScene("ACCUSE");
-            }
+        accuse.setOnAction(e -> {
+            observer.accuseClick();
         });
-        endturn.setOnAction(new EventHandler<ActionEvent>() {
-            @Override
-            public void handle(final ActionEvent event) {
-                observer.endTurnClick();
-            }
+        endturn.setOnAction(e -> {
+            observer.endTurnClick();
         });
-        giveup.setOnAction(new EventHandler<ActionEvent>() {
-            @Override
-            public void handle(final ActionEvent event) {
-                observer.giveUp();
-            }
+        giveup.setOnAction(e -> {
+            observer.giveUp();
         });
 
-        quit.setOnAction(new EventHandler<ActionEvent>() {
-            @Override
-            public void handle(final ActionEvent event) {
-                observer.quitClick();
-            }
+        quit.setOnAction(e -> {
+            observer.quitClick();
         });
 
-        showCards.setOnAction(new EventHandler<ActionEvent>() {
-            @Override
-            public void handle(final ActionEvent event) {
-                observer.showCardsClick();
-            }
+        showCards.setOnAction(e -> {
+            observer.showCardsClick();
+
         });
         return pane;
 
@@ -277,5 +260,46 @@ public final class BoardScene {
         pawnImage.setX(pawnStartPosX);
         pawnImage.setY(pawnStartPosY);
 
+    }
+
+    
+    public static void removePlayerPos(final ImageView pawnImage){
+      
+        pawnImage.setVisible(false);
+
+    }
+
+    
+    
+    /**
+     * Method to update player history.
+     * 
+     * @param s
+     *            string to add.
+     */
+    public static void updatePlayerHistory(final String s) {
+        System.out.println("UPDATE add" + s + " invece nella label ho " + history.getText());
+        final StringBuilder hb = new StringBuilder();
+        hb.append(history.getText());
+        hb.append("\n" + s);
+        history.setText(hb.toString());
+
+    }
+
+    /**
+     * Method to refresh the player history when start his turn.
+     * 
+     * @param list
+     *            list of the alla string to charge.
+     */
+    public static void refreshPlayerHistory(final List<String> list) {
+        System.out.println("REFRESH add" + list + " invece nella label ho " + history.getText());
+
+        history.setText("");
+        final StringBuilder h = new StringBuilder();
+        for (final String s : list) {
+            h.append(s + "\n");
+        }
+        history.setText(h.toString());
     }
 }

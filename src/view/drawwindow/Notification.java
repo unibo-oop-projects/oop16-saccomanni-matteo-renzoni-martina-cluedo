@@ -1,15 +1,13 @@
 package view.drawwindow;
 
+import java.awt.Toolkit;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
-
 import application.Controller;
 import application.ViewObserver;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
-import javafx.event.ActionEvent;
-import javafx.event.EventHandler;
 import javafx.geometry.HPos;
 import javafx.geometry.Pos;
 import javafx.geometry.Side;
@@ -114,11 +112,8 @@ public final class Notification {
         dialog.setResizable(false);
         dialog.setScene(scene);
         dialog.initModality(Modality.APPLICATION_MODAL);
-        ok.setOnAction(new EventHandler<ActionEvent>() {
-            @Override
-            public void handle(final ActionEvent event) {
-                dialog.close();
-            }
+        ok.setOnAction(e -> {
+            dialog.close();
         });
 
         dialog.centerOnScreen();
@@ -139,7 +134,7 @@ public final class Notification {
         for (final Object l2 : l) {
             comboBox.getItems().add((String) l2);
         }
-        comboBox.setValue("<Choose which game you want to resume.>");
+        comboBox.setValue("");
         // QUALCOSA DEVE ESSERE SELEZIONATO PER FORZA.
 
         final List<ComboBox<String>> input = new ArrayList<>();
@@ -156,8 +151,10 @@ public final class Notification {
      *            type of the dialog box.
      */
     public static void drawDialogType(final String type) {
-
-        if (!type.equals("close")) {
+        if (type.equals("close"))  {
+            drawDialog(type, new Pane(), new ArrayList<Object>());
+        }
+        else{
 
             final GridPane pane = new GridPane();
             pane.setAlignment(Pos.CENTER);
@@ -174,16 +171,22 @@ public final class Notification {
             final RowConstraints r2 = new RowConstraints();
             r2.setPercentHeight(NUM60);
             pane.getRowConstraints().addAll(r1, r2);
-
             final ComboBox<Card> comboBoxRoom = new ComboBox<>();
+            if (type.equals("choose")) {
+                //final ComboBox<Card> comboBoxRoom = new ComboBox<>();
 
-            for (final RoomCard room : RoomCard.getRoomCards()) {
-                comboBoxRoom.getItems().add(room);
+                for (final RoomCard room : RoomCard.getRoomCards()) {
+                    comboBoxRoom.getItems().add(room);
+                }
+
+                comboBoxRoom.setValue(RoomCard.BILLIARDS);
+                comboBoxRoom.getValue();
             }
-
-            comboBoxRoom.setValue(RoomCard.BILLIARDS);
-            comboBoxRoom.getValue();
-
+            if (type.equals("guess") || (type.equals("accuse"))){
+            comboBoxRoom.setValue(/*p.getRoom()*/ RoomCard.BEDROOM);
+            comboBoxRoom.getValue();}
+            //devo avere il player e settare la stanza opzionale in cui si trova, se la staanza non c'è non può fare accusa o altro.
+            //col player qua risolviamo tanti problemi.
             final ImageView ivroo = new ImageView(new Image(
                     MenuScene.class.getResourceAsStream(((RoomCard) comboBoxRoom.getValue()).getImagePath())));
             ivroo.setPreserveRatio(true);
@@ -263,8 +266,6 @@ public final class Notification {
             pane.add(ivroo, 2, 1);
 
             drawDialog(type, pane, input);
-        } else {
-            drawDialog(type, new Pane(), new ArrayList<Object>());
         }
     }
 
@@ -282,6 +283,9 @@ public final class Notification {
      */
     private static void drawDialog(final String type, final Pane body, final List input) {
         final GridPane pane = new GridPane();
+        final Button ok = new Button("OK");
+        final Button annulla = new Button("CANCEL");
+        final Button exit = new Button("EXIT");
 
         pane.setAlignment(Pos.CENTER);
         pane.setMinSize(NUM500, NUM200);
@@ -294,10 +298,13 @@ public final class Notification {
             title = "Do you really want to exit?";
             break;
         case "save":
-            title = "Do you want to save before exit?";
+            title = "what do you want to do?";
+            ok.setText("save and exit");
+            annulla.setText("back to game");
+            exit.setText("exit without save");
             break;
         case "upload":
-            title = "Game saved. ";
+            title = "Choose which game you want to resume.";
             break;
         case "guess":
             title = "Choose the character, the weapon and the room for your hypothesis.";
@@ -306,6 +313,7 @@ public final class Notification {
             title = "Choose the character, the weapon and the room for your formal accuse.";
             break;
         case "choose":
+            annulla.setText("Rimani dove sei");
             title = "Choose the room where you want to go or the room you want to approach.";
             break;
         default:
@@ -317,9 +325,6 @@ public final class Notification {
         pane.add(body, 0, 1);
 
         pane.setAlignment(Pos.BOTTOM_RIGHT);
-        final Button ok = new Button("OK");
-        final Button annulla = new Button("CANCEL");
-        final Button exit = new Button("EXIT");
 
         pane.add(ok, 0, 2);
         pane.add(annulla, 1, 2);
@@ -335,13 +340,10 @@ public final class Notification {
 
         if (type.equals("save")) {
             pane.add(exit, 2, 2);
-            exit.setOnAction(new EventHandler<ActionEvent>() {
-                @Override
-                public void handle(final ActionEvent event) {
-                    dialog.close();
-                    Controller.getController().switchScene("MENUSCENE");
+            exit.setOnAction(e -> {
+                dialog.close();
+                Controller.getController().backToMenu();
 
-                }
             });
         }
 
@@ -352,50 +354,57 @@ public final class Notification {
             case "choose":
                 RoomCard r = ((RoomCard) ((ComboBox<Card>) input.get(0)).getValue());
                 Controller.getController().chooseRoom(r);
+
+                dialog.setWidth(Toolkit.getDefaultToolkit().getScreenSize().getWidth() * 0.2);
                 break;
             case "close":
                 Controller.getController().closeApp();
                 System.exit(0);
                 break;
             case "save":
-                Controller.getController().switchScene("MENUSCENE");
-                drawNotification(ViewImpl.getPrimaryStage(), "salvataggio effetturato", IconType.INFO);
+                Controller.getController().saveClick();
+                //non finisce saveClick perchè non torna qua a lanciare menù scene
+                Controller.getController().backToMenu();;
+                drawNotification(ViewImpl.getPrimaryStage(), "File saved.", IconType.INFO);
                 break;
-            case "upload":
-                Controller.getController().resumeSelectedClick(((ComboBox<Card>) (input.get(0))).getValue().toString());
+            case "upload": 
+                Controller.getController()
+                        .resumeSelectedClick(((ComboBox<String>) (input.get(0))).getValue().toString());
                 break;
             case "guess":
                 CharacterCard ch = ((CharacterCard) ((ComboBox<Card>) input.get(1)).getValue());
                 RoomCard room = ((RoomCard) ((ComboBox<Card>) input.get(0)).getValue());
                 WeaponCard we = ((WeaponCard) ((ComboBox<Card>) input.get(2)).getValue());
-                Controller.getController().guessClick(room, we, ch);
+                Controller.getController().guess(room, we, ch);
                 break;
 
             case "accuse":
                 CharacterCard c = ((CharacterCard) ((ComboBox<Card>) input.get(1)).getValue());
                 RoomCard ro = ((RoomCard) ((ComboBox<Card>) input.get(0)).getValue());
                 WeaponCard w = ((WeaponCard) ((ComboBox<Card>) input.get(2)).getValue());
-                Controller.getController().accuseClick(ro, w, c);
+                Controller.getController().accuse(ro, w, c);
                 break;
             default:
                 break;
 
             }
         });
-        annulla.setOnAction(new EventHandler<ActionEvent>() {
-            @Override
-            public void handle(final ActionEvent event) {
-                dialog.close();
-            }
+        annulla.setOnAction(e -> {
+            dialog.close();
         });
 
+        if (!type.equals("choose")) {
+            dialog.centerOnScreen();
+        } else {
+            dialog.setX(0);
+            dialog.setY(0);
+        }
         final Scene scene = new Scene(pane);
         dialog.initOwner(ViewImpl.getPrimaryStage());
         dialog.setResizable(false);
         dialog.setScene(scene);
         dialog.initModality(Modality.APPLICATION_MODAL);
 
-        dialog.centerOnScreen();
         dialog.showAndWait();
 
     }

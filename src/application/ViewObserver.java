@@ -17,10 +17,8 @@ public interface ViewObserver {
      * 
      * @param selectedRoom
      *            the room where you want to go or the one you want to approach.
-     * @param dado
-     *            how many cells you can do.
      */
-    // void chooseRoom(RoomCard selectedRoom, int dado);
+    void chooseRoom(RoomCard selectedRoom);
 
     /**
      * Quit game and return to the menu scene.
@@ -43,7 +41,7 @@ public interface ViewObserver {
      * @param p
      *            figure the Character which is supposed to be the killer.
      */
-    void accuseClick(RoomCard s, WeaponCard a, CharacterCard p);
+    void accuse(RoomCard s, WeaponCard a, CharacterCard p);
 
     /**
      * Hypothesis of solution.
@@ -56,7 +54,7 @@ public interface ViewObserver {
      * @param p
      *            figure the Character on which you want to investigate.
      */
-    void guessClick(RoomCard s, WeaponCard a, CharacterCard p);
+    void guess(RoomCard s, WeaponCard a, CharacterCard p);
 
     /**
      * Save the notes about a character.
@@ -91,7 +89,7 @@ public interface ViewObserver {
      * @param m
      *            the list of player selected from the view.
      */
-    void startClick(Map<CharacterCard, PlayerType> m);
+    void setupNewGameClick(Map<CharacterCard, PlayerType> m);
 
     /**
      * Close the game and show the first scenery.
@@ -111,20 +109,28 @@ public interface ViewObserver {
      */
     void resumeSelectedClick(String roomname);
 
-    /**
-     * Change scene on scren.
-     * 
-     * @param name
-     *            name of the new scene
-     */
-    void switchScene(String name);
-
+   
     /**
      * Close the application.
      */
     void closeApp();
 
-    void chooseRoom(RoomCard selectedRoom);
-
+    /**
+     * Method which create a dialog to show the cards of the current player.
+     */
     void showCardsClick();
+
+    void uploadClick();
+
+    void guessClick();
+
+    void accuseClick();
+
+    void newGameClick();
+
+    void backToMenu();
+    
+    
+    
+    
 }

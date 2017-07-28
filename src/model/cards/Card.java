@@ -13,7 +13,10 @@ import utilities.enumerations.WeaponCard;
  * a Weapon. It's implemented by all the card enumerations.
  */
 public interface Card {
-
+    
+    String getName();
+    
+    
     /**
      * Returns the type of a card.
      * 

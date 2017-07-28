@@ -2,6 +2,8 @@ package view;
 
 import java.util.List;
 import java.util.Set;
+
+import model.board.Position;
 import model.player.PlayerInfo;
 import utilities.enumerations.IconType;
 import utilities.enumerations.RoomCard;
@@ -26,15 +28,15 @@ public interface View {
      *            param that set the player of the attual turn.
      */
 
-    void setCurrentPlayer(PlayerInfo player);
+  //  void setCurrentPlayer(PlayerInfo player);
 
     /**
      * This method update the history on screen.
      * 
-     * @param str
+     * @param list
      *            string which contains the history to show on screen.
      */
-    void refreshHistoryCurrentPlayer(String str);
+    void refreshHistoryCurrentPlayer(List<String> list);
 
     /**
      * Show a notification on screen.
@@ -67,7 +69,7 @@ public interface View {
      * @param player
      *            it take the new position from the model.
      */
-    void updatePlayerPosition(PlayerInfo player);
+    void updatePlayerPosition(String p, Position pos);
 
     /**
      * Show the list of saved game on screen.
@@ -99,7 +101,7 @@ public interface View {
      * @param observer
      *            observer of controller
      */
-    void setObserver(ViewObserver observer);
+  //  void setObserver(ViewObserver observer);
 
     /**
      * Switch the stage to change scene on screen with more paramiter.
@@ -118,5 +120,17 @@ public interface View {
      *            the player which is the turn to update.
      */
     void updateNextPlayerView(PlayerInfo pAttual);
+
+    /**
+     * Update history.
+     * 
+     * @param a
+     *          string to add.
+     */
+    void updateHistoryCurrentPlayer(String a);
+
+    void removePawnPlayer(PlayerInfo currentPlayer);
+
+   
 
 }
