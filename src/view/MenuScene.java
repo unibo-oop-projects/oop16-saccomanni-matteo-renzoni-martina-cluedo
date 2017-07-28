@@ -44,17 +44,27 @@ public final class MenuScene {
         final Button loadgame = new Button("LOAD GAME");
         final Button instruction = new Button("INSTRUCTIONS");
         final Label label = new Label();
+        final Button mute = new Button("MUTE");
+
+        ImageView muteIm = new ImageView();
+        muteIm = new ImageView("images/mute.jpg");
+        muteIm.setFitHeight(20);
+        muteIm.setPreserveRatio(true);
+        mute.setGraphic(muteIm);
+        mute.setText("Set the game mute.");
+        mute.setAlignment(Pos.TOP_RIGHT);
 
         final ImageView iv = new ImageView(new Image("/images/initlogo.jpg"));
         iv.setPreserveRatio(true);
         iv.setFitHeight(NUM300);
         label.setGraphic(iv);
 
-        pane.add(iv, 0, 0);
-        pane.add(newgame, 0, 1);
-        pane.add(loadgame, 0, 2);
-        pane.add(instruction, 0, 3);
-        pane.add(exit, 0, 4);
+        pane.add(mute, 0, 0);
+        pane.add(iv, 0, 1);
+        pane.add(newgame, 0, 2);
+        pane.add(loadgame, 0, 3);
+        pane.add(instruction, 0, 4);
+        pane.add(exit, 0, 5);
         pane.setVgap(NUM30);
 
         exit.setOnAction(e -> {
@@ -70,12 +80,8 @@ public final class MenuScene {
         });
 
         instruction.setOnAction(e -> {
-            // ci vorrà un altro metodo del controller che restituirà un
-            // file di testo o simile con tutte le istruzioni.
-            // Controller.getinstruction(); non torna nulla, chiamerà un
-            // metodo della view
-            // --> View.setInstruction(file.txt); che avrà come parametro le
-            // istruzioni in un file.txt
+            //la view aprirà un file di testo con tutte le istruzioni.
+            // --> View.setInstruction();
         });
 
         return pane;

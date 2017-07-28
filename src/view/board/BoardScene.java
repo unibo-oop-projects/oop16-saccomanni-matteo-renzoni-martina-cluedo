@@ -25,7 +25,6 @@ import model.board.Position;
 import model.cards.Card;
 import model.player.PlayerInfo;
 import utilities.enumerations.RoomCard;
-import view.drawwindow.Notification;
 
 /**
  * Graphical User Interface in javaFx for the principal game scene.

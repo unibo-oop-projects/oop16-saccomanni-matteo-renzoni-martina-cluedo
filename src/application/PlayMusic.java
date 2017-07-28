@@ -1,21 +1,14 @@
 package application;
 
 import java.io.File;
-import java.io.IOException;
-
 import javax.sound.sampled.AudioInputStream;
 import javax.sound.sampled.AudioSystem;
 import javax.sound.sampled.Clip;
-import javax.sound.sampled.UnsupportedAudioFileException;
 
 /**
  * Abstract Class that manage the volume of the music.
  */
 public final class PlayMusic {
-    private static final float MAX = 30;
-    private static final float MIN = 0;
-    private static final float DEFAULT = 8;
-    private static final float MUTE = -5;
     private boolean mute;
     private BackGroundMusic backgroundMusic;
     private static final PlayMusic SINGLETON = new PlayMusic();
@@ -47,7 +40,7 @@ public final class PlayMusic {
     public void play(final String fileName, final boolean loopBool) {
         if (!mute) {
 
-            if (!loopBool)
+            if (!loopBool) {
                 (new Thread() {
                     public void run() {
                         AudioInputStream is;
@@ -58,84 +51,31 @@ public final class PlayMusic {
                             clip.start();
 
                         } catch (Exception e) {
-                            // TODO Auto-generated catch block
                             e.printStackTrace();
                         }
                     }
                 }).start();
-            else {
-
+            } else {
                 backgroundMusic = new BackGroundMusic(fileName);
                 backgroundMusic.start();
             }
         }
     }
 
+    /**
+     * Set mute if there's volume, set volume if it's mute.
+     */
     public void changeMute() {
         this.mute = !this.mute;
 
         backgroundMusic.mute(this.mute);
-
-    }
-
-    /**
-     * Stop music.
-     */
-    public void stop() {
-
-    }
-
-    /**
-     * Min volume of the background music.
-     * 
-     * @return min volume
-     */
-    public float getMinimum() {
-        return MIN;
-    }
-
-    /**
-     * Max volume of the background music.
-     * 
-     * @return max volume
-     */
-    public float getMaximum() {
-        return MAX;
-    }
-
-    /**
-     * Default volume of music.
-     * 
-     * @return default volume
-     */
-    public float getDefault() {
-        return DEFAULT;
-    }
-
-    /**
-     * Mute volume of music.
-     * 
-     * @return mute volume
-     */
-    public float getMute() {
-        return MUTE;
-    }
-
-    /**
-     * Sets the volume of music.
-     * 
-     * @param volume
-     *            the volume to set
-     */
-    public void setVolume(final float volume) {
-
     }
 
     private class BackGroundMusic extends Thread {
-        AudioInputStream is = null;
-        Clip clip = null;
+        private AudioInputStream is;
+        private Clip clip;
 
-        BackGroundMusic(String fileName) {
+        BackGroundMusic(final String fileName) {
             try {
                 is = AudioSystem.getAudioInputStream(new File(fileName));
                 clip = AudioSystem.getClip();
@@ -143,13 +83,12 @@ public final class PlayMusic {
                 clip.loop(Clip.LOOP_CONTINUOUSLY);
 
             } catch (Exception e) {
-                // TODO Auto-generated catch block
                 e.printStackTrace();
             }
 
         }
 
-        public void mute(boolean mute) {
+        public void mute(final boolean mute) {
             if (mute) {
                 clip.stop();
             } else {
@@ -162,11 +101,8 @@ public final class PlayMusic {
 
                 clip.start();
             } catch (Exception e) {
-                // TODO Auto-generated catch block
                 e.printStackTrace();
             }
-
         }
-
     }
 }
