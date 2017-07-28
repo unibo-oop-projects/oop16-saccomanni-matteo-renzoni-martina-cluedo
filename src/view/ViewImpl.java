@@ -4,7 +4,6 @@ import java.awt.Toolkit;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Set;
-import application.ViewObserver;
 import javafx.application.Application;
 import model.board.Position;
 import model.player.PlayerInfo;
@@ -47,7 +46,6 @@ public class ViewImpl extends Application implements View {
 
     private java.util.Map<String, ImageView> playersImage;
 
-  
     /**
      * Utility method to set the Stage.
      * 
@@ -92,7 +90,7 @@ public class ViewImpl extends Application implements View {
         getPrimaryStage().setResizable(false);
     }
 
-     @Override
+    @Override
     public void switchScene(final String newScene) {
         Parent scene = null;
         switch (newScene) {
@@ -143,9 +141,9 @@ public class ViewImpl extends Application implements View {
     }
 
     @Override
-    public void updatePlayerPosition(String p, Position pos) {
+    public void updatePlayerPosition(final String p, final Position pos) {
 
-        if (playersImage.containsKey(p) ){
+        if (playersImage.containsKey(p)) {
 
             BoardScene.updatePlayerPos(playersImage.get(p), pos);
 
@@ -153,9 +151,8 @@ public class ViewImpl extends Application implements View {
 
     }
 
-    
     @Override
-    public void removePawnPlayer(PlayerInfo p) {
+    public void removePawnPlayer(final PlayerInfo p) {
 
         if (playersImage.containsKey(p.getName().toString())) {
 
@@ -164,7 +161,7 @@ public class ViewImpl extends Application implements View {
         }
 
     }
-    
+
     @Override
     public void showSavedGame(final List<String> savedgame) {
         // TODO Auto-generated method stub
@@ -178,8 +175,8 @@ public class ViewImpl extends Application implements View {
     @Override
     public void updateNextPlayerView(final PlayerInfo pAttual) {
         BoardScene.updateCurrentAvatar(pAttual.getName().getImagePath());
-        
-         refreshHistoryCurrentPlayer(pAttual.getHistory());
+
+        refreshHistoryCurrentPlayer(pAttual.getHistory());
     }
 
     @Override
@@ -193,7 +190,5 @@ public class ViewImpl extends Application implements View {
         // TODO Auto-generated method stub
         BoardScene.updatePlayerHistory(a);
     }
-
-   
 
 }

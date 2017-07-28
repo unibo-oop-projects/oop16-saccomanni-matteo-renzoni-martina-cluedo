@@ -84,10 +84,4 @@ public enum CharacterCard implements Card {
     public static List<CharacterCard> getCharacterCards() {
         return Arrays.asList(CharacterCard.values());
     }
-
-    @Override
-    public String getName() {
-        // TODO Auto-generated method stub
-       return  this.toString();
-    }
 }

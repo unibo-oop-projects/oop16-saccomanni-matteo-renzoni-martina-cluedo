@@ -261,15 +261,12 @@ public final class BoardScene {
 
     }
 
-    
-    public static void removePlayerPos(final ImageView pawnImage){
-      
+    public static void removePlayerPos(final ImageView pawnImage) {
+
         pawnImage.setVisible(false);
 
     }
 
-    
-    
     /**
      * Method to update player history.
      * 

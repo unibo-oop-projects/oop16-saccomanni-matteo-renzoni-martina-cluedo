@@ -109,7 +109,6 @@ public interface ViewObserver {
      */
     void resumeSelectedClick(String roomname);
 
-   
     /**
      * Close the application.
      */
@@ -129,8 +128,5 @@ public interface ViewObserver {
     void newGameClick();
 
     void backToMenu();
-    
-    
-    
-    
+
 }

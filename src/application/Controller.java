@@ -44,12 +44,12 @@ public final class Controller implements ViewObserver {
     /**
      * Magic number for the dimension of the image.
      */
-    public static final int NUM300 = 300;
+    private static final String SAVING_DIR_PATH = System.getProperty("user.home") + System.getProperty("file.separator")
+            + ".cluedo" + System.getProperty("file.separator");
     private static final Controller SINGLETON = new Controller();
     private Model model;
     private boolean vittoria;
     private final View view;
-    private int checkPermission;
     private int dado;
 
     /**
@@ -57,7 +57,7 @@ public final class Controller implements ViewObserver {
      */
     private Controller() {
         this.view = new ViewImpl();
-     //   this.view.setObserver(this);
+        // this.view.setObserver(this);
         PlayMusic.getInstance().play("./res/sounds/song3.wav", true);
     }
 
@@ -86,12 +86,16 @@ public final class Controller implements ViewObserver {
      * @return the list of the games saved.
      */
     private List<String> savedGameList() {
-        final File dir = new File("./res/file/");
-
+        final File dir = new File(SAVING_DIR_PATH);
+        if (!dir.exists()) {
+            final boolean success = dir.mkdir();
+            if (!success) {
+                view.drawNotification("Can't create savings folder!", IconType.ERROR);
+            }
+        }
         final String[] list = dir.list();
-        // System.out.println("letto " + list.length);
 
-        if (list.length > 0) {
+        if (list != null && list.length > 0) {
             Arrays.sort(list);
             return Arrays.asList(list);
         } else {
@@ -99,52 +103,43 @@ public final class Controller implements ViewObserver {
         }
 
     }
-   
+
     @Override
     public void uploadClick() {
-        // TODO Auto-generated method stub
-       
-            if (!savedGameList().isEmpty()) {
+        if (!savedGameList().isEmpty()) {
 
-                Notification.drawUploadDialog(savedGameList());
-            } else {
-                view.drawNotification("There aren't game to upload, create a new one! Click 'NEW GAME'!",
-                        IconType.INFO);
-            }
-        
+            Notification.drawUploadDialog(savedGameList());
+        } else {
+            view.drawNotification("There aren't games to rescue, create a new one! Click 'NEW GAME'!", IconType.INFO);
+        }
     }
-    
+
     @Override
-    public void guessClick(){
+    public void guessClick() {
         if (model != null) {
-            
-            
-            if (  !(model.getCurrentPlayer().canSuspect())  ) {
+
+            if (!(model.getCurrentPlayer().canSuspect())) {
                 view.drawNotification("non puoi guessare", IconType.ERROR);
-               
-            }else{
+
+            } else {
                 this.view.switchScene("GUESS");
             }
-           
-    }
+
+        }
     }
 
-    
     @Override
-    public void accuseClick(){
+    public void accuseClick() {
         if (model != null) {
-            
-            
-            if (  !(model.getCurrentPlayer().getRoom().isPresent())  ) {
+
+            if (!(model.getCurrentPlayer().getRoom().isPresent())) {
                 view.drawNotification("non puoi acuusare ", IconType.ERROR);
-            }else{
+            } else {
                 this.view.switchScene("ACCUSE");
             }
-           
-    }
-    }
 
-
+        }
+    }
 
     /**
      * Method that start a new game.
@@ -158,7 +153,7 @@ public final class Controller implements ViewObserver {
             String text = "";
             for (final PlayerInfo p : model.getPlayers()) {
                 text += "\n" + p.getName().toString();
-                       
+
             }
             view.drawNotification("I TURNI SONO: " + text, IconType.INFO);
             view.drawNotification("It's " + model.getCurrentPlayer().getName() + " turn.", IconType.INFO);
@@ -195,7 +190,7 @@ public final class Controller implements ViewObserver {
             nameFile = nameFile.trim();
             nameFile = nameFile.replace(':', '-');
             nameFile = nameFile.substring(0, nameFile.lastIndexOf('.'));
-            nameFile = "./res/file/" + nameFile;
+            nameFile = SAVING_DIR_PATH + nameFile;
 
             System.out.println("salvo su " + nameFile);
             // qui ci arriva, ma poi blocca tutto e non fa pigiare più i
@@ -218,7 +213,7 @@ public final class Controller implements ViewObserver {
         // TACQUINO DELLA VIEW. PASSATE ATTRAVERSO GETNOTES.
         try {
             model.nextTurn();
-           // view.setCurrentPlayer(model.getCurrentPlayer());
+            // view.setCurrentPlayer(model.getCurrentPlayer());
             view.drawNotification("It's " + model.getCurrentPlayer().getName().toString() + "turn.", IconType.INFO);
             playGame();
         } catch (Exception e) {
@@ -230,10 +225,12 @@ public final class Controller implements ViewObserver {
 
     @Override
     public void accuse(final RoomCard stanza, final WeaponCard arma, final CharacterCard personaggio) {
-        Position newPos= new Position(model.getCurrentPlayer().getPosition().getX() + 1 , model.getCurrentPlayer().getPosition().getY());
-        //MA SI AGGIORNA LA POSIZIONE DEL PLAYER  PERSONAGGIO QUANDO VIENE ACCUSATO/SOSPETTATO? 
-            view.updatePlayerPosition(personaggio.getName().toString(), newPos);
-           
+        final Position newPos = new Position(model.getCurrentPlayer().getPosition().getX() + 1,
+                model.getCurrentPlayer().getPosition().getY());
+        // MA SI AGGIORNA LA POSIZIONE DEL PLAYER PERSONAGGIO QUANDO VIENE
+        // ACCUSATO/SOSPETTATO?
+        view.updatePlayerPosition(personaggio.toString(), newPos);
+
         /*
          * QUESTO CONTROLLO VA FATTO PRIMA.. faccio chiamare il metodo passando
          * argomenti nulli, lui fa il controllo se il personaggio è in una
@@ -305,18 +302,20 @@ public final class Controller implements ViewObserver {
     public void guess(final RoomCard stanza, final WeaponCard arma, final CharacterCard personaggio) {
         // if (model.getCurrentPlayer().canSuspect()) {
         // checkPermission = 0;
-        Position newPos= new Position(model.getCurrentPlayer().getPosition().getX() + 1 , model.getCurrentPlayer().getPosition().getY());
-    //MA SI AGGIORNA LA POSIZIONE DEL PLAYER  PERSONAGGIO QUANDO VIENE ACCUSATO/SOSPETTATO? 
-        view.updatePlayerPosition(personaggio.getName().toString(), newPos);
-        
-        
+        Position newPos = new Position(model.getCurrentPlayer().getPosition().getX() + 1,
+                model.getCurrentPlayer().getPosition().getY());
+        // MA SI AGGIORNA LA POSIZIONE DEL PLAYER PERSONAGGIO QUANDO VIENE
+        // ACCUSATO/SOSPETTATO?
+        view.updatePlayerPosition(personaggio.toString(), newPos);
+
         String str = "";
         try {
-            
+
             final Optional<utilities.Pair<PlayerInfo, Card>> sol = model
                     .disproveSuspect(new SolutionImpl(personaggio, arma, stanza));
             if (sol.isPresent()) {
-                str = "Hypothesis : descovered card --> " + sol.get().getY().getName().toString()+ " belonging to " + sol.get().getX().getName().toString();
+                str = "Hypothesis : descovered card --> " + sol.get().getY() + " belonging to "
+                        + sol.get().getX().getName().toString();
                 view.drawNotification(str, IconType.INFO);
 
                 final PlayerInfo p = model.getCurrentPlayer();
@@ -326,8 +325,8 @@ public final class Controller implements ViewObserver {
                 view.updateHistoryCurrentPlayer(str);
 
                 // il giocatore che mi ha mostrato la carta:
-                sol.get().getX()
-                        .addHistoryEvent("Show " + sol.get().getY().toString() + " to " + model.getCurrentPlayer().getName());
+                sol.get().getX().addHistoryEvent(
+                        "Show " + sol.get().getY().toString() + " to " + model.getCurrentPlayer().getName());
 
                 for (final PlayerInfo ps : model.getPlayers()) {
                     if (ps != model.getCurrentPlayer() && ps != sol.get().getX()) {
@@ -404,15 +403,14 @@ public final class Controller implements ViewObserver {
      * Manage the closing with or without the savege.
      */
     public void gameFinished() {
-        if(model!= null)
+        if (model != null) {
             model.endGame();
+        }
         view.switchScene("MENUSCENE");
     }
 
     private void playGame() {
         PlayerInfo pAttual;
-
-        checkPermission = 1;
 
         if (!vittoria) {
             pAttual = model.getCurrentPlayer();
@@ -454,9 +452,10 @@ public final class Controller implements ViewObserver {
                 // PLAYER LE COORDINATE, CON CHE TIPO,
                 // SE HAI USATO UN PAIR<INT,INT> ALLORA AL POST DI CLASSE
                 // POSITION CI SARà PAIR<INT,INT>
-               // view.setCurrentPlayer(pAttual); // NON SERVE NEWPOSITION PERCHè
-                                                // IN PATTUAL L'HAI GIà OTTENUTA
-                                                // MODIFICATA LA POSIZIONE
+                // view.setCurrentPlayer(pAttual); // NON SERVE NEWPOSITION
+                // PERCHè
+                // IN PATTUAL L'HAI GIà OTTENUTA
+                // MODIFICATA LA POSIZIONE
 
                 // ALTRI METODI CHE RIGUARDANO L'IA --> li scrivo qui
 
@@ -477,20 +476,19 @@ public final class Controller implements ViewObserver {
     public void chooseRoom(final RoomCard selectedRoom) {
         System.out.print("scelta " + selectedRoom);
         model.movePlayer(selectedRoom, dado);
-        view.updatePlayerPosition(model.getCurrentPlayer().getName().toString(), model.getCurrentPlayer().getPosition());
+        view.updatePlayerPosition(model.getCurrentPlayer().getName().toString(),
+                model.getCurrentPlayer().getPosition());
     }
 
     @Override
     public void resumeSelectedClick(final String gamename) {
         if (!gamename.equals("")) {
             try {
-                final ModelMemento meme;
-                final InputStream file2 = new FileInputStream("./res/file/" + gamename);
+                final InputStream file2 = new FileInputStream(SAVING_DIR_PATH + gamename);
                 final InputStream bstream2 = new BufferedInputStream(file2);
                 final ObjectInputStream ostream2 = new ObjectInputStream(bstream2);
-                meme = CareMementoTaker.getInstance().getMemento();
-                model = new ModelImpl(meme.getGameBoard(), meme.getSolution(), meme.getPlayers(),
-                        meme.getCurrentPlayer(), meme.getCommonCards());
+                final ModelMemento meme = (ModelMemento) ostream2.readObject();
+                model = GameInit.getInstance().loadGame(meme);
                 String text = "";
                 for (final PlayerInfo p : model.getPlayers()) {
                     text += "\n" + p.getName().toString();
@@ -500,10 +498,9 @@ public final class Controller implements ViewObserver {
                 view.drawNotification("It's " + model.getCurrentPlayer().getName() + " turn.", IconType.INFO);
 
                 this.view.switchScene("BOARDSCENE", model.getPlayers());
-                
+
                 this.view.updateNextPlayerView(model.getCurrentPlayer());
-                
-               
+
             } catch (Exception e) {
                 e.printStackTrace();
             }
@@ -543,7 +540,9 @@ public final class Controller implements ViewObserver {
     @Override
     public void backToMenu() {
         // TODO Auto-generated method stub
-        if (model!=null) model.endGame();
+        if (model != null) {
+            model.endGame();
+        }
         view.switchScene("MENUSCENE");
     }
 
@@ -553,7 +552,4 @@ public final class Controller implements ViewObserver {
         view.switchScene("SETUPGAME");
     }
 
-
-
-   
 }

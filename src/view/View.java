@@ -7,7 +7,6 @@ import model.board.Position;
 import model.player.PlayerInfo;
 import utilities.enumerations.IconType;
 import utilities.enumerations.RoomCard;
-import application.ViewObserver;
 
 /**
  * 
@@ -28,7 +27,7 @@ public interface View {
      *            param that set the player of the attual turn.
      */
 
-  //  void setCurrentPlayer(PlayerInfo player);
+    // void setCurrentPlayer(PlayerInfo player);
 
     /**
      * This method update the history on screen.
@@ -101,7 +100,7 @@ public interface View {
      * @param observer
      *            observer of controller
      */
-  //  void setObserver(ViewObserver observer);
+    // void setObserver(ViewObserver observer);
 
     /**
      * Switch the stage to change scene on screen with more paramiter.
@@ -125,12 +124,10 @@ public interface View {
      * Update history.
      * 
      * @param a
-     *          string to add.
+     *            string to add.
      */
     void updateHistoryCurrentPlayer(String a);
 
     void removePawnPlayer(PlayerInfo currentPlayer);
-
-   
 
 }

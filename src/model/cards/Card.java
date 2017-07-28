@@ -13,10 +13,6 @@ import utilities.enumerations.WeaponCard;
  * a Weapon. It's implemented by all the card enumerations.
  */
 public interface Card {
-    
-    String getName();
-    
-    
     /**
      * Returns the type of a card.
      * 
@@ -26,6 +22,7 @@ public interface Card {
 
     /**
      * Return the path of the image of the card.
+     * 
      * @return the path of the card.
      */
     String getImagePath();

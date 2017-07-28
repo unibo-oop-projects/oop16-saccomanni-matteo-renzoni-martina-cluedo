@@ -151,10 +151,9 @@ public final class Notification {
      *            type of the dialog box.
      */
     public static void drawDialogType(final String type) {
-        if (type.equals("close"))  {
+        if (type.equals("close")) {
             drawDialog(type, new Pane(), new ArrayList<Object>());
-        }
-        else{
+        } else {
 
             final GridPane pane = new GridPane();
             pane.setAlignment(Pos.CENTER);
@@ -173,7 +172,7 @@ public final class Notification {
             pane.getRowConstraints().addAll(r1, r2);
             final ComboBox<Card> comboBoxRoom = new ComboBox<>();
             if (type.equals("choose")) {
-                //final ComboBox<Card> comboBoxRoom = new ComboBox<>();
+                // final ComboBox<Card> comboBoxRoom = new ComboBox<>();
 
                 for (final RoomCard room : RoomCard.getRoomCards()) {
                     comboBoxRoom.getItems().add(room);
@@ -182,11 +181,13 @@ public final class Notification {
                 comboBoxRoom.setValue(RoomCard.BILLIARDS);
                 comboBoxRoom.getValue();
             }
-            if (type.equals("guess") || (type.equals("accuse"))){
-            comboBoxRoom.setValue(/*p.getRoom()*/ RoomCard.BEDROOM);
-            comboBoxRoom.getValue();}
-            //devo avere il player e settare la stanza opzionale in cui si trova, se la staanza non c'è non può fare accusa o altro.
-            //col player qua risolviamo tanti problemi.
+            if (type.equals("guess") || (type.equals("accuse"))) {
+                comboBoxRoom.setValue(/* p.getRoom() */ RoomCard.BEDROOM);
+                comboBoxRoom.getValue();
+            }
+            // devo avere il player e settare la stanza opzionale in cui si
+            // trova, se la staanza non c'è non può fare accusa o altro.
+            // col player qua risolviamo tanti problemi.
             final ImageView ivroo = new ImageView(new Image(
                     MenuScene.class.getResourceAsStream(((RoomCard) comboBoxRoom.getValue()).getImagePath())));
             ivroo.setPreserveRatio(true);
@@ -363,11 +364,12 @@ public final class Notification {
                 break;
             case "save":
                 Controller.getController().saveClick();
-                //non finisce saveClick perchè non torna qua a lanciare menù scene
-                Controller.getController().backToMenu();;
+                // non finisce saveClick perchè non torna qua a lanciare menù
+                // scene
+                Controller.getController().backToMenu();
                 drawNotification(ViewImpl.getPrimaryStage(), "File saved.", IconType.INFO);
                 break;
-            case "upload": 
+            case "upload":
                 Controller.getController()
                         .resumeSelectedClick(((ComboBox<String>) (input.get(0))).getValue().toString());
                 break;

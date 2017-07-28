@@ -89,10 +89,4 @@ public enum RoomCard implements Card {
     public static List<RoomCard> getRoomCards() {
         return Arrays.asList(RoomCard.values());
     }
-    
-    @Override
-    public String getName() {
-        // TODO Auto-generated method stub
-       return  this.toString();
-    }
 }

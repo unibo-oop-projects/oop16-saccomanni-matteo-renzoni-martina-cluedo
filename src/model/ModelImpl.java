@@ -22,6 +22,7 @@ import model.player.Player;
 import model.player.PlayerInfo;
 import utilities.Pair;
 import utilities.enumerations.CellType;
+import utilities.enumerations.CharacterCard;
 import utilities.enumerations.RoomCard;
 
 /**
@@ -162,6 +163,7 @@ public class ModelImpl implements Model {
         Preconditions.checkState(getCurrentPlayer().canSuspect());
         Preconditions.checkState(suspect.getRoom().equals(currentPlayer().getRoom().get()));
         currentPlayer().setLastSuspectRoom(suspect.getRoom());
+        moveOpponent(suspect.getCharacter(), suspect.getRoom());
         final List<Player> otherPlayers = activePlayers();
         otherPlayers.remove(0);
         for (final Player p : otherPlayers) {
@@ -177,6 +179,7 @@ public class ModelImpl implements Model {
     public boolean checkSolution(final Solution possibleSolution) {
         checkState();
         Preconditions.checkNotNull(possibleSolution);
+        moveOpponent(possibleSolution.getCharacter(), possibleSolution.getRoom());
         return possibleSolution.equals(this.solution);
     }
 
@@ -229,5 +232,15 @@ public class ModelImpl implements Model {
             i = (i + 1) % this.players.size();
         } while (i != startPos);
         return activePlayers;
+    }
+
+    private void moveOpponent(final CharacterCard opponent, final RoomCard room) {
+        for (final Player p : activePlayers()) {
+            if (p.getName().equals(opponent)) {
+                p.setCell(this.gameBoard.getRoomCells(room).stream()
+                        .filter(cell -> !cell.isOccupied() && cell.getType().equals(CellType.SIMPLE)).findFirst()
+                        .get());
+            }
+        }
     }
 }

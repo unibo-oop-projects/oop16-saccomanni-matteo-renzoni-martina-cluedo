@@ -5,9 +5,6 @@ package utilities.enumerations;
  */
 public enum CardType {
 
-    
-    
-    
     /**
      * The card represents a character.
      */
