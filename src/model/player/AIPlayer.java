@@ -61,6 +61,8 @@ public class AIPlayer extends HumanPlayer {
         this.decks.rowKeyList().forEach(card -> {
             this.decks.columnKeyList().forEach(player -> this.decks.put(card, player, HoldingStatus.MAYBE));
             if (getCards().contains(card) || this.commonCards.contains(card)) {
+                System.out.println(name);
+                getCards().forEach(System.out::println);
                 playerHasCard(card, name);
             } else {
                 playerNoCard(card, name);
@@ -76,7 +78,7 @@ public class AIPlayer extends HumanPlayer {
     @Override
     public void registerPlayerCards(final PlayerInfo player) {
         super.registerPlayerCards(player);
-        player.getCards().forEach(c -> playerHasCard(c, getName()));
+        player.getCards().forEach(c -> playerHasCard(c, player.getName()));
         this.decks.column(player.getName()).forEach((card, value) -> {
             if (value.equals(HoldingStatus.MAYBE)) {
                 playerNoCard(card, player.getName());
@@ -98,7 +100,7 @@ public class AIPlayer extends HumanPlayer {
             if (p.equals(player) && v.equals(HoldingStatus.HASNOT)) {
                 throw new IllegalStateException("The player was previously marked to not have this card!");
             } else if (p.equals(player)) {
-                v = HoldingStatus.HAS;
+                this.decks.put(card, player, HoldingStatus.HAS);
                 this.unknownClues.get(p).removeIf(set -> set.contains(card));
             } else {
                 playerNoCard(card, p);
@@ -205,8 +207,8 @@ public class AIPlayer extends HumanPlayer {
         Boolean modified = false;
         for (final CharacterCard player : this.decks.columnKeyList()) {
             final Collection<HoldingStatus> playerValues = this.decks.column(player).values();
-            final long hasCount = playerValues.stream().filter(v -> v.equals(HoldingStatus.HAS)).count();
-            final long maybeCount = playerValues.stream().filter(v -> v.equals(HoldingStatus.MAYBE)).count();
+            final long hasCount = Collections.frequency(playerValues, HoldingStatus.HAS);
+            final long maybeCount = Collections.frequency(playerValues, HoldingStatus.MAYBE);
             // Knowing the number of cards of each player, after having excluded
             // many possible cards, it's possible to identify other player cards
             if (maybeCount != 0 && hasCount + maybeCount == getCards().size()) {

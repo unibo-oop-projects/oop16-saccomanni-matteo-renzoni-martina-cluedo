@@ -88,9 +88,6 @@ public final class AIManagerImpl implements AIManager {
         aiPlayer.updateClueData();
         final Set<Card> reachableRooms = new HashSet<>();
         this.game.getReachableRooms(steps).forEach(r -> reachableRooms.add((Card) RoomCard.valueOf(r.name())));
-        if (!aiPlayer.canSuspect()) {
-            reachableRooms.remove(aiPlayer.getRoom().get());
-        }
         final Set<Card> safeRooms = aiPlayer.getSafeCards(CardType.ROOM);
         final Set<Card> uknownRooms = aiPlayer.getUnknownCards(CardType.ROOM);
         Set<Card> remainingRooms;
