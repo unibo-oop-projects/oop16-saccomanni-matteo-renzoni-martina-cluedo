@@ -18,7 +18,6 @@ import model.board.Cell;
 import model.board.Position;
 import model.cards.Card;
 import model.cards.Solution;
-import utilities.Pair;
 import utilities.enumerations.CharacterCard;
 import utilities.enumerations.RoomCard;
 import utilities.enumerations.PlayerType;
@@ -33,7 +32,7 @@ public class HumanPlayer implements Player {
     private final CharacterCard name;
     private Cell occupiedCell;
     private final ImmutableSet<Card> cards;
-    private final Map<Card, Boolean> hints;
+    private final Map<Card, Boolean> clues;
     private String notes;
     private boolean alreadySuspected;
     private final List<String> history;
@@ -62,11 +61,11 @@ public class HumanPlayer implements Player {
         this.notes = "";
         this.history = new ArrayList<>();
         this.alreadySuspected = false;
-        this.hints = new HashMap<>();
+        this.clues = new HashMap<>();
         final List<Card> allCards = Card.getAllCards();
-        allCards.forEach(c -> this.hints.put(c, false));
-        this.cards.forEach(c -> this.hints.put(c, true));
-        commonCards.forEach(c -> this.hints.put(c, true));
+        allCards.forEach(c -> this.clues.put(c, false));
+        this.cards.forEach(c -> this.clues.put(c, true));
+        commonCards.forEach(c -> this.clues.put(c, true));
         this.outOfGame = false;
         this.shownCards = HashMultimap.create();
     }
@@ -90,7 +89,7 @@ public class HumanPlayer implements Player {
     public void registerPlayerCards(final PlayerInfo player) {
         Preconditions.checkNotNull(player);
         Preconditions.checkState(player.isOut(), "Player doesn't left the game");
-        player.getCards().forEach(c -> this.hints.put(c, true));
+        player.getCards().forEach(c -> this.clues.put(c, true));
     }
 
     @Override
@@ -124,13 +123,18 @@ public class HumanPlayer implements Player {
     }
 
     @Override
-    public Pair<Map<Card, Boolean>, String> getNotes() {
-        return new Pair<>(Collections.unmodifiableMap(this.hints), this.notes);
+    public Map<Card, Boolean> getClues() {
+        return Collections.unmodifiableMap(this.clues);
+    }
+
+    @Override
+    public String getNotes() {
+        return this.notes;
     }
 
     @Override
     public void setNotes(final Map<Card, Boolean> hints, final String notes) {
-        hints.forEach((k, v) -> this.hints.put(k, v));
+        hints.forEach((k, v) -> this.clues.put(k, v));
         this.notes = notes;
     }
 
@@ -194,7 +198,7 @@ public class HumanPlayer implements Player {
 
     @Override
     public String toString() {
-        return "HumanPlayer [name=" + name + ", position=" + occupiedCell + ", cards=" + cards + ", hints=" + hints
+        return "HumanPlayer [name=" + name + ", position=" + occupiedCell + ", cards=" + cards + ", hints=" + clues
                 + ", notes=" + notes + ", history=" + history + ", outOfGame=" + outOfGame + ", shownCards="
                 + shownCards + "]";
     }

@@ -9,7 +9,6 @@ import com.google.common.base.Optional;
 
 import model.board.Position;
 import model.cards.Card;
-import utilities.Pair;
 import utilities.enumerations.CharacterCard;
 import utilities.enumerations.PlayerType;
 import utilities.enumerations.RoomCard;
@@ -63,12 +62,18 @@ public interface PlayerInfo extends Serializable {
     boolean canSuspect();
 
     /**
-     * Returns a pair containing the player annotations (the map containing the
-     * clues about the cards and the notes).
+     * Returns the clues collected by the player.
      * 
-     * @return a pair containing the player annotations
+     * @return the clues collected by the player
      */
-    Pair<Map<Card, Boolean>, String> getNotes();
+    Map<Card, Boolean> getClues();
+
+    /**
+     * Returns the player notes.
+     * 
+     * @return the player notes.
+     */
+    String getNotes();
 
     /**
      * Updates player annotations.

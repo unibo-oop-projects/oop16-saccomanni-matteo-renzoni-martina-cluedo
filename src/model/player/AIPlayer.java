@@ -61,8 +61,6 @@ public class AIPlayer extends HumanPlayer {
         this.decks.rowKeyList().forEach(card -> {
             this.decks.columnKeyList().forEach(player -> this.decks.put(card, player, HoldingStatus.MAYBE));
             if (getCards().contains(card) || this.commonCards.contains(card)) {
-                System.out.println(name);
-                getCards().forEach(System.out::println);
                 playerHasCard(card, name);
             } else {
                 playerNoCard(card, name);
@@ -195,7 +193,7 @@ public class AIPlayer extends HumanPlayer {
      * @return a set of cards of a certain type whose holder is unknown yet
      */
     public Set<Card> getUnknownCards(final CardType type) {
-        return getNotes().getX().entrySet().stream()
+        return getClues().entrySet().stream()
                 .filter(entry -> entry.getKey().getCardType().equals(type) && !entry.getValue())
                 .map(entry -> entry.getKey()).collect(Collectors.toSet());
     }
@@ -224,7 +222,7 @@ public class AIPlayer extends HumanPlayer {
         // Then checks if there's only one card for each type of cards that no
         // one still owns. If yes, that card is part of the solution
         final ListMultimap<CardType, Card> uknownCards = ArrayListMultimap.create();
-        this.getNotes().getX().entrySet().stream().filter(entry -> entry.getValue().equals(false)).forEach(entry -> {
+        this.getClues().entrySet().stream().filter(entry -> entry.getValue().equals(false)).forEach(entry -> {
             uknownCards.put(entry.getKey().getCardType(), entry.getKey());
         });
         for (final CardType typeOfCard : uknownCards.keySet()) {
