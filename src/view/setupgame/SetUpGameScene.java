@@ -108,7 +108,7 @@ public final class SetUpGameScene {
         c3.setPercentWidth(NUM30);
 
         pane.getColumnConstraints().addAll(c1, c2, c3);
-        Map<CharacterCard, Pair<ComboBox, ComboBox>> selections = new HashMap<CharacterCard, Pair<ComboBox, ComboBox>>();
+        final Map<CharacterCard, Pair<ComboBox<String>, ComboBox<String>>> selections = new HashMap<CharacterCard, Pair<ComboBox<String>, ComboBox<String>>>();
 
         for (final CharacterCard personaggio : CharacterCard.getCharacterCards()) {
             label = (new Label(personaggio.toString()));
@@ -135,13 +135,13 @@ public final class SetUpGameScene {
 
             GridPane.setHalignment(comboBox1, HPos.CENTER);
             pane.add(comboBox1, 1, j);
-            comboBox2 = new ComboBox();
+            comboBox2 = new ComboBox<String>();
             comboBox2.getItems().addAll("AI", "HUMAN");
             comboBox2.setValue("HUMAN");
             GridPane.setHalignment(comboBox2, HPos.CENTER);
             pane.add(comboBox2, 2, j);
 
-            selections.put(pers, new Pair(comboBox1, comboBox2));
+            selections.put(pers, new Pair<ComboBox<String>, ComboBox<String>>(comboBox1, comboBox2));
             j++;
         }
 
@@ -176,7 +176,7 @@ public final class SetUpGameScene {
         confirm.setOnAction(e -> {
                 final Map<CharacterCard, PlayerType> l = new HashMap<>();
                 for (final CharacterCard chiave : selections.keySet()) {
-                    final Pair<ComboBox, ComboBox> scelteUtente = selections.get(chiave);
+                    final Pair<ComboBox<String>, ComboBox<String>> scelteUtente = selections.get(chiave);
                     if (scelteUtente.getX().getValue().equals("YES")) {
                         l.put(chiave,
                                 scelteUtente.getY().getValue().equals("HUMAN") ? PlayerType.HUMAN : PlayerType.AI);
