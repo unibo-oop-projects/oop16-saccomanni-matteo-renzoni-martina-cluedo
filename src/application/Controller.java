@@ -16,6 +16,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import com.google.common.base.Optional;
+import com.google.common.collect.Sets;
+
 import model.GameInit;
 import model.CareMementoTaker;
 import model.Model;
@@ -156,10 +158,8 @@ public final class Controller implements ViewObserver {
             this.view.switchScene("BOARDSCENE", model.getPlayers());
             this.playGame();
         } catch (IllegalArgumentException e) {
-            e.printStackTrace();
             view.drawNotification("You have to select minimum 3 character", IconType.ERROR);
         } catch (IllegalStateException e) {
-            e.printStackTrace();
             view.drawNotification("Gioco già iniziato", IconType.ERROR);
         } catch (Exception e) {
             e.printStackTrace();
@@ -182,13 +182,13 @@ public final class Controller implements ViewObserver {
     @Override
     public void saveClick() {
         this.model.saveGame();
-        try {
-            String nameFile = "Cluedo_" + Instant.now();
-            nameFile = nameFile.trim();
-            nameFile = nameFile.replace(':', '-');
-            nameFile = nameFile.substring(0, nameFile.lastIndexOf('.'));
-            nameFile = SAVING_DIR_PATH + nameFile;
+        String nameFile = "Cluedo_" + Instant.now();
+        nameFile = nameFile.trim();
+        nameFile = nameFile.replace(':', '-');
+        nameFile = nameFile.substring(0, nameFile.lastIndexOf('.'));
+        nameFile = SAVING_DIR_PATH + nameFile;
 
+        try {
             final OutputStream file = new FileOutputStream(nameFile);
             final OutputStream bstream = new BufferedOutputStream(file);
             final ObjectOutputStream ostream = new ObjectOutputStream(bstream);
@@ -435,24 +435,20 @@ public final class Controller implements ViewObserver {
 
             final Set<RoomCard> stanze = model.getReachableRooms(dado);
             if (pAttual.getType() == PlayerType.AI) {
-                try {
-                    final RoomCard r = model.getAIManager().chooseDestination(dado);
-                    model.movePlayer(r, dado);
-                    Solution sol = null;
-                    if (model.getCurrentPlayer().canSuspect()) {
-                        System.out.println("DEVO GESTIRE L'AI");
-                        // this.guessAI(sol.getRoom(), sol.getWeapon(),
-                        // sol.getCharacter());
+                final RoomCard r = model.getAIManager().chooseDestination(dado);
+                model.movePlayer(r, dado);
+                Solution sol = null;
+                if (model.getCurrentPlayer().canSuspect()) {
+                    System.out.println("DEVO GESTIRE L'AI");
+                    // this.guessAI(sol.getRoom(), sol.getWeapon(),
+                    // sol.getCharacter());
 
-                    }
+                }
 
-                    if (model.getAIManager().wantToAccuse()) {
-                        sol = model.getAIManager().giveSolution();
-                        this.accuse(sol.getRoom(), sol.getWeapon(), sol.getCharacter());
+                if (model.getAIManager().wantToAccuse()) {
+                    sol = model.getAIManager().giveSolution();
+                    this.accuse(sol.getRoom(), sol.getWeapon(), sol.getCharacter());
 
-                    }
-                } catch (Exception e) {
-                    e.printStackTrace();
                 }
 
                 view.drawNotification("l'ai ha terminato ", IconType.INFO);
@@ -551,7 +547,7 @@ public final class Controller implements ViewObserver {
 
     @Override
     public void showCardsClick() {
-        Notification.createCardsDialog(model.getCurrentPlayer().getCards());
+        Notification.createCardsDialog(Sets.union(model.getCurrentPlayer().getCards(), model.getCommonCards()));
     }
 
     @Override
