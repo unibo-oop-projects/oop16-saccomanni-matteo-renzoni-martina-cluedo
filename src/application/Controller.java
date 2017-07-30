@@ -18,7 +18,6 @@ import java.util.Map;
 import java.util.Set;
 import com.google.common.base.Optional;
 import com.google.common.collect.Sets;
-
 import model.GameInit;
 import model.CareMementoTaker;
 import model.Model;
@@ -27,6 +26,7 @@ import model.cards.Card;
 import model.cards.Solution;
 import model.cards.SolutionImpl;
 import model.player.PlayerInfo;
+import utilities.Pair;
 import utilities.enumerations.CharacterCard;
 import utilities.enumerations.IconType;
 import utilities.enumerations.PlayerType;
@@ -243,11 +243,8 @@ public final class Controller implements ViewObserver {
         } else {
             str = "Accuse: lose of the player " + model.getCurrentPlayer().getName().toString() + " with the cards: "
                     + stanza + " " + arma + " " + personaggio;
-            view.drawNotification(str, IconType.ERROR);
             PlayMusic.getInstance().play("./res/sounds/lose.wav", false);
-            // fa sto suono, non mostra nulla e collassa, non fa più
-            // nemmeno cliccare i bottoni...
-            // view.drawNotification(str, IconType.ERROR);
+            view.drawNotification(str, IconType.ERROR);
             for (final PlayerInfo p : model.getPlayers()) {
                 p.addHistoryEvent(str);
             }
@@ -257,52 +254,8 @@ public final class Controller implements ViewObserver {
         if (win) {
             gameFinished();
         }
-        /*
-         * } else { view.drawNotification("You can't accuse now!",
-         * IconType.ERROR); }
-         */
-    }
 
-    // DA CAMBIAREE PER FORZA
-    /**
-     * nskng.
-     * 
-     * @param stanza.
-     *            hsrht
-     * @param arma.
-     *            tghr
-     * @param personaggio.
-     *            rhr
-     */
-    /*
-     * public void guessAI(final RoomCard stanza, final WeaponCard arma, final
-     * CharacterCard personaggio) { String str = ""; try {
-     * 
-     * final Optional<utilities.Pair<PlayerInfo, Card>> sol = model
-     * .disproveSuspect(new SolutionImpl(personaggio, arma, stanza)); for (final
-     * PlayerInfo p : model.getPlayers()) {
-     * 
-     * if (p.getName().toString().equals(personaggio.toString())) {
-     * System.out.println("UGUALKI      " + p.getName());
-     * view.updatePlayerPosition(p.getName().toString(), p.getPosition()); } }
-     * if (sol.isPresent()) { // final PlayerInfo p = model.getCurrentPlayer();
-     * sol.get().getX().addHistoryEvent( "Show " + sol.get().getY().toString() +
-     * " to " + model.getCurrentPlayer().getName());
-     * 
-     * for (final PlayerInfo ps : model.getPlayers()) { if (ps !=
-     * model.getCurrentPlayer() && ps != sol.get().getX()) {
-     * ps.addHistoryEvent("Player " +
-     * model.getCurrentPlayer().getName().toString() +
-     * "tried to guess the solution with the cards: " + stanza + " " + arma +
-     * " " + personaggio + " player " + sol.get().getX().getName().toString() +
-     * "showed him a card"); } } } else { str =
-     * "Hypothesis: No one had cards to show to " +
-     * model.getCurrentPlayer().getName().toString() +
-     * " he did an hypothesis with the cards: " + stanza + " " + arma + " " +
-     * personaggio; for (final PlayerInfo p : model.getPlayers()) {
-     * p.addHistoryEvent(str); } } } catch (IllegalStateException e) {
-     * e.printStackTrace(); } catch (Exception e) { e.printStackTrace(); } }
-     */
+    }
 
     /**
      * Hypothesis of solution.
@@ -320,24 +273,10 @@ public final class Controller implements ViewObserver {
         String str = "";
         try {
 
-            final Optional<utilities.Pair<PlayerInfo, Card>> sol = model.disproveSuspect(new SolutionImpl(p, a, s));
+            final Optional<Pair<PlayerInfo, Card>> sol = model.disproveSuspect(new SolutionImpl(p, a, s));
             for (final PlayerInfo player : model.getPlayers()) {
 
                 if (player.getName().toString().equals(p.toString())) {
-                    // al player guessato ( se presente entra nell'if altrimenti
-                    // non fa nulla) , gli devo aggiornare la posizione in base
-                    // alla stanza
-                    // dove lo metto nella stanza? devo ottenere le coordinare
-                    // di una cella libera nella stanza
-                    // model.getFreeSlot(stanza)
-                    // p.setPosition(model.getFreeSlot(stanza));
-                    // MA SI AGGIORNA LA POSIZIONE DEL PLAYER PERSONAGGIO QUANDO
-                    // VIENE
-                    // ACCUSATO/SOSPETTATO?
-                    // view.updatePlayerPosition(personaggio.toString(),
-                    // newPos);
-
-                    System.out.println("UGUALKI      " + player.getName());
                     view.updatePlayerPosition(player.getName().toString(), player.getPosition());
                 }
             }
@@ -363,12 +302,6 @@ public final class Controller implements ViewObserver {
                                 + "tried to guess the solution with the cards: " + s + " " + a + " " + p + " player "
                                 + sol.get().getX().getName().toString() + "showed him a card");
 
-                        // DEVO RIPASSARE GLI UTENTI PER AGGIORNARE IL
-                        // -->
-                        // PER L'IA DIFFERENTE!!
-                        // dovrò passargli qualcosa come parametro che le
-                        // faccia
-                        // capire qualcosa di logica del gioco.
 
                     }
 
@@ -393,6 +326,7 @@ public final class Controller implements ViewObserver {
                     // altri.
 
                 }
+                // collect clue!!!
                 view.updateHistoryCurrentPlayer(str);
 
             }
@@ -431,48 +365,45 @@ public final class Controller implements ViewObserver {
                 model.movePlayer(r, dado);
                 Solution sol = null;
                 if (model.getCurrentPlayer().canSuspect()) {
-                    System.out.println("DEVO GESTIRE L'AI");
-                    // this.guessAI(sol.getRoom(), sol.getWeapon(),
-                    // sol.getCharacter());
+                    sol = model.getAIManager().generateSuspect();
+                    Optional<Pair<PlayerInfo, Card>> card = model.disproveSuspect(sol);
+                    if (card.isPresent()) {
+                        view.drawNotification("Il giocatore " + model.getCurrentPlayer()
+                                + " di intelligenza artificiale ha fatto un ipotesi con le carte: " + sol.getRoom()
+                                + ", " + sol.getCharacter() + ", " + sol.getWeapon() + "il giocatore"
+                                + card.get().getX().getName().toString() + "gli ha mostrato una carta", IconType.INFO);
+                    } else {
+                        view.drawNotification("Il giocatore " + model.getCurrentPlayer()
+                                + " di intelligenza artificiale ha fatto un ipotesi con le carte: " + sol.getRoom()
+                                + ", " + sol.getCharacter() + ", " + sol.getWeapon()
+                                + "nessuno ha avuto carte da mostrargli.", IconType.INFO);
+                    }
+                    model.getAIManager().collectClue(model.getCurrentPlayer(), sol, card);
+                    if (model.getAIManager().wantToAccuse()) {
+                        sol = model.getAIManager().giveSolution();
+                        if (model.checkSolution(sol)) {
+                            // se torna true ha vinto, sennò ha perso
+                            view.drawNotification(
+                                    "Il giocatore " + model.getCurrentPlayer()
+                                            + " di intelligenza artificiale ha vinto il gioco con le carte: "
+                                            + sol.getRoom() + ", " + sol.getCharacter() + ", " + sol.getWeapon() + ".",
+                                    IconType.WINNER);
+                        }
+                        else{
+                            view.drawNotification(
+                                    "Il giocatore " + model.getCurrentPlayer()
+                                            + " di intelligenza artificiale ha provato a dare la soluzione finale con le carte: "
+                                            + sol.getRoom() + ", " + sol.getCharacter() + ", " + sol.getWeapon() + " e ha perso.",
+                                    IconType.INFO);
+                        }
 
+                    }
                 }
 
-                if (model.getAIManager().wantToAccuse()) {
-                    sol = model.getAIManager().giveSolution();
-                    this.accuse(sol.getRoom(), sol.getWeapon(), sol.getCharacter());
-
-                }
-
-                view.drawNotification("l'ai ha terminato ", IconType.INFO);
                 endTurnClick();
 
-                // IA NOTA BENE.
-                // gli passiamo il giocatore attuale, che quindi all'interno ha
-                // la sua attuale posizione, le stanze raggiungibili, e il dado
-                // avrà delle strategie sue, ma alla view dico comunque di chi è
-                // il turno, farà capitare delle cose.
-
-                // Position newPosition = model.movePlayer(room, dado);
-
-                // ^^ in questya funzione si cambieranno le coordinare del
-                // giocatore in base alla decisione presa e inoltre le nuove
-                // coordinate mi vengono restituite
-                // POSITION PERCHè? DIPENDE DA COME AVETE SALVATO DENTRO AL
-                // PLAYER LE COORDINATE, CON CHE TIPO,
-                // SE HAI USATO UN PAIR<INT,INT> ALLORA AL POST DI CLASSE
-                // POSITION CI SARà PAIR<INT,INT>
-                // view.setCurrentPlayer(pAttual); // NON SERVE NEWPOSITION
-                // PERCHè
-                // IN PATTUAL L'HAI GIà OTTENUTA
-                // MODIFICATA LA POSIZIONE
-
-                // ALTRI METODI CHE RIGUARDANO L'IA --> li scrivo qui
-
             } else {
-                // view.drawNotification("Dice result: " + dado, IconType.DICE);
                 view.showReachableRooms(stanze, dado);
-                // verranno mostrate le carte a video e si segue su chooseroom,
-                // magari si fa la stessa notifica con tutte e due le cose.
             }
 
         } else {
