@@ -3,6 +3,7 @@ package view;
 import java.awt.Toolkit;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import javafx.application.Application;
 import model.board.Position;
@@ -44,7 +45,7 @@ public class ViewImpl extends Application implements View {
     public static final double BOARD_H = SCREEN_H * 0.95;
     private static Stage primaryStage;
 
-    private java.util.Map<String, ImageView> playersImage;
+    private Map<String, ImageView> playersImage;
 
     /**
      * Utility method to set the Stage.
@@ -75,7 +76,6 @@ public class ViewImpl extends Application implements View {
 
         ViewImpl.setPrimaryStage(arg0);
         final Scene scene = new Scene(MenuScene.createPane());
-        // scene.setFill(Color.BLUE);
         getPrimaryStage().setHeight(SCREEN_H);
         getPrimaryStage().setWidth(SCREEN_W);
         getPrimaryStage().getIcons().add(new Image(ICON));
@@ -93,24 +93,30 @@ public class ViewImpl extends Application implements View {
     @Override
     public void switchScene(final String newScene) {
         Parent scene = null;
+        System.out.println("switchscene dove sei " + newScene);
         switch (newScene) {
         case "MENUSCENE":
-            scene = MenuScene.createPane();
-            getPrimaryStage().getScene().setRoot(scene);
+            System.out.println("switchscene dove sei " + newScene);
+            try {
+                scene = MenuScene.createPane();
+                System.out.println("scene = MenuScene.createPane();");
+                getPrimaryStage().getScene().setRoot(scene);
+                System.out.println(" getPrimaryStage().getScene().setRoot(scene);");
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
             break;
         case "SETUPGAME":
 
             scene = SetUpGameScene.createPane();
             getPrimaryStage().getScene().setRoot(scene);
             break;
-        case "GUESS":
-            Notification.drawDialogType("guess");
-            break;
-        case "ACCUSE":
-            Notification.drawDialogType("accuse");
-            break;
+
         default:
-            System.out.println("NON CI DEVO FINIRE QUA!");
+            if (newScene.contains("GUESS") || newScene.contains("ACCUSE")) {
+                Notification.drawDialogType(newScene);
+            }
+
             break;
 
         }
@@ -124,11 +130,10 @@ public class ViewImpl extends Application implements View {
         getPrimaryStage().getScene().setRoot(scene);
     }
 
-    @Override
-    public String getNotes() {
-        // TODO Auto-generated method stub
-        return null;
-    }
+    /*
+     * @Override public Map<Card, Pair<Boolean, String>> getNotes() { return
+     * BoardScene.getNotes(); }
+     */
 
     @Override
     public void drawNotification(final String str, final IconType icon) {
@@ -137,7 +142,6 @@ public class ViewImpl extends Application implements View {
 
     @Override
     public void showExitSave() {
-        // TODO Auto-generated method stub
     }
 
     @Override
@@ -152,19 +156,18 @@ public class ViewImpl extends Application implements View {
     }
 
     @Override
-    public void removePawnPlayer(final PlayerInfo p) {
+    public void removePawnPlayer(final String p) {
 
-        if (playersImage.containsKey(p.getName().toString())) {
+        if (playersImage.containsKey(p)) {
 
-            BoardScene.removePlayerPos(playersImage.get(p.getName().toString()));
-
+            BoardScene.removePlayerPos(playersImage.get(p));
+            playersImage.remove(p);
         }
 
     }
 
     @Override
     public void showSavedGame(final List<String> savedgame) {
-        // TODO Auto-generated method stub
     }
 
     @Override
@@ -177,17 +180,18 @@ public class ViewImpl extends Application implements View {
         BoardScene.updateCurrentAvatar(pAttual.getName().getImagePath());
 
         refreshHistoryCurrentPlayer(pAttual.getHistory());
+
+        // BoardScene.updateNote(pAttual.getNotes());
+
     }
 
     @Override
     public void refreshHistoryCurrentPlayer(final List<String> list) {
-        // TODO Auto-generated method stub
         BoardScene.refreshPlayerHistory(list);
     }
 
     @Override
     public void updateHistoryCurrentPlayer(final String a) {
-        // TODO Auto-generated method stub
         BoardScene.updatePlayerHistory(a);
     }
 

@@ -4,7 +4,6 @@ import java.util.Map;
 import utilities.enumerations.CharacterCard;
 import utilities.enumerations.PlayerType;
 import utilities.enumerations.RoomCard;
-import utilities.enumerations.WeaponCard;
 
 /**
  * Controller Interface.
@@ -29,59 +28,6 @@ public interface ViewObserver {
      * End your turn.
      */
     void endTurnClick();
-
-    /**
-     * Do a formal accuse.
-     * 
-     * @param s
-     *            figure the Room where is the Character in the moment of the
-     *            accuse which is supposed to be the solution.
-     * @param a
-     *            figure the Weapon which is supposed to be the solution.
-     * @param p
-     *            figure the Character which is supposed to be the killer.
-     */
-    void accuse(RoomCard s, WeaponCard a, CharacterCard p);
-
-    /**
-     * Hypothesis of solution.
-     * 
-     * @param s
-     *            figure the Room where is the Character in the moment of the
-     *            hypothesis.
-     * @param a
-     *            figure the Weapon on which you want to investigate.
-     * @param p
-     *            figure the Character on which you want to investigate.
-     */
-    void guess(RoomCard s, WeaponCard a, CharacterCard p);
-
-    /**
-     * Save the notes about a character.
-     */
-
-    /**
-     * Start the music.
-     */
-    void startMusic();
-
-    /**
-     * Stops the background music.
-     */
-    void stopMusic();
-
-    /**
-     * Sets the volume of music.
-     * 
-     * @param volume
-     *            the volume of music to set
-     */
-    void setVolume(float volume);
-    /**
-     * Notify if the game is finish.
-     */
-    // void gameFinished(); //inutile, metodo non usato dalla view, solo
-    // controller
 
     /**
      * Start a new game.
@@ -119,14 +65,31 @@ public interface ViewObserver {
      */
     void showCardsClick();
 
+    /**
+     * To upload a game, this method open the dialog to choose which game
+     * resume.
+     */
     void uploadClick();
 
+    /**
+     * Method to control if you can do an hypothesis and open the dialog to do
+     * that.
+     */
     void guessClick();
 
+    /**
+     * Method to control if you can do an accuse and open the dialog to do that.
+     */
     void accuseClick();
 
+    /**
+     * Method which switch the scene after mouse click.
+     */
     void newGameClick();
 
+    /**
+     * Method to go back to the menu scene.
+     */
     void backToMenu();
 
 }

@@ -16,7 +16,7 @@ import utilities.Pair;
  * ,dfbkjsd.
  *
  */
-public class Notes {
+public class Notes extends GridPane {
 
     /**
      * Magic Number for the dimensions of the different columns or the row of
@@ -28,13 +28,14 @@ public class Notes {
      * the scene.
      */
     public static final int NUM40 = 40;
+//controlla private
+    private final Map<Card, Pair<CheckBox, TextField>> selections;
 
     /**
      * dugshfsnx.
      */
-    public void notesImpl() {
+    public Notes() {
 
-        final GridPane pane = new GridPane();
         final ColumnConstraints c1 = new ColumnConstraints();
         c1.setPercentWidth(NUM30);
         final ColumnConstraints c2 = new ColumnConstraints();
@@ -42,8 +43,8 @@ public class Notes {
         final ColumnConstraints c3 = new ColumnConstraints();
         c3.setPercentWidth(NUM30);
 
-        pane.getColumnConstraints().addAll(c1, c2, c3);
-        final Map<Card, Pair<CheckBox, TextField>> selections = new HashMap<Card, Pair<CheckBox, TextField>>();
+        this.getColumnConstraints().addAll(c1, c2, c3);
+        selections = new HashMap<Card, Pair<CheckBox, TextField>>();
 
         Label label;
         int i = 0;
@@ -52,28 +53,56 @@ public class Notes {
             label = (new Label(card.toString()));
             final RowConstraints ri = new RowConstraints();
             ri.setPercentHeight(4);
-            pane.getRowConstraints().add(ri);
-            pane.add(label, 0, i);
+            this.getRowConstraints().add(ri);
+            this.add(label, 0, i);
 
             final CheckBox cb = new CheckBox();
             ri.setPercentHeight(4);
-            pane.getRowConstraints().add(ri);
-            pane.add(cb, 1, i);
+            this.getRowConstraints().add(ri);
+            this.add(cb, 1, i);
 
             final TextField tf = new TextField();
             ri.setPercentHeight(4);
-            pane.getRowConstraints().add(ri);
-            pane.add(tf, 2, i);
+            this.getRowConstraints().add(ri);
+            this.add(tf, 2, i);
             i++;
 
             selections.put(card, new Pair<CheckBox, TextField>(cb, tf));
         }
 
-        // vanno presi i dati dalle checkbox e dalle textfield e vanno aggiunti
-        // al player.
+    }
+    /**
+     * Set notes when a player in the turn before writed something.
+     * @param n
+     *          notes aved before.
+     */
+    public void setNotes(final Map<Card, Pair<Boolean, String>> n) {
 
-        // Controller.getController().getNotes();
-        // in questo metodo il controller le passerà al model.
+        for (final Card c : selections.keySet()) {
+            if (!n.isEmpty()) {
+                selections.get(c).getX().setSelected(n.get(c).getX());
+
+                selections.get(c).getY().setText(n.get(c).getY());
+
+            } else {
+                selections.get(c).getX().setSelected(false);
+
+                selections.get(c).getY().setText("");
+
+            }
+        }
+
+    }
+    /**
+     * Get notes from the view.
+     * @return the new map with data.
+     */
+    public Map<Card, Pair<Boolean, String>> getNotes() {
+        final Map<Card, Pair<Boolean, String>> newMap = new HashMap<>();
+        for (final Card c : selections.keySet()) {
+            newMap.put(c, new Pair<>(selections.get(c).getX().isSelected(), selections.get(c).getY().getText()));
+        }
+        return newMap;
 
     }
 }

@@ -55,10 +55,29 @@ public enum RoomCard implements Card {
      */
     BILLIARDS("Billiards");
 
+
     private final String name;
 
     RoomCard(final String name) {
         this.name = name;
+    }
+
+    /**
+     * Method which transfom from the string to the card.
+     * 
+     * @param s
+     *            string of the name.
+     * @return the card.
+     */
+    public static Card getCardFromString(String s) {
+        s = s.substring(0, 1).toUpperCase() + s.substring(1).toLowerCase();
+        System.out.println("getroom from string " + s);
+        for (final Card c : getRoomCards()) {
+            if (c.toString().equals(s)) {
+                return c;
+            }
+        }
+        return null;
     }
 
     @Override

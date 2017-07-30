@@ -1,6 +1,7 @@
 package view;
 
 import application.Controller;
+import application.PlayMusic;
 import application.ViewObserver;
 import javafx.geometry.Pos;
 import javafx.scene.Parent;
@@ -24,6 +25,14 @@ public final class MenuScene {
      * Magic number for the distance between the buttons.
      */
     public static final int NUM30 = 30;
+    /**
+     * Magic number for the dimension of the icon in the button mute.
+     */
+    public static final int NUM20 = 20;
+    /**
+     * Magic number for manage the columns in grid pane.
+     */
+    public static final int NUM5 = 5;
 
     private MenuScene() {
 
@@ -48,11 +57,14 @@ public final class MenuScene {
 
         ImageView muteIm = new ImageView();
         muteIm = new ImageView("images/mute.jpg");
-        muteIm.setFitHeight(20);
+        muteIm.setFitHeight(NUM20);
         muteIm.setPreserveRatio(true);
         mute.setGraphic(muteIm);
         mute.setText("Set the game mute.");
         mute.setAlignment(Pos.TOP_RIGHT);
+        mute.setOnAction(e -> {
+            PlayMusic.getInstance().changeMute();
+        });
 
         final ImageView iv = new ImageView(new Image("/images/initlogo.jpg"));
         iv.setPreserveRatio(true);
@@ -64,7 +76,7 @@ public final class MenuScene {
         pane.add(newgame, 0, 2);
         pane.add(loadgame, 0, 3);
         pane.add(instruction, 0, 4);
-        pane.add(exit, 0, 5);
+        pane.add(exit, 0, NUM5);
         pane.setVgap(NUM30);
 
         exit.setOnAction(e -> {
@@ -80,7 +92,7 @@ public final class MenuScene {
         });
 
         instruction.setOnAction(e -> {
-            //la view aprirà un file di testo con tutte le istruzioni.
+            // la view aprirà un file di testo con tutte le istruzioni.
             // --> View.setInstruction();
         });
 

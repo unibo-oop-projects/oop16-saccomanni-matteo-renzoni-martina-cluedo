@@ -39,4 +39,5 @@ public interface Card {
         allCards.addAll(RoomCard.getRoomCards());
         return allCards;
     }
+
 }

@@ -24,6 +24,7 @@ import javafx.scene.layout.GridPane;
 import model.board.Position;
 import model.cards.Card;
 import model.player.PlayerInfo;
+import utilities.Pair;
 import utilities.enumerations.RoomCard;
 
 /**
@@ -101,6 +102,7 @@ public final class BoardScene {
 
     private static ImageView avatar;
     private static Label history;
+    private static Notes notes;
 
     /**
      * Constructor.
@@ -182,8 +184,8 @@ public final class BoardScene {
 
         history = new Label("storia");
         leftPane.setTop(history);
-
-        leftPane.setCenter(new Label("left -> bottom -> HITACQUINOSTORY"));
+        notes = new Notes();
+        leftPane.setCenter(notes);
 
         final ColumnConstraints c1 = new ColumnConstraints();
         c1.setPercentWidth(NUM20);
@@ -242,6 +244,26 @@ public final class BoardScene {
     }
 
     /**
+     * Method called to update the notes in every turn for the player who is
+     * playing.
+     * 
+     * @param pNotes
+     *            Notes of the attual player.
+     */
+    public static void updateNote(final Map<Card, Pair<Boolean, String>> pNotes) {
+        notes.setNotes(pNotes);
+    }
+
+    /**
+     * Method which take the notes from the view.
+     * 
+     * @return the notes updated from the view by the player.
+     */
+    public static Map<Card, Pair<Boolean, String>> getNotes() {
+        return notes.getNotes();
+    }
+
+    /**
      * To update player position on the board on screen.
      * 
      * @param pawnImage
@@ -261,8 +283,13 @@ public final class BoardScene {
 
     }
 
+    /**
+     * Set invisible the pawn of the player after give up or lose of the player.
+     * 
+     * @param pawnImage
+     *            the image associate at the player removed.
+     */
     public static void removePlayerPos(final ImageView pawnImage) {
-
         pawnImage.setVisible(false);
 
     }
@@ -298,4 +325,5 @@ public final class BoardScene {
         }
         history.setText(h.toString());
     }
+
 }

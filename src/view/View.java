@@ -2,7 +2,6 @@ package view;
 
 import java.util.List;
 import java.util.Set;
-
 import model.board.Position;
 import model.player.PlayerInfo;
 import utilities.enumerations.IconType;
@@ -19,7 +18,7 @@ public interface View {
      * 
      * @return the notes of the current player.
      */
-    String getNotes();
+    // String getNotes();
 
     /**
      * 
@@ -65,8 +64,10 @@ public interface View {
     /**
      * Change position of a player if it move.
      * 
-     * @param player
-     *            it take the new position from the model.
+     * @param p
+     *            player to update the position.
+     * @param pos
+     *            new position of the player to update in the view.
      */
     void updatePlayerPosition(String p, Position pos);
 
@@ -128,6 +129,14 @@ public interface View {
      */
     void updateHistoryCurrentPlayer(String a);
 
-    void removePawnPlayer(PlayerInfo currentPlayer);
+    /**
+     * Remove pawn of the current player.
+     * 
+     * @param currentPlayer
+     *            current player.
+     */
+    void removePawnPlayer(String currentPlayer);
+
+    // Map<Card, Pair<Boolean, String>> getNotes();
 
 }
