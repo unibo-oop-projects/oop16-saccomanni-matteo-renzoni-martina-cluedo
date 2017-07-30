@@ -182,14 +182,10 @@ public final class Notification {
             }
             System.out.println("\ntype ? " + type);
             if (type.toLowerCase().contains("guess") || (type.toLowerCase().contains("accuse"))) {
-                // type = GUESS#STANZA
-
                 String[] res = (type.split("#"));
                 System.out.println(res[1]);
-                // oppure nameRoom= type.substring(type.lastIndexOf('#'),
-                // type.length());
                 type = res[0];
-                comboBoxRoom.setValue(/* p.getRoom() */ RoomCard.getCardFromString(res[1]));
+                comboBoxRoom.setValue(RoomCard.getCardFromString(res[1]));
                 comboBoxRoom.getValue();
             }
             // devo avere il player e settare la stanza opzionale in cui si
@@ -256,9 +252,7 @@ public final class Notification {
                 pane.add(ivcha, 0, 1);
                 pane.add(comboBoxWea, 1, 0);
                 pane.add(ivwea, 1, 1);
-
                 input.add(comboBoxChar);
-
                 input.add(comboBoxWea);
             }
 
@@ -358,7 +352,6 @@ public final class Notification {
                 dialog.setWidth(Toolkit.getDefaultToolkit().getScreenSize().getWidth() * 0.2);
                 break;
             case "close":
-                Controller.getController().closeApp();
                 System.exit(0);
                 break;
             case "save":
@@ -374,17 +367,17 @@ public final class Notification {
                 break;
             case "guess":
 
-                CharacterCard ch = ((CharacterCard) ((ComboBox<?>) input.get(1)).getValue());
-                RoomCard room = ((RoomCard) ((ComboBox<?>) input.get(0)).getValue());
-                WeaponCard we = ((WeaponCard) ((ComboBox<?>) input.get(2)).getValue());
+                final CharacterCard ch = ((CharacterCard) ((ComboBox<?>) input.get(1)).getValue());
+                final RoomCard room = ((RoomCard) ((ComboBox<?>) input.get(0)).getValue());
+                final WeaponCard we = ((WeaponCard) ((ComboBox<?>) input.get(2)).getValue());
                 Controller.getController().guess(room, we, ch);
 
                 break;
 
             case "accuse":
-                CharacterCard c = ((CharacterCard) ((ComboBox<?>) input.get(1)).getValue());
-                RoomCard ro = ((RoomCard) ((ComboBox<?>) input.get(0)).getValue());
-                WeaponCard w = ((WeaponCard) ((ComboBox<?>) input.get(2)).getValue());
+                final CharacterCard c = ((CharacterCard) ((ComboBox<?>) input.get(1)).getValue());
+                final RoomCard ro = ((RoomCard) ((ComboBox<?>) input.get(0)).getValue());
+                final WeaponCard w = ((WeaponCard) ((ComboBox<?>) input.get(2)).getValue());
                 Controller.getController().accuse(ro, w, c);
                 break;
             default:

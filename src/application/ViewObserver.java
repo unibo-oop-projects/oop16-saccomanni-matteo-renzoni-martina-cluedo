@@ -56,11 +56,6 @@ public interface ViewObserver {
     void resumeSelectedClick(String roomname);
 
     /**
-     * Close the application.
-     */
-    void closeApp();
-
-    /**
      * Method which create a dialog to show the cards of the current player.
      */
     void showCardsClick();
@@ -83,7 +78,7 @@ public interface ViewObserver {
     void accuseClick();
 
     /**
-     * Method which switch the scene after mouse click.
+     * Method which switch the scene after mouse click to start a new game.
      */
     void newGameClick();
 

@@ -5,6 +5,7 @@ import java.io.BufferedOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
+import java.io.IOException;
 import java.io.InputStream;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
@@ -42,9 +43,6 @@ import view.drawwindow.Notification;
  */
 public final class Controller implements ViewObserver {
 
-    /**
-     * Magic number for the dimension of the image.
-     */
     private static final String SAVING_DIR_PATH = System.getProperty("user.home") + System.getProperty("file.separator")
             + ".cluedo" + System.getProperty("file.separator");
     private static final Controller SINGLETON = new Controller();
@@ -117,7 +115,7 @@ public final class Controller implements ViewObserver {
         if (model != null) {
 
             if (!(model.getCurrentPlayer().canSuspect())) {
-                view.drawNotification("non puoi guessare", IconType.ERROR);
+                view.drawNotification("You can't do an hypotesis now because you aren't in a room.", IconType.ERROR);
 
             } else {
                 this.view.switchScene("GUESS#" + model.getCurrentPlayer().getRoom().get().toString()); // GUESS#Bedroom
@@ -131,7 +129,7 @@ public final class Controller implements ViewObserver {
         if (model != null) {
 
             if (!(model.getCurrentPlayer().getRoom().isPresent())) {
-                view.drawNotification("non puoi acuusare ", IconType.ERROR);
+                view.drawNotification("You can't accuse now because you aren't in a room.", IconType.ERROR);
             } else {
                 this.view.switchScene("ACCUSE#" + model.getCurrentPlayer().getRoom().get().toString()); // ACCUSE#Bedroom
             }
@@ -151,19 +149,18 @@ public final class Controller implements ViewObserver {
             String text = "";
             for (final PlayerInfo p : model.getPlayers()) {
                 text += "\n" + p.getName().toString();
-
             }
-            view.drawNotification("I TURNI SONO: " + text, IconType.INFO);
+            view.drawNotification("TURNS: " + text, IconType.INFO);
             view.drawNotification("It's " + model.getCurrentPlayer().getName() + " turn.", IconType.INFO);
             this.view.switchScene("BOARDSCENE", model.getPlayers());
             this.playGame();
         } catch (IllegalArgumentException e) {
-            view.drawNotification("You have to select minimum 3 character", IconType.ERROR);
+            view.drawNotification("You have to select minimum 3 character.", IconType.ERROR);
         } catch (IllegalStateException e) {
-            view.drawNotification("Gioco già iniziato", IconType.ERROR);
-        } catch (Exception e) {
+            view.drawNotification("Game already inizialized.", IconType.ERROR);
+        } catch (IOException e) {
+            view.drawNotification("Error.", IconType.ERROR);
             e.printStackTrace();
-            view.drawNotification("errore generico non si sa ", IconType.ERROR);
         }
     }
 
@@ -172,11 +169,6 @@ public final class Controller implements ViewObserver {
         if (!vittoria) {
             Notification.showExitOption(this);
         }
-    }
-
-    @Override
-    public void closeApp() {
-        // stopMusic();
     }
 
     @Override
