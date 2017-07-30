@@ -6,7 +6,6 @@ import java.util.List;
 import java.util.Set;
 import application.Controller;
 import application.ViewObserver;
-import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.geometry.HPos;
 import javafx.geometry.Pos;
@@ -32,8 +31,6 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 import model.cards.Card;
-import model.cards.Solution;
-import model.cards.SolutionImpl;
 import utilities.enumerations.CharacterCard;
 import utilities.enumerations.IconType;
 import utilities.enumerations.RoomCard;
@@ -243,17 +240,13 @@ public final class Notification {
                 GridPane.setHalignment(ivwea, HPos.CENTER);
 
                 comboBoxChar.getSelectionModel().selectedItemProperty()
-                        .addListener((ObservableValue<? extends Card> arg0, Card arg1, Card arg2) ->
-
-                {
+                        .addListener((ObservableValue<? extends Card> arg0, Card arg1, Card arg2) -> {
                             ivcha.setImage(new Image(
                                     MenuScene.class.getResourceAsStream(((CharacterCard) arg2).getImagePath())));
 
                         });
                 comboBoxWea.getSelectionModel().selectedItemProperty()
-                        .addListener((ObservableValue<? extends Card> arg0, Card arg1, Card arg2) ->
-
-                {
+                        .addListener((ObservableValue<? extends Card> arg0, Card arg1, Card arg2) -> {
                             ivwea.setImage(
                                     new Image(MenuScene.class.getResourceAsStream(((WeaponCard) arg2).getImagePath())));
 
@@ -370,7 +363,7 @@ public final class Notification {
                 break;
             case "save":
                 Controller.getController().saveClick();
-                System.out.println("EHYYYY" );
+                System.out.println("EHYYYY");
                 // non finisce saveClick perchè non torna qua a lanciare menù
                 // scene
                 Controller.getController().backToMenu();

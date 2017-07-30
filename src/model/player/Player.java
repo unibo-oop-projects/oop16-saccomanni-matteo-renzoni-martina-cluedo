@@ -5,7 +5,6 @@ import com.google.common.base.Optional;
 import model.board.Cell;
 import model.cards.Card;
 import model.cards.Solution;
-import utilities.enumerations.RoomCard;
 
 /**
  * This interface represents a player of the game. It extends PlayerInfo by
@@ -31,12 +30,9 @@ public interface Player extends PlayerInfo {
     void setCell(Cell newPosition);
 
     /**
-     * Sets the room where the player has formulated the last suspicion.
-     * 
-     * @param room
-     *            the room where of player last suspicion
+     * Called if the player makes a suspicion.
      */
-    void setLastSuspectRoom(RoomCard room);
+    void suspect();
 
     /**
      * Called if the player lose the game, then the player is out.

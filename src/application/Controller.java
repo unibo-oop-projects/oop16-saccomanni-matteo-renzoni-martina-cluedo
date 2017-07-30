@@ -56,6 +56,13 @@ public final class Controller implements ViewObserver {
      */
     private Controller() {
         this.view = new ViewImpl();
+        final File dir = new File(SAVING_DIR_PATH);
+        if (!dir.exists()) {
+            final boolean success = dir.mkdir();
+            if (!success) {
+                view.drawNotification("Can't create savings folder!", IconType.ERROR);
+            }
+        }
         PlayMusic.getInstance().play("./res/sounds/song3.wav", true);
     }
 
@@ -85,21 +92,13 @@ public final class Controller implements ViewObserver {
      */
     private List<String> savedGameList() {
         final File dir = new File(SAVING_DIR_PATH);
-        if (!dir.exists()) {
-            final boolean success = dir.mkdir();
-            if (!success) {
-                view.drawNotification("Can't create savings folder!", IconType.ERROR);
-            }
-        }
         final String[] list = dir.list();
-
         if (list != null && list.length > 0) {
             Arrays.sort(list);
             return Arrays.asList(list);
         } else {
             return new ArrayList<>();
         }
-
     }
 
     @Override
@@ -190,11 +189,6 @@ public final class Controller implements ViewObserver {
             nameFile = nameFile.substring(0, nameFile.lastIndexOf('.'));
             nameFile = SAVING_DIR_PATH + nameFile;
 
-            // se io non ho questa cartella lancia eccezione.
-            if (!(new File(SAVING_DIR_PATH)).exists()) {
-                new File(SAVING_DIR_PATH).mkdir();
-
-            }
             final OutputStream file = new FileOutputStream(nameFile);
             final OutputStream bstream = new BufferedOutputStream(file);
             final ObjectOutputStream ostream = new ObjectOutputStream(bstream);
@@ -288,45 +282,35 @@ public final class Controller implements ViewObserver {
      * @param personaggio.
      *            rhr
      */
-    /*public void guessAI(final RoomCard stanza, final WeaponCard arma, final CharacterCard personaggio) {
-        String str = "";
-        try {
-
-            final Optional<utilities.Pair<PlayerInfo, Card>> sol = model
-                    .disproveSuspect(new SolutionImpl(personaggio, arma, stanza));
-            for (final PlayerInfo p : model.getPlayers()) {
-
-                if (p.getName().toString().equals(personaggio.toString())) {
-                    System.out.println("UGUALKI      " + p.getName());
-                    view.updatePlayerPosition(p.getName().toString(), p.getPosition());
-                }
-            }
-            if (sol.isPresent()) {
-                // final PlayerInfo p = model.getCurrentPlayer();
-                sol.get().getX().addHistoryEvent(
-                        "Show " + sol.get().getY().toString() + " to " + model.getCurrentPlayer().getName());
-
-                for (final PlayerInfo ps : model.getPlayers()) {
-                    if (ps != model.getCurrentPlayer() && ps != sol.get().getX()) {
-                        ps.addHistoryEvent("Player " + model.getCurrentPlayer().getName().toString()
-                                + "tried to guess the solution with the cards: " + stanza + " " + arma + " "
-                                + personaggio + " player " + sol.get().getX().getName().toString()
-                                + "showed him a card");
-                    }
-                }
-            } else {
-                str = "Hypothesis: No one had cards to show to " + model.getCurrentPlayer().getName().toString()
-                        + " he did an hypothesis with the cards: " + stanza + " " + arma + " " + personaggio;
-                for (final PlayerInfo p : model.getPlayers()) {
-                    p.addHistoryEvent(str);
-                }
-            }
-        } catch (IllegalStateException e) {
-            e.printStackTrace();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }*/
+    /*
+     * public void guessAI(final RoomCard stanza, final WeaponCard arma, final
+     * CharacterCard personaggio) { String str = ""; try {
+     * 
+     * final Optional<utilities.Pair<PlayerInfo, Card>> sol = model
+     * .disproveSuspect(new SolutionImpl(personaggio, arma, stanza)); for (final
+     * PlayerInfo p : model.getPlayers()) {
+     * 
+     * if (p.getName().toString().equals(personaggio.toString())) {
+     * System.out.println("UGUALKI      " + p.getName());
+     * view.updatePlayerPosition(p.getName().toString(), p.getPosition()); } }
+     * if (sol.isPresent()) { // final PlayerInfo p = model.getCurrentPlayer();
+     * sol.get().getX().addHistoryEvent( "Show " + sol.get().getY().toString() +
+     * " to " + model.getCurrentPlayer().getName());
+     * 
+     * for (final PlayerInfo ps : model.getPlayers()) { if (ps !=
+     * model.getCurrentPlayer() && ps != sol.get().getX()) {
+     * ps.addHistoryEvent("Player " +
+     * model.getCurrentPlayer().getName().toString() +
+     * "tried to guess the solution with the cards: " + stanza + " " + arma +
+     * " " + personaggio + " player " + sol.get().getX().getName().toString() +
+     * "showed him a card"); } } } else { str =
+     * "Hypothesis: No one had cards to show to " +
+     * model.getCurrentPlayer().getName().toString() +
+     * " he did an hypothesis with the cards: " + stanza + " " + arma + " " +
+     * personaggio; for (final PlayerInfo p : model.getPlayers()) {
+     * p.addHistoryEvent(str); } } } catch (IllegalStateException e) {
+     * e.printStackTrace(); } catch (Exception e) { e.printStackTrace(); } }
+     */
 
     /**
      * Hypothesis of solution.
@@ -344,8 +328,7 @@ public final class Controller implements ViewObserver {
         String str = "";
         try {
 
-            final Optional<utilities.Pair<PlayerInfo, Card>> sol = model
-                    .disproveSuspect(new SolutionImpl(p, a, s));
+            final Optional<utilities.Pair<PlayerInfo, Card>> sol = model.disproveSuspect(new SolutionImpl(p, a, s));
             for (final PlayerInfo player : model.getPlayers()) {
 
                 if (player.getName().toString().equals(p.toString())) {
@@ -385,9 +368,8 @@ public final class Controller implements ViewObserver {
                 for (final PlayerInfo ps : model.getPlayers()) {
                     if (ps != model.getCurrentPlayer() && ps != sol.get().getX()) {
                         ps.addHistoryEvent("Player " + model.getCurrentPlayer().getName().toString()
-                                + "tried to guess the solution with the cards: " + s + " " + a + " "
-                                + p + " player " + sol.get().getX().getName().toString()
-                                + "showed him a card");
+                                + "tried to guess the solution with the cards: " + s + " " + a + " " + p + " player "
+                                + sol.get().getX().getName().toString() + "showed him a card");
 
                         // DEVO RIPASSARE GLI UTENTI PER AGGIORNARE IL
                         // -->

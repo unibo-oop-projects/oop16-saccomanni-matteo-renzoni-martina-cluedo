@@ -162,7 +162,7 @@ public class ModelImpl implements Model {
         Preconditions.checkNotNull(suspect);
         Preconditions.checkState(getCurrentPlayer().canSuspect());
         Preconditions.checkState(suspect.getRoom().equals(currentPlayer().getRoom().get()));
-        currentPlayer().setLastSuspectRoom(suspect.getRoom());
+        currentPlayer().suspect();
         moveOpponent(suspect.getCharacter(), suspect.getRoom());
         final List<Player> otherPlayers = activePlayers();
         otherPlayers.remove(0);

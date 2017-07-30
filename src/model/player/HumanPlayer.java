@@ -35,7 +35,7 @@ public class HumanPlayer implements Player {
     private final ImmutableSet<Card> cards;
     private final Map<Card, Boolean> hints;
     private String notes;
-    private Optional<RoomCard> lastSuspectRoom;
+    private boolean alreadySuspected;
     private final List<String> history;
     private boolean outOfGame;
 
@@ -61,7 +61,7 @@ public class HumanPlayer implements Player {
         this.cards = ImmutableSet.copyOf(cards);
         this.notes = "";
         this.history = new ArrayList<>();
-        this.lastSuspectRoom = Optional.absent();
+        this.alreadySuspected = false;
         this.hints = new HashMap<>();
         final List<Card> allCards = Card.getAllCards();
         allCards.forEach(c -> this.hints.put(c, false));
@@ -100,6 +100,7 @@ public class HumanPlayer implements Player {
         this.occupiedCell.setFree();
         this.occupiedCell = destinationCell;
         this.occupiedCell.setOccupied();
+        this.alreadySuspected = false;
     }
 
     @Override
@@ -114,12 +115,12 @@ public class HumanPlayer implements Player {
 
     @Override
     public boolean canSuspect() {
-        return !getRoom().equals(this.lastSuspectRoom) && getRoom().isPresent();
+        return !this.alreadySuspected && getRoom().isPresent();
     }
 
     @Override
-    public void setLastSuspectRoom(final RoomCard room) {
-        this.lastSuspectRoom = Optional.of(room);
+    public void suspect() {
+        this.alreadySuspected = true;
     }
 
     @Override
@@ -194,7 +195,7 @@ public class HumanPlayer implements Player {
     @Override
     public String toString() {
         return "HumanPlayer [name=" + name + ", position=" + occupiedCell + ", cards=" + cards + ", hints=" + hints
-                + ", notes=" + notes + ", lastSuspectRoom=" + lastSuspectRoom + ", history=" + history + ", outOfGame="
-                + outOfGame + ", shownCards=" + shownCards + "]";
+                + ", notes=" + notes + ", history=" + history + ", outOfGame=" + outOfGame + ", shownCards="
+                + shownCards + "]";
     }
 }
