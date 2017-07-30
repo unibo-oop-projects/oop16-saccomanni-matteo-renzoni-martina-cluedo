@@ -128,6 +128,7 @@ public final class GameInit {
      */
     public void reset() {
         this.alreadyInitialized = false;
+        CareMementoTaker.getInstance().setMemento(null);
         this.rand = new Random();
     }
 

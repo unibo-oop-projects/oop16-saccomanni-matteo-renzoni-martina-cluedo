@@ -66,7 +66,6 @@ public class ModelImpl implements Model {
         this.gameOver = false;
         this.rand = new Random();
         this.aiManager = new AIManagerImpl(this);
-        saveMemento();
     }
 
     @Override
@@ -92,7 +91,6 @@ public class ModelImpl implements Model {
         if (getCurrentPlayer().isOut()) {
             nextTurn();
         }
-        saveMemento();
     }
 
     @Override
@@ -192,6 +190,12 @@ public class ModelImpl implements Model {
     }
 
     @Override
+    public void saveGame() {
+        CareMementoTaker.getInstance().setMemento(
+                new ModelMemento(this.gameBoard, this.solution, this.players, this.curPlayer, this.commonCards));
+    }
+
+    @Override
     public void endGame() {
         this.gameOver = true;
         GameInit.getInstance().reset();
@@ -210,11 +214,6 @@ public class ModelImpl implements Model {
 
     private void checkState() {
         Preconditions.checkState(!this.gameOver, "Game is over");
-    }
-
-    private void saveMemento() {
-        CareMementoTaker.getInstance().setMemento(
-                new ModelMemento(this.gameBoard, this.solution, this.players, this.curPlayer, this.commonCards));
     }
 
     private Player currentPlayer() {

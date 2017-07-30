@@ -107,6 +107,11 @@ public interface Model {
     void removePlayer(PlayerInfo player);
 
     /**
+     * Saves the game.
+     */
+    void saveGame();
+
+    /**
      * Quits the game.
      */
     void endGame();
