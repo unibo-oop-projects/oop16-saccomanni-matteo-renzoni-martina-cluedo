@@ -1,8 +1,10 @@
 package view;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import model.board.Position;
+import model.cards.Card;
 import model.player.PlayerInfo;
 import utilities.enumerations.IconType;
 import utilities.enumerations.RoomCard;
@@ -14,11 +16,8 @@ import utilities.enumerations.RoomCard;
  */
 public interface View {
 
-    /**
-     * 
-     * @return the notes of the current player.
-     */
-    // String getNotes();
+
+
 
     /**
      * 
@@ -28,13 +27,6 @@ public interface View {
 
     // void setCurrentPlayer(PlayerInfo player);
 
-    /**
-     * This method update the history on screen.
-     * 
-     * @param list
-     *            string which contains the history to show on screen.
-     */
-    void refreshHistoryCurrentPlayer(List<String> list);
 
     /**
      * Show a notification on screen.
@@ -95,13 +87,6 @@ public interface View {
      */
     void switchScene(String newScene);
 
-    /**
-     * Set the observer to call controller methods.
-     * 
-     * @param observer
-     *            observer of controller
-     */
-    // void setObserver(ViewObserver observer);
 
     /**
      * Switch the stage to change scene on screen with more paramiter.
@@ -137,6 +122,11 @@ public interface View {
      */
     void removePawnPlayer(String currentPlayer);
 
-    // Map<Card, Pair<Boolean, String>> getNotes();
+    /**
+     * 
+     * @return the notes of the current player.
+     */
+    Map<Card, Boolean> getNotes();
+
 
 }

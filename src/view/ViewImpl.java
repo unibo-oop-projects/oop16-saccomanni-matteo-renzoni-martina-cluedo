@@ -7,6 +7,7 @@ import java.util.Map;
 import java.util.Set;
 import javafx.application.Application;
 import model.board.Position;
+import model.cards.Card;
 import model.player.PlayerInfo;
 import utilities.enumerations.IconType;
 import utilities.enumerations.RoomCard;
@@ -32,11 +33,11 @@ public class ViewImpl extends Application implements View {
      */
     public static final int NUM300 = 300;
     /**
-     * screen height.
+     * Screen height.
      */
     public static final double SCREEN_H = Toolkit.getDefaultToolkit().getScreenSize().getHeight();
     /**
-     * screen width.
+     * Screen width.
      */
     public static final double SCREEN_W = Toolkit.getDefaultToolkit().getScreenSize().getWidth();
     /**
@@ -114,7 +115,7 @@ public class ViewImpl extends Application implements View {
 
         default:
             if (newScene.contains("GUESS") || newScene.contains("ACCUSE")) {
-                Notification.drawDialogType(newScene);
+
             }
 
             break;
@@ -130,10 +131,10 @@ public class ViewImpl extends Application implements View {
         getPrimaryStage().getScene().setRoot(scene);
     }
 
-    /*
-     * @Override public Map<Card, Pair<Boolean, String>> getNotes() { return
-     * BoardScene.getNotes(); }
-     */
+    @Override
+    public Map<Card, Boolean> getNotes() {
+        return BoardScene.getNotes();
+    }
 
     @Override
     public void drawNotification(final String str, final IconType icon) {
@@ -179,15 +180,10 @@ public class ViewImpl extends Application implements View {
     public void updateNextPlayerView(final PlayerInfo pAttual) {
         BoardScene.updateCurrentAvatar(pAttual.getName().getImagePath());
 
-        refreshHistoryCurrentPlayer(pAttual.getHistory());
+        BoardScene.refreshPlayerHistory(pAttual.getHistory());
 
-        // BoardScene.updateNote(pAttual.getNotes());
+        //BoardScene.updateNote(pAttual.getNotes());
 
-    }
-
-    @Override
-    public void refreshHistoryCurrentPlayer(final List<String> list) {
-        BoardScene.refreshPlayerHistory(list);
     }
 
     @Override

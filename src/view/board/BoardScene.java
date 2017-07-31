@@ -5,8 +5,10 @@ import java.util.List;
 import java.util.Map;
 import application.Controller;
 import application.ViewObserver;
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.geometry.Side;
+import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
@@ -21,6 +23,9 @@ import javafx.scene.layout.BackgroundSize;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.Pane;
+import javafx.scene.layout.RowConstraints;
+import javafx.scene.layout.StackPane;
 import model.board.Position;
 import model.cards.Card;
 import model.player.PlayerInfo;
@@ -78,6 +83,25 @@ public final class BoardScene {
      * Magic Number for the dimensions of the different columns or the row of
      * the scene.
      */
+    public static final int NUM10 = 10;
+    /**
+     * Magic Number for the dimensions of the different columns or the row of
+     * the scene.
+     */
+    public static final int NUM30 = 30;
+    /**
+     * Magic Number for the dimensions of the different columns or the row of
+     * the scene.
+     */
+    public static final int NUM50 = 50;
+    /**
+     * Magic Number for the dimensions of the different columns or the row of
+     * the scene.
+     */
+    public static final int NUM40 = 40;
+    /**
+     * Magic Number for dimensions settings.
+     */
     public static final int NUM20 = 20;
 
     /**
@@ -101,8 +125,8 @@ public final class BoardScene {
     private static final double CELL_SIZE = BOARD_H / 19;
 
     private static ImageView avatar;
-    private static Label history;
     private static Notes notes;
+    private static History history;
 
     /**
      * Constructor.
@@ -124,7 +148,7 @@ public final class BoardScene {
 
         final ViewObserver observer = Controller.getController();
         final GridPane pane = new GridPane();
-        final BorderPane leftPane = new BorderPane();
+        // final BorderPane leftPane = new BorderPane();
         final BorderPane centerPane = new BorderPane();
 
         final BackgroundPosition pos = new BackgroundPosition(Side.LEFT, BOARD_START_POSITION_X, false, Side.TOP,
@@ -173,6 +197,7 @@ public final class BoardScene {
         rightPane.add(giveup, 0, NUM4);
         rightPane.add(quit, 0, NUM5);
         rightPane.add(showCards, 0, NUM6);
+        
 
         final ComboBox<Card> comboBoxRoom = new ComboBox<>();
 
@@ -182,10 +207,24 @@ public final class BoardScene {
         comboBoxRoom.setValue(RoomCard.BILLIARDS);
         comboBoxRoom.getValue();
 
-        history = new Label("storia");
-        leftPane.setTop(history);
+        final GridPane leftPane = new GridPane();
+        final RowConstraints r1 = new RowConstraints();
+        r1.setPercentHeight(NUM40);
+        final RowConstraints r2 = new RowConstraints();
+        r1.setPercentHeight(NUM50);
+        final RowConstraints r3 = new RowConstraints();
+        r1.setPercentHeight(NUM10);
+        leftPane.getRowConstraints().addAll(r1, r2, r3);
+
+
+        leftPane.setVgap(10);
+        leftPane.setPadding(new Insets(10, 10, 10, 10));
+
+        history = new History();
         notes = new Notes();
-        leftPane.setCenter(notes);
+        leftPane.add(history, 0, 0);
+        leftPane.add(notes, 0, 1);
+        leftPane.add(new Label("TEXT AREA"), 0, 2);
 
         final ColumnConstraints c1 = new ColumnConstraints();
         c1.setPercentWidth(NUM20);
@@ -250,7 +289,7 @@ public final class BoardScene {
      * @param pNotes
      *            Notes of the attual player.
      */
-    public static void updateNote(final Map<Card, Pair<Boolean, String>> pNotes) {
+    public static void updateNote(final Map<Card, Boolean> pNotes) {
         notes.setNotes(pNotes);
     }
 
@@ -259,7 +298,7 @@ public final class BoardScene {
      * 
      * @return the notes updated from the view by the player.
      */
-    public static Map<Card, Pair<Boolean, String>> getNotes() {
+    public static Map<Card, Boolean> getNotes() {
         return notes.getNotes();
     }
 
@@ -272,7 +311,6 @@ public final class BoardScene {
      *            new position to update.
      */
     public static void updatePlayerPos(final ImageView pawnImage, final Position position) {
-        // TODO Auto-generated method stub
         final double pawnStartPosX = BOARD_START_POSITION_X + position.getX() * CELL_SIZE
                 + pawnImage.getBoundsInParent().getWidth() / 2 + 1;
         final double pawnStartPosY = BOARD_START_POSITION_Y + position.getY() * (CELL_SIZE)
@@ -295,18 +333,18 @@ public final class BoardScene {
     }
 
     /**
-     * Method to update player history.
+     * Method to update player history during is turn.
      * 
      * @param s
      *            string to add.
      */
     public static void updatePlayerHistory(final String s) {
-        System.out.println("UPDATE add" + s + " invece nella label ho " + history.getText());
-        final StringBuilder hb = new StringBuilder();
-        hb.append(history.getText());
-        hb.append("\n" + s);
-        history.setText(hb.toString());
-
+        history.addHistory(s);
+        /*
+         * final StringBuilder hb = new StringBuilder();
+         * hb.append(history.getText()); hb.append("\n" + s);
+         * history.setText(hb.toString());
+         */
     }
 
     /**
@@ -316,14 +354,12 @@ public final class BoardScene {
      *            list of the alla string to charge.
      */
     public static void refreshPlayerHistory(final List<String> list) {
-        System.out.println("REFRESH add" + list + " invece nella label ho " + history.getText());
-
-        history.setText("");
-        final StringBuilder h = new StringBuilder();
-        for (final String s : list) {
-            h.append(s + "\n");
-        }
-        history.setText(h.toString());
+        history.refreshHistory(list);
+        /*
+         * history.setText(""); final StringBuilder h = new StringBuilder(); for
+         * (final String s : list) { h.append(s + "\n"); }
+         * history.setText(h.toString());
+         */
     }
 
 }

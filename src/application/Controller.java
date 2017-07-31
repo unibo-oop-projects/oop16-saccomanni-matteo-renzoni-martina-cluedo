@@ -195,7 +195,7 @@ public final class Controller implements ViewObserver {
     public void endTurnClick() {
 
         try {
-            // model.getCurrentPlayer().setNotes(view.getNotes());
+            //model.getCurrentPlayer().setNotes(view.getNotes());
             model.nextTurn();
             view.drawNotification("It's " + model.getCurrentPlayer().getName().toString() + "turn.", IconType.INFO);
             playGame();
@@ -294,14 +294,13 @@ public final class Controller implements ViewObserver {
 
                 // il giocatore che mi ha mostrato la carta:
                 sol.get().getX().addHistoryEvent(
-                        "Show " + sol.get().getY().toString() + " to " + model.getCurrentPlayer().getName());
+                        "You show " + sol.get().getY().toString() + " to " + model.getCurrentPlayer().getName());
 
                 for (final PlayerInfo ps : model.getPlayers()) {
                     if (ps != model.getCurrentPlayer() && ps != sol.get().getX()) {
                         ps.addHistoryEvent("Player " + model.getCurrentPlayer().getName().toString()
                                 + "tried to guess the solution with the cards: " + s + " " + a + " " + p + " player "
                                 + sol.get().getX().getName().toString() + "showed him a card");
-
 
                     }
 
@@ -382,19 +381,17 @@ public final class Controller implements ViewObserver {
                     if (model.getAIManager().wantToAccuse()) {
                         sol = model.getAIManager().giveSolution();
                         if (model.checkSolution(sol)) {
-                            // se torna true ha vinto, sennò ha perso
+                            PlayMusic.getInstance().play("./res/sounds/win.wav", false);
                             view.drawNotification(
                                     "Il giocatore " + model.getCurrentPlayer()
                                             + " di intelligenza artificiale ha vinto il gioco con le carte: "
                                             + sol.getRoom() + ", " + sol.getCharacter() + ", " + sol.getWeapon() + ".",
                                     IconType.WINNER);
-                        }
-                        else{
-                            view.drawNotification(
-                                    "Il giocatore " + model.getCurrentPlayer()
-                                            + " di intelligenza artificiale ha provato a dare la soluzione finale con le carte: "
-                                            + sol.getRoom() + ", " + sol.getCharacter() + ", " + sol.getWeapon() + " e ha perso.",
-                                    IconType.INFO);
+                        } else {
+                            view.drawNotification("Il giocatore " + model.getCurrentPlayer()
+                                    + " di intelligenza artificiale ha provato a dare la soluzione finale con le carte: "
+                                    + sol.getRoom() + ", " + sol.getCharacter() + ", " + sol.getWeapon()
+                                    + " e ha perso.", IconType.INFO);
                         }
 
                     }
@@ -458,6 +455,7 @@ public final class Controller implements ViewObserver {
         if (model.getPlayers().size() == 1) {
             model.nextTurn();
             BoardScene.updateCurrentAvatar(model.getCurrentPlayer().getName().getImagePath());
+            PlayMusic.getInstance().play("./res/sounds/win.wav", false);
             view.drawNotification(
                     model.getCurrentPlayer().getName() + "is the winner! All the others players give up the game.",
                     IconType.WINNER);
