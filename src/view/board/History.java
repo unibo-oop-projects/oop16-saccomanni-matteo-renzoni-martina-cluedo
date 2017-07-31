@@ -7,18 +7,21 @@ import javafx.geometry.Orientation;
 import javafx.scene.control.ListView;
 import javafx.scene.layout.StackPane;
 
-
-
+/**
+ * Class to update and refresh history of the players.
+ *
+ */
 public class History extends StackPane {
-    
+
     private ListView<String> listView = new ListView<String>();
-    private final  ObservableList<String> items = FXCollections.observableArrayList();
+    private final ObservableList<String> items = FXCollections.observableArrayList();
 
-    public History(){
-
+    /**
+     * Constructor.
+     */
+    public History() {
         listView.setOrientation(Orientation.VERTICAL);
         this.getChildren().add(listView);
-
     }
 
     /**
@@ -28,7 +31,6 @@ public class History extends StackPane {
      *            string which contains the piece of history to add on screen.
      */
     public void addHistory(final String s) {
-        //in teoria funziona
         listView.getItems().add(s);
 
     }
@@ -41,26 +43,8 @@ public class History extends StackPane {
      */
 
     public void refreshHistory(final List<String> list) {
-        //settare tutta la lista all'inizio del turno.
-        //item.setAll(list);
-
-        ObservableList<String> item = FXCollections.observableArrayList(list);
-        listView = new ListView<String>(item);
-        //listView.setPrefSize(200, 250);
-        listView.setItems(item);
-
-
-        //listView.setEditable(true);
-
-        /*ObservableList<String> items = FXCollections.observableArrayList(list);
-        listView.setItems(items);*/
-
-        /*history.setText("");
-        final StringBuilder h = new StringBuilder();
-        for (final String s : list) {
-            h.append(s + "\n");
-        }
-        history.setText(h.toString());*/
+        items.setAll(list);
+        // aggiorna la storia, ma poi lascia a tutti la stessa.
     }
 
 }

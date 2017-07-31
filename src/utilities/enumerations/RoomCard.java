@@ -70,13 +70,17 @@ public enum RoomCard implements Card {
      * @return the card.
      */
     public static Card getCardFromString(final String s) {
-        //TODO DA RIMUOVERE!!!
-        final String tmp = s.substring(0, 1).toUpperCase(new Locale("en"))
-                + s.substring(1).toLowerCase(new Locale("en"));
-        System.out.println("getroom from string " + tmp);
-        for (final Card c : getRoomCards()) {
-            if (c.toString().equals(tmp)) {
-                return c;
+        // DA MODIFICARE PER FORZA
+        if (s.equals("Trophy Hall")) {
+            return TROPHYHALL;
+        } else {
+            final String tmp = s.substring(0, 1).toUpperCase(new Locale("en"))
+                    + s.substring(1).toLowerCase(new Locale("en"));
+            System.out.println("getroom from string " + tmp);
+            for (final Card c : getRoomCards()) {
+                if (c.toString().equals(tmp)) {
+                    return c;
+                }
             }
         }
         return null;

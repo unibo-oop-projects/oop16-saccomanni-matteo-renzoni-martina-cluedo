@@ -3,6 +3,7 @@ package view.drawwindow;
 import java.awt.Toolkit;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 import application.Controller;
 import application.ViewObserver;
@@ -134,7 +135,6 @@ public final class Notification {
             comboBox.getItems().add((String) l2);
         }
         comboBox.setValue("");
-        // QUALCOSA DEVE ESSERE SELEZIONATO PER FORZA.
 
         final List<ComboBox<String>> input = new ArrayList<>();
         input.add(comboBox);
@@ -183,16 +183,13 @@ public final class Notification {
             System.out.println("\ntype ? " + type);
             if (type.toLowerCase().contains("guess") || (type.toLowerCase().contains("accuse"))) {
                 String[] res = (type.split("#"));
-                System.out.println(res[1]);
                 type = res[0];
                 comboBoxRoom.setValue(RoomCard.getCardFromString(res[1]));
                 comboBoxRoom.getValue();
             }
-            // devo avere il player e settare la stanza opzionale in cui si
-            // trova, se la staanza non c'è non può fare accusa o altro.
-            // col player qua risolviamo tanti problemi.
             final ImageView ivroo = new ImageView(new Image(
                     MenuScene.class.getResourceAsStream(((RoomCard) comboBoxRoom.getValue()).getImagePath())));
+            // null pointer exception ^^
             ivroo.setPreserveRatio(true);
             ivroo.setFitHeight(100);
 
@@ -343,12 +340,10 @@ public final class Notification {
 
         ok.setOnAction(e -> {
             dialog.close();
-            System.out.println("HO PREMUTO " + type);
             switch (type.toLowerCase()) {
             case "choose":
                 RoomCard r = ((RoomCard) ((ComboBox<?>) input.get(0)).getValue());
                 Controller.getController().chooseRoom(r);
-
                 dialog.setWidth(Toolkit.getDefaultToolkit().getScreenSize().getWidth() * 0.2);
                 break;
             case "close":

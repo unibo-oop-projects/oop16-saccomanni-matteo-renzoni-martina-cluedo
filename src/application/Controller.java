@@ -113,11 +113,11 @@ public final class Controller implements ViewObserver {
     @Override
     public void guessClick() {
         if (model != null) {
-
             if (!(model.getCurrentPlayer().canSuspect())) {
                 view.drawNotification("You can't do an hypotesis now because you aren't in a room.", IconType.ERROR);
 
             } else {
+                System.out.println("HO CLICCATO GUESS, PERCHè NON FAI?sono nel controller in guessClick");
                 this.view.switchScene("GUESS#" + model.getCurrentPlayer().getRoom().get().toString()); // GUESS#Bedroom
             }
 
@@ -195,7 +195,7 @@ public final class Controller implements ViewObserver {
     public void endTurnClick() {
 
         try {
-            //model.getCurrentPlayer().setNotes(view.getNotes());
+            // model.getCurrentPlayer().setNotes(view.getNotes());
             model.nextTurn();
             view.drawNotification("It's " + model.getCurrentPlayer().getName().toString() + "turn.", IconType.INFO);
             playGame();
@@ -269,27 +269,24 @@ public final class Controller implements ViewObserver {
      *            figure the Character on which you want to investigate.
      */
     public void guess(final RoomCard s, final WeaponCard a, final CharacterCard p) {
-
         String str = "";
         try {
-
             final Optional<Pair<PlayerInfo, Card>> sol = model.disproveSuspect(new SolutionImpl(p, a, s));
             for (final PlayerInfo player : model.getPlayers()) {
-
                 if (player.getName().toString().equals(p.toString())) {
                     view.updatePlayerPosition(player.getName().toString(), player.getPosition());
                 }
             }
             if (sol.isPresent()) {
-
+                System.out.println("A VOLTE NON SI SA XK NON CONFUTA LA TESI E CRASHA");
+                // CON TROPHY HALL CRASHA PERCHè NON GLI METTE LA MAIUSCOLA A
+                // HALL.
                 str = "Hypothesis : descovered card --> " + sol.get().getY() + " belonging to "
-                        + sol.get().getX().getName().toString();
+                        + sol.get().getX().getName();
                 view.drawNotification(str, IconType.INFO);
 
                 final PlayerInfo player = model.getCurrentPlayer();
-                // aggiorno anche la storia perchè ho appena fatto una guess
                 player.addHistoryEvent(str);
-
                 view.updateHistoryCurrentPlayer(str);
 
                 // il giocatore che mi ha mostrato la carta:
@@ -305,12 +302,9 @@ public final class Controller implements ViewObserver {
                     }
 
                 }
-                // la storia va aggiornata da tutti durante tutti i turni.
-                // TUTTO.
-                // l'IA aggiorna "da sola" anche mentre giocano gli altri.
-            } else {
 
-                // non si è ottenuta alcuna carta
+            } else {
+                System.out.println("nessuno aveva carte da mostrati");
                 view.drawNotification("No one had cards to show you!", IconType.INFO);
                 str = "Hypothesis: No one had cards to show to " + model.getCurrentPlayer().getName().toString()
                         + " he did an hypothesis with the cards: " + s + " " + a + " " + p;
@@ -318,21 +312,18 @@ public final class Controller implements ViewObserver {
                 for (final PlayerInfo player : model.getPlayers()) {
                     player.addHistoryEvent(str);
 
-                    // la storia va aggiornata da tutti durante tutti i
-                    // turni.
-                    // TUTTO.
-                    // l'IA aggiorna "da sola" anche mentre giocano gli
-                    // altri.
-
                 }
-                // collect clue!!!
+                // AI
+                model.getAIManager().collectClue(model.getCurrentPlayer(), new SolutionImpl(p, a, s), null);
                 view.updateHistoryCurrentPlayer(str);
 
             }
         } catch (IllegalStateException e) {
+            System.out.println("le eccezioni non le lancia1)");
             view.drawNotification("You can't accuse the crime in a room different of the one you are in!",
                     IconType.ERROR);
         } catch (Exception e) {
+            System.out.println("le eccezioni non le lancia2");
             view.drawNotification("You can't guess now!", IconType.ERROR);
         }
 
@@ -355,7 +346,6 @@ public final class Controller implements ViewObserver {
             pAttual = model.getCurrentPlayer();
             view.updateNextPlayerView(pAttual);
             dado = model.rollDices();
-            // Set<RoomCard> stanze = model.getReachableRooms(dado);
             view.drawNotification("Dice result: " + dado, IconType.YES);
 
             final Set<RoomCard> stanze = model.getReachableRooms(dado);

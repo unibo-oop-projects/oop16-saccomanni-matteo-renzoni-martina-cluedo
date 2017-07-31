@@ -8,7 +8,6 @@ import application.ViewObserver;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.geometry.Side;
-import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
@@ -23,13 +22,10 @@ import javafx.scene.layout.BackgroundSize;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
-import javafx.scene.layout.Pane;
 import javafx.scene.layout.RowConstraints;
-import javafx.scene.layout.StackPane;
 import model.board.Position;
 import model.cards.Card;
 import model.player.PlayerInfo;
-import utilities.Pair;
 import utilities.enumerations.RoomCard;
 
 /**
@@ -38,7 +34,6 @@ import utilities.enumerations.RoomCard;
  */
 public final class BoardScene {
     private static final String BOARD = "images/board.png";
-    // private static final String PAWN = "images/ColonelMustardPawn.png";
     private static final String BACKGROUND = "icons/background.png";
 
     /**
@@ -197,7 +192,6 @@ public final class BoardScene {
         rightPane.add(giveup, 0, NUM4);
         rightPane.add(quit, 0, NUM5);
         rightPane.add(showCards, 0, NUM6);
-        
 
         final ComboBox<Card> comboBoxRoom = new ComboBox<>();
 
@@ -215,7 +209,6 @@ public final class BoardScene {
         final RowConstraints r3 = new RowConstraints();
         r1.setPercentHeight(NUM10);
         leftPane.getRowConstraints().addAll(r1, r2, r3);
-
 
         leftPane.setVgap(10);
         leftPane.setPadding(new Insets(10, 10, 10, 10));
@@ -247,6 +240,7 @@ public final class BoardScene {
         leftPane.setMinHeight(SCREEN_H);
 
         guess.setOnAction(e -> {
+            System.out.println("HO CLICCATO GUESS, PERCHè NON FAI? Board Scene");
             observer.guessClick();
         });
         accuse.setOnAction(e -> {

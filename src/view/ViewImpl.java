@@ -115,7 +115,7 @@ public class ViewImpl extends Application implements View {
 
         default:
             if (newScene.contains("GUESS") || newScene.contains("ACCUSE")) {
-
+                Notification.drawDialogType(newScene);
             }
 
             break;
@@ -179,11 +179,8 @@ public class ViewImpl extends Application implements View {
     @Override
     public void updateNextPlayerView(final PlayerInfo pAttual) {
         BoardScene.updateCurrentAvatar(pAttual.getName().getImagePath());
-
         BoardScene.refreshPlayerHistory(pAttual.getHistory());
-
-        //BoardScene.updateNote(pAttual.getNotes());
-
+        BoardScene.updateNote(pAttual.getClues());
     }
 
     @Override
