@@ -127,13 +127,18 @@ public class HumanPlayer implements Player {
     }
 
     @Override
+    public void setClues(final Map<Card, Boolean> clues) {
+        clues.forEach((k, v) -> this.clues.put(k, v));
+
+    }
+
+    @Override
     public String getNotes() {
         return this.notes;
     }
 
     @Override
-    public void setNotes(final Map<Card, Boolean> hints, final String notes) {
-        hints.forEach((k, v) -> this.clues.put(k, v));
+    public void setNotes(final String notes) {
         this.notes = notes;
     }
 

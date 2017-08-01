@@ -74,7 +74,6 @@ public class ViewImpl extends Application implements View {
 
     @Override
     public void start(final Stage arg0) {
-
         ViewImpl.setPrimaryStage(arg0);
         final Scene scene = new Scene(MenuScene.createPane());
         getPrimaryStage().setHeight(SCREEN_H);
@@ -94,15 +93,11 @@ public class ViewImpl extends Application implements View {
     @Override
     public void switchScene(final String newScene) {
         Parent scene = null;
-        System.out.println("switchscene dove sei " + newScene);
         switch (newScene) {
         case "MENUSCENE":
-            System.out.println("switchscene dove sei " + newScene);
             try {
                 scene = MenuScene.createPane();
-                System.out.println("scene = MenuScene.createPane();");
                 getPrimaryStage().getScene().setRoot(scene);
-                System.out.println(" getPrimaryStage().getScene().setRoot(scene);");
             } catch (Exception e) {
                 e.printStackTrace();
             }
@@ -112,14 +107,12 @@ public class ViewImpl extends Application implements View {
             scene = SetUpGameScene.createPane();
             getPrimaryStage().getScene().setRoot(scene);
             break;
-
         default:
             if (newScene.contains("GUESS") || newScene.contains("ACCUSE")) {
                 Notification.drawDialogType(newScene);
             }
 
             break;
-
         }
     }
 
@@ -147,24 +140,19 @@ public class ViewImpl extends Application implements View {
 
     @Override
     public void updatePlayerPosition(final String p, final Position pos) {
-
         if (playersImage.containsKey(p)) {
 
             BoardScene.updatePlayerPos(playersImage.get(p), pos);
-
         }
-
     }
 
     @Override
     public void removePawnPlayer(final String p) {
 
         if (playersImage.containsKey(p)) {
-
             BoardScene.removePlayerPos(playersImage.get(p));
             playersImage.remove(p);
         }
-
     }
 
     @Override
@@ -188,5 +176,4 @@ public class ViewImpl extends Application implements View {
     public void updateHistoryCurrentPlayer(final String a) {
         BoardScene.updatePlayerHistory(a);
     }
-
 }

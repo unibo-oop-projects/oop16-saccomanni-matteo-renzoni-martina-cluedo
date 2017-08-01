@@ -169,6 +169,10 @@ public final class Controller implements ViewObserver {
 
     @Override
     public void saveClick() {
+        if (this.model.getCurrentPlayer().getType().equals(PlayerType.HUMAN)) {
+            this.model.getCurrentPlayer().setClues(Notes.getNotes());
+            this.model.getCurrentPlayer().setNotes(BoardScene.getTextArea());
+        }
         this.model.saveGame();
         String nameFile = "Cluedo_" + Instant.now();
         nameFile = nameFile.trim();
@@ -189,7 +193,10 @@ public final class Controller implements ViewObserver {
     @Override
     public void endTurnClick() {
         try {
-            model.getCurrentPlayer().setNotes(Notes.getNotes(), BoardScene.getTextArea());
+            if (this.model.getCurrentPlayer().getType().equals(PlayerType.HUMAN)) {
+                this.model.getCurrentPlayer().setClues(Notes.getNotes());
+                this.model.getCurrentPlayer().setNotes(BoardScene.getTextArea());
+            }
             model.nextTurn();
             view.drawNotification("It's " + model.getCurrentPlayer().getName() + " turn.", IconType.INFO);
             playGame();
@@ -272,7 +279,6 @@ public final class Controller implements ViewObserver {
                 }
             }
             if (sol.isPresent()) {
-                System.out.println("A VOLTE NON SI SA XK NON CONFUTA LA TESI E CRASHA");
                 str = "Hypothesis : descovered card --> " + sol.get().getY() + " belonging to "
                         + sol.get().getX().getName();
                 view.drawNotification(str, IconType.INFO);
@@ -293,7 +299,6 @@ public final class Controller implements ViewObserver {
                     }
                 }
             } else {
-                System.out.println("nessuno aveva carte da mostrati");
                 view.drawNotification("No one had cards to show you!", IconType.INFO);
                 str = "Hypothesis: No one had cards to show to " + model.getCurrentPlayer().getName()
                         + " he did an hypothesis with the cards: " + s + " " + a + " " + p;
@@ -304,11 +309,9 @@ public final class Controller implements ViewObserver {
                 view.updateHistoryCurrentPlayer(str);
             }
         } catch (IllegalStateException e) {
-            System.out.println("le eccezioni non le lancia1)");
             view.drawNotification("You can't accuse the crime in a room different of the one you are in!",
                     IconType.ERROR);
         } catch (Exception e) {
-            System.out.println("le eccezioni non le lancia2");
             view.drawNotification("You can't guess now!", IconType.ERROR);
         }
     }
@@ -354,7 +357,7 @@ public final class Controller implements ViewObserver {
                     if (model.getAIManager().wantToAccuse()) {
                         sol = model.getAIManager().giveSolution();
                         if (model.checkSolution(sol)) {
-                            PlayMusic.getInstance().play("./res/sounds/win.wav", false);
+                            PlayMusic.getInstance().play("/sounds/win.wav", false);
                             view.drawNotification(strAI + " win the game with the cards: " + sol.getRoom() + ", "
                                     + sol.getCharacter() + ", " + sol.getWeapon() + ".", IconType.WINNER);
                             gameFinished();
@@ -424,7 +427,7 @@ public final class Controller implements ViewObserver {
         if (model.getPlayers().size() == 1) {
             model.nextTurn();
             BoardScene.updateCurrentAvatar(model.getCurrentPlayer().getName().getImagePath());
-            PlayMusic.getInstance().play("./res/sounds/win.wav", false);
+            PlayMusic.getInstance().play("/sounds/win.wav", false);
             view.drawNotification(
                     model.getCurrentPlayer().getName() + "is the winner! All the others players give up the game.",
                     IconType.WINNER);

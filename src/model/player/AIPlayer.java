@@ -275,7 +275,7 @@ public class AIPlayer extends HumanPlayer {
                 }
             }
         });
-        this.setNotes(hints, "");
+        this.setClues(hints);
     }
 
     @Override

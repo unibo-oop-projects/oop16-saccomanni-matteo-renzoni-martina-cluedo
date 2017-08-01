@@ -174,25 +174,19 @@ public final class SetUpGameScene {
         panelCenter.add(back, 2, 3);
 
         confirm.setOnAction(e -> {
-                final Map<CharacterCard, PlayerType> l = new HashMap<>();
-                for (final CharacterCard chiave : selections.keySet()) {
-                    final Pair<ComboBox<String>, ComboBox<String>> scelteUtente = selections.get(chiave);
-                    if (scelteUtente.getX().getValue().equals("YES")) {
-                        l.put(chiave,
-                                scelteUtente.getY().getValue().equals("HUMAN") ? PlayerType.HUMAN : PlayerType.AI);
-                    }
+            final Map<CharacterCard, PlayerType> l = new HashMap<>();
+            for (final CharacterCard chiave : selections.keySet()) {
+                final Pair<ComboBox<String>, ComboBox<String>> scelteUtente = selections.get(chiave);
+                if (scelteUtente.getX().getValue().equals("YES")) {
+                    l.put(chiave, scelteUtente.getY().getValue().equals("HUMAN") ? PlayerType.HUMAN : PlayerType.AI);
                 }
-                observer.setupNewGameClick(l);
+            }
+            observer.setupNewGameClick(l);
         });
 
         back.setOnAction(e -> {
-                observer.backToMenu();
+            observer.backToMenu();
         });
-
-        for (final CharacterCard pers : CharacterCard.getCharacterCards()) {
-            System.out.println(" \n " + pers.toString() + " " + selections.get(pers).getX().getValue() + " "
-                    + selections.get(pers).getY().getValue());
-        }
 
         panelCenter.setBackground(new Background(new BackgroundImage(new Image(BACKGROUND), BackgroundRepeat.REPEAT,
                 BackgroundRepeat.REPEAT, pos, size)));

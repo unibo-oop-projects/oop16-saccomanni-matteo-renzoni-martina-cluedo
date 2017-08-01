@@ -183,7 +183,6 @@ public final class Notification {
                 comboBoxRoom.setValue(RoomCard.BILLIARDS);
                 comboBoxRoom.getValue();
             }
-            System.out.println("\ntype ? " + typeCopy);
             if (typeCopy.toLowerCase(new Locale("en")).contains("guess")
                     || (typeCopy.toLowerCase(new Locale("en")).contains("accuse"))) {
                 final String[] res = (typeCopy.split("#"));
@@ -351,9 +350,6 @@ public final class Notification {
                 break;
             case "save":
                 Controller.getController().saveClick();
-                System.out.println("EHYYYY");
-                // non finisce saveClick perchè non torna qua a lanciare menù
-                // scene
                 Controller.getController().backToMenu();
                 drawNotification(ViewImpl.getPrimaryStage(), "File saved.", IconType.INFO);
                 break;
@@ -393,7 +389,7 @@ public final class Notification {
         dialog.setResizable(false);
         dialog.setScene(scene);
         dialog.initModality(Modality.APPLICATION_MODAL);
-        dialog.showAndWait();
+        dialog.show();
     }
 
     /**

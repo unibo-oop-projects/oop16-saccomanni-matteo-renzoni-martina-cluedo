@@ -69,6 +69,14 @@ public interface PlayerInfo extends Serializable {
     Map<Card, Boolean> getClues();
 
     /**
+     * Updates player collected clues.
+     * 
+     * @param clues
+     *            the clues collected by the player
+     */
+    void setClues(Map<Card, Boolean> clues);
+
+    /**
      * Returns the player notes.
      * 
      * @return the player notes.
@@ -76,14 +84,12 @@ public interface PlayerInfo extends Serializable {
     String getNotes();
 
     /**
-     * Updates player annotations.
+     * Update player notes.
      * 
-     * @param hints
-     *            the map containing the clues about the cards
      * @param notes
-     *            the player notes
+     *            the notes of the player
      */
-    void setNotes(Map<Card, Boolean> hints, String notes);
+    void setNotes(String notes);
 
     /**
      * Returns the event history of the player.
