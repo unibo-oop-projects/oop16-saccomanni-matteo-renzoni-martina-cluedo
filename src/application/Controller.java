@@ -35,6 +35,7 @@ import utilities.enumerations.WeaponCard;
 import view.View;
 import view.ViewImpl;
 import view.board.BoardScene;
+import view.board.Notes;
 import view.drawwindow.Notification;
 
 /**
@@ -195,12 +196,13 @@ public final class Controller implements ViewObserver {
     public void endTurnClick() {
 
         try {
-            // model.getCurrentPlayer().setNotes(view.getNotes());
+            model.getCurrentPlayer().setNotes(Notes.getNotes(), BoardScene.getTextArea());
             model.nextTurn();
-            view.drawNotification("It's " + model.getCurrentPlayer().getName().toString() + "turn.", IconType.INFO);
+            view.drawNotification("It's " + model.getCurrentPlayer().getName().toString() + " turn.", IconType.INFO);
             playGame();
         } catch (Exception e) {
-            view.drawNotification("Players are over " + model.getCurrentPlayer() + "it's the winner!", IconType.WINNER);
+            view.drawNotification("Players are over " + model.getCurrentPlayer() + " it's the winner!",
+                    IconType.WINNER);
             view.switchScene("MENUSCENE");
         }
     }
@@ -279,8 +281,6 @@ public final class Controller implements ViewObserver {
             }
             if (sol.isPresent()) {
                 System.out.println("A VOLTE NON SI SA XK NON CONFUTA LA TESI E CRASHA");
-                // CON TROPHY HALL CRASHA PERCHè NON GLI METTE LA MAIUSCOLA A
-                // HALL.
                 str = "Hypothesis : descovered card --> " + sol.get().getY() + " belonging to "
                         + sol.get().getX().getName();
                 view.drawNotification(str, IconType.INFO);
@@ -295,6 +295,8 @@ public final class Controller implements ViewObserver {
 
                 for (final PlayerInfo ps : model.getPlayers()) {
                     if (ps != model.getCurrentPlayer() && ps != sol.get().getX()) {
+                        System.out.println(
+                                "SE NON ME LO STAMPI 15 VOLTE TI FUCILO e porco dio giustamente lo stampa 4 volte.");
                         ps.addHistoryEvent("Player " + model.getCurrentPlayer().getName().toString()
                                 + "tried to guess the solution with the cards: " + s + " " + a + " " + p + " player "
                                 + sol.get().getX().getName().toString() + "showed him a card");
@@ -355,33 +357,30 @@ public final class Controller implements ViewObserver {
                 Solution sol = null;
                 if (model.getCurrentPlayer().canSuspect()) {
                     sol = model.getAIManager().generateSuspect();
-                    Optional<Pair<PlayerInfo, Card>> card = model.disproveSuspect(sol);
+                    final Optional<Pair<PlayerInfo, Card>> card = model.disproveSuspect(sol);
+                    String strAI = "The AI player: " + model.getCurrentPlayer();
                     if (card.isPresent()) {
-                        view.drawNotification("Il giocatore " + model.getCurrentPlayer()
-                                + " di intelligenza artificiale ha fatto un ipotesi con le carte: " + sol.getRoom()
-                                + ", " + sol.getCharacter() + ", " + sol.getWeapon() + "il giocatore"
-                                + card.get().getX().getName().toString() + "gli ha mostrato una carta", IconType.INFO);
+                        view.drawNotification(strAI + " have done an hipotesy with the cards: " + sol.getRoom() + ", "
+                                + sol.getCharacter() + ", " + sol.getWeapon() + ", "
+                                + card.get().getX().getName().toString() + " show him a card.", IconType.INFO);
                     } else {
-                        view.drawNotification("Il giocatore " + model.getCurrentPlayer()
-                                + " di intelligenza artificiale ha fatto un ipotesi con le carte: " + sol.getRoom()
-                                + ", " + sol.getCharacter() + ", " + sol.getWeapon()
-                                + "nessuno ha avuto carte da mostrargli.", IconType.INFO);
+                        view.drawNotification(
+                                strAI + " have done an hipotesy with the cards: " + sol.getRoom() + ", "
+                                        + sol.getCharacter() + ", " + sol.getWeapon() + " no one ad cards to show him.",
+                                IconType.INFO);
                     }
                     model.getAIManager().collectClue(model.getCurrentPlayer(), sol, card);
                     if (model.getAIManager().wantToAccuse()) {
                         sol = model.getAIManager().giveSolution();
                         if (model.checkSolution(sol)) {
                             PlayMusic.getInstance().play("./res/sounds/win.wav", false);
-                            view.drawNotification(
-                                    "Il giocatore " + model.getCurrentPlayer()
-                                            + " di intelligenza artificiale ha vinto il gioco con le carte: "
-                                            + sol.getRoom() + ", " + sol.getCharacter() + ", " + sol.getWeapon() + ".",
-                                    IconType.WINNER);
+                            view.drawNotification(strAI + " win the game with the cards: " + sol.getRoom() + ", "
+                                    + sol.getCharacter() + ", " + sol.getWeapon() + ".", IconType.WINNER);
                         } else {
-                            view.drawNotification("Il giocatore " + model.getCurrentPlayer()
-                                    + " di intelligenza artificiale ha provato a dare la soluzione finale con le carte: "
-                                    + sol.getRoom() + ", " + sol.getCharacter() + ", " + sol.getWeapon()
-                                    + " e ha perso.", IconType.INFO);
+                            view.drawNotification(
+                                    strAI + " tried the final accuse with the cards: " + sol.getRoom() + ", "
+                                            + sol.getCharacter() + ", " + sol.getWeapon() + " and lose the game.",
+                                    IconType.INFO);
                         }
 
                     }

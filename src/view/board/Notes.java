@@ -21,9 +21,7 @@ public class Notes extends GridPane {
      * the scene.
      */
     public static final int NUM50 = 50;
-
-
-    private final Map<Card, CheckBox> selections;
+    private static Map<Card, CheckBox> selections = new HashMap<Card, CheckBox>();
 
     /**
      * dugshfsnx.
@@ -36,7 +34,6 @@ public class Notes extends GridPane {
         c2.setPercentWidth(NUM50);
 
         this.getColumnConstraints().addAll(c1, c2);
-        selections = new HashMap<Card, CheckBox>();
 
         Label label;
         int i = 0;
@@ -57,10 +54,12 @@ public class Notes extends GridPane {
         }
 
     }
+
     /**
      * Set notes when a player in the turn before writed something.
+     * 
      * @param n
-     *          notes aved before.
+     *            notes aved before.
      */
     public void setNotes(final Map<Card, Boolean> n) {
 
@@ -73,11 +72,13 @@ public class Notes extends GridPane {
         }
 
     }
+
     /**
      * Get notes from the view.
+     * 
      * @return the new map with data.
      */
-    public Map<Card, Boolean> getNotes() {
+    public static Map<Card, Boolean> getNotes() {
         final Map<Card, Boolean> newMap = new HashMap<>();
         for (final Card c : selections.keySet()) {
             newMap.put(c, selections.get(c).isSelected());

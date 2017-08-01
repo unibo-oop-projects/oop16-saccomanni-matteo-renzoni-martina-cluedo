@@ -181,6 +181,7 @@ public class ViewImpl extends Application implements View {
         BoardScene.updateCurrentAvatar(pAttual.getName().getImagePath());
         BoardScene.refreshPlayerHistory(pAttual.getHistory());
         BoardScene.updateNote(pAttual.getClues());
+        BoardScene.refreshTextArea(pAttual.getNotes());
     }
 
     @Override
