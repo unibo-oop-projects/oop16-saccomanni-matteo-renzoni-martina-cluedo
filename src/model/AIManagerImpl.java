@@ -63,7 +63,7 @@ public final class AIManagerImpl implements AIManager {
             } else { // there is a response
                 final List<PlayerInfo> players = this.game.getPlayers();
                 final int numPlayers = players.size();
-                final int startPos = players.indexOf(asker);
+                final int startPos = (players.indexOf(asker) + 1) % numPlayers;
                 final int destinationPos = players.indexOf(response.get().getX());
                 // who didn't respond didn't have any of the required cards
                 for (int i = startPos; i < destinationPos; i = (i + 1) % numPlayers) {
@@ -86,11 +86,15 @@ public final class AIManagerImpl implements AIManager {
         checkState();
         final AIPlayer aiPlayer = (AIPlayer) this.game.getCurrentPlayer();
         aiPlayer.updateClueData();
-        final Set<Card> reachableRooms = new HashSet<>();
-        this.game.getReachableRooms(steps).forEach(r -> reachableRooms.add((Card) RoomCard.valueOf(r.name())));
-        final Set<Card> safeRooms = aiPlayer.getSafeCards(CardType.ROOM);
-        final Set<Card> uknownRooms = aiPlayer.getUnknownCards(CardType.ROOM);
-        Set<Card> remainingRooms;
+        if (aiPlayer.hasSolution()) {
+            return (RoomCard) aiPlayer.getSolution().get(CardType.ROOM);
+        }
+        final Set<RoomCard> safeRooms = new HashSet<>();
+        final Set<RoomCard> uknownRooms = new HashSet<>();
+        final Set<RoomCard> reachableRooms = this.game.getReachableRooms(steps);
+        Set<RoomCard> remainingRooms;
+        aiPlayer.getSafeCards(CardType.ROOM).forEach(card -> safeRooms.add((RoomCard) card));
+        aiPlayer.getUnknownCards(CardType.ROOM).forEach(card -> uknownRooms.add((RoomCard) card));
         if (aiPlayer.getSolution().containsKey(CardType.ROOM)) {
             if (reachableRooms.isEmpty()) {
                 return (RoomCard) safeRooms.toArray()[this.rand.nextInt(safeRooms.size())];
@@ -119,19 +123,18 @@ public final class AIManagerImpl implements AIManager {
         WeaponCard weapon;
         final RoomCard room = aiPlayer.getRoom().get();
         final Set<Card> safeCharacters = aiPlayer.getSafeCards(CardType.CHARACTER);
-        final Set<Card> uknownCharacters = aiPlayer.getSafeCards(CardType.CHARACTER);
+        final Set<Card> uknownCharacters = aiPlayer.getUnknownCards(CardType.CHARACTER);
         final Set<Card> safeWeapons = aiPlayer.getSafeCards(CardType.WEAPON);
-        final Set<Card> uknownWeapons = aiPlayer.getSafeCards(CardType.WEAPON);
-        if (!aiPlayer.getSolution().containsKey(CardType.ROOM)
-                && aiPlayer.getUnknownCards(CardType.ROOM).contains(room)) {
-            character = (CharacterCard) safeCharacters.toArray()[this.rand.nextInt(safeCharacters.size())];
-            weapon = (WeaponCard) safeWeapons.toArray()[this.rand.nextInt(safeWeapons.size())];
-        } else if (!aiPlayer.getSolution().containsKey(CardType.CHARACTER)) {
+        final Set<Card> uknownWeapons = aiPlayer.getUnknownCards(CardType.WEAPON);
+        if (!aiPlayer.getSolution().containsKey(CardType.CHARACTER) && !uknownCharacters.isEmpty()) {
             character = (CharacterCard) uknownCharacters.toArray()[this.rand.nextInt(uknownCharacters.size())];
-            weapon = (WeaponCard) safeWeapons.toArray()[this.rand.nextInt(safeWeapons.size())];
         } else {
             character = (CharacterCard) safeCharacters.toArray()[this.rand.nextInt(safeCharacters.size())];
+        }
+        if (!aiPlayer.getSolution().containsKey(CardType.WEAPON) && !uknownWeapons.isEmpty()) {
             weapon = (WeaponCard) uknownWeapons.toArray()[this.rand.nextInt(uknownWeapons.size())];
+        } else {
+            weapon = (WeaponCard) safeWeapons.toArray()[this.rand.nextInt(safeWeapons.size())];
         }
         return new SolutionImpl(character, weapon, room);
     }
@@ -139,7 +142,9 @@ public final class AIManagerImpl implements AIManager {
     @Override
     public boolean wantToAccuse() {
         checkState();
-        return ((AIPlayer) this.game.getCurrentPlayer()).hasSolution();
+        final AIPlayer aiPlayer = (AIPlayer) this.game.getCurrentPlayer();
+        Preconditions.checkState(aiPlayer.getRoom().isPresent());
+        return aiPlayer.hasSolution() && aiPlayer.getSolution().get(CardType.ROOM).equals(aiPlayer.getRoom().get());
     }
 
     @Override

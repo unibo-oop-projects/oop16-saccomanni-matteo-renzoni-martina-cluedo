@@ -3,6 +3,7 @@ package view.drawwindow;
 import java.awt.Toolkit;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 import application.Controller;
 import application.ViewObserver;
@@ -46,24 +47,26 @@ public final class Notification {
      * Magic number for the dimension of the stage of the dialog box (width
      * dim).
      */
-    public static final int NUM500 = 500;
+    private static final int NUM500 = 500;
     /**
      * Magic number for the dimension of the stage of the dialog box (height
      * dim).
      */
-    public static final int NUM200 = 200;
+    private static final int NUM200 = 200;
     /**
      * Magic number for the dimension of the image.
      */
-    public static final int NUM33 = 33;
+    private static final int NUM33 = 33;
     /**
      * Magic number for the dimension of the image.
      */
-    public static final int NUM40 = 40;
+    private static final int NUM40 = 40;
     /**
      * Magic number for the dimension of the image.
      */
-    public static final int NUM60 = 60;
+    private static final int NUM60 = 60;
+
+    private static final double PERCENT20 = 0.2;
 
     /**
      * Constructor.
@@ -149,9 +152,10 @@ public final class Notification {
      * @param type
      *            type of the dialog box.
      */
-    public static void drawDialogType(String type) {
-        if (type.equals("close")) {
-            drawDialog(type, new Pane(), new ArrayList<Object>());
+    public static void drawDialogType(final String type) {
+        String typeCopy = type;
+        if (typeCopy.equals("close")) {
+            drawDialog(typeCopy, new Pane(), new ArrayList<Object>());
         } else {
 
             final GridPane pane = new GridPane();
@@ -170,7 +174,7 @@ public final class Notification {
             r2.setPercentHeight(NUM60);
             pane.getRowConstraints().addAll(r1, r2);
             final ComboBox<Card> comboBoxRoom = new ComboBox<>();
-            if (type.equals("choose")) {
+            if (typeCopy.equals("choose")) {
                 // final ComboBox<Card> comboBoxRoom = new ComboBox<>();
 
                 for (final RoomCard room : RoomCard.getRoomCards()) {
@@ -180,11 +184,12 @@ public final class Notification {
                 comboBoxRoom.setValue(RoomCard.BILLIARDS);
                 comboBoxRoom.getValue();
             }
-            System.out.println("\ntype ? " + type);
-            if (type.toLowerCase().contains("guess") || (type.toLowerCase().contains("accuse"))) {
-                String[] res = (type.split("#"));
+            System.out.println("\ntype ? " + typeCopy);
+            if (typeCopy.toLowerCase(new Locale("en")).contains("guess")
+                    || (typeCopy.toLowerCase(new Locale("en")).contains("accuse"))) {
+                final String[] res = (typeCopy.split("#"));
                 System.out.println(res[1]);
-                type = res[0];
+                typeCopy = res[0];
                 comboBoxRoom.setValue(RoomCard.getCardFromString(res[1]));
                 comboBoxRoom.getValue();
             }
@@ -207,7 +212,7 @@ public final class Notification {
 
             input.add(comboBoxRoom);
 
-            if (!type.equals("choose")) {
+            if (!typeCopy.equals("choose")) {
                 final ComboBox<Card> comboBoxChar = new ComboBox<>();
                 final ComboBox<Card> comboBoxWea = new ComboBox<>();
 
@@ -259,7 +264,7 @@ public final class Notification {
             pane.add(comboBoxRoom, 2, 0);
             pane.add(ivroo, 2, 1);
 
-            drawDialog(type, pane, input);
+            drawDialog(typeCopy, pane, input);
         }
     }
 
@@ -284,7 +289,7 @@ public final class Notification {
         pane.setAlignment(Pos.CENTER);
         pane.setMinSize(NUM500, NUM200);
         String title = "";
-        switch (type.toLowerCase()) {
+        switch (type.toLowerCase(new Locale("en"))) {
         case "showCards":
             title = "showCards tue";
             break;
@@ -344,12 +349,12 @@ public final class Notification {
         ok.setOnAction(e -> {
             dialog.close();
             System.out.println("HO PREMUTO " + type);
-            switch (type.toLowerCase()) {
+            switch (type.toLowerCase(new Locale("en"))) {
             case "choose":
-                RoomCard r = ((RoomCard) ((ComboBox<?>) input.get(0)).getValue());
+                final RoomCard r = ((RoomCard) ((ComboBox<?>) input.get(0)).getValue());
                 Controller.getController().chooseRoom(r);
 
-                dialog.setWidth(Toolkit.getDefaultToolkit().getScreenSize().getWidth() * 0.2);
+                dialog.setWidth(Toolkit.getDefaultToolkit().getScreenSize().getWidth() * PERCENT20);
                 break;
             case "close":
                 System.exit(0);

@@ -85,6 +85,7 @@ public final class GameInit {
         // Player initialization
         final List<Player> gamePlayers = new ArrayList<>();
         final List<Card> allCards = Card.getAllCards();
+        allCards.removeAll(gameSolution.getCards());
         Collections.shuffle(allCards);
         final int cardsPerPlayer = allCards.size() / players.size();
         final int commonCardsNum = allCards.size() % players.size();

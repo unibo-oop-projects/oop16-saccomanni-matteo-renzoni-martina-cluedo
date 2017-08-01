@@ -99,7 +99,6 @@ public class HumanPlayer implements Player {
         this.occupiedCell.setFree();
         this.occupiedCell = destinationCell;
         this.occupiedCell.setOccupied();
-        this.alreadySuspected = false;
     }
 
     @Override
@@ -118,8 +117,8 @@ public class HumanPlayer implements Player {
     }
 
     @Override
-    public void suspect() {
-        this.alreadySuspected = true;
+    public void haveSuspected(final boolean alreadySuspected) {
+        this.alreadySuspected = alreadySuspected;
     }
 
     @Override

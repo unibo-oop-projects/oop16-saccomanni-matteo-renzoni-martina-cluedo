@@ -12,7 +12,6 @@ import java.util.stream.Collectors;
 import com.google.common.collect.ArrayListMultimap;
 import com.google.common.collect.ArrayTable;
 import com.google.common.collect.HashMultimap;
-import com.google.common.collect.Iterables;
 import com.google.common.collect.ListMultimap;
 import com.google.common.collect.Sets;
 
@@ -94,16 +93,19 @@ public class AIPlayer extends HumanPlayer {
      *            the player that owns the card
      */
     public final void playerHasCard(final Card card, final CharacterCard player) {
-        this.decks.row(card).forEach((p, v) -> {
-            if (p.equals(player) && v.equals(HoldingStatus.HASNOT)) {
+        for (final Map.Entry<CharacterCard, HoldingStatus> entry : this.decks.row(card).entrySet()) {
+            if (entry.getKey().equals(player) && entry.getValue().equals(HoldingStatus.HASNOT)) {
                 throw new IllegalStateException("The player was previously marked to not have this card!");
-            } else if (p.equals(player)) {
+            } else if (entry.getKey().equals(player)) {
                 this.decks.put(card, player, HoldingStatus.HAS);
-                this.unknownClues.get(p).removeIf(set -> set.contains(card));
+                final Set<Set<Card>> setsToKeep = this.unknownClues.get(entry.getKey()).stream()
+                        .filter(set -> !set.contains(card)).collect(Collectors.toSet());
+                this.unknownClues.get(entry.getKey()).clear();
+                this.unknownClues.get(entry.getKey()).addAll(setsToKeep);
             } else {
-                playerNoCard(card, p);
+                playerNoCard(card, entry.getKey());
             }
-        });
+        }
     }
 
     /**
@@ -118,13 +120,13 @@ public class AIPlayer extends HumanPlayer {
     public final void playerNoCard(final Card card, final CharacterCard player) {
         if (this.decks.get(card, player).equals(HoldingStatus.MAYBE)) {
             this.decks.put(card, player, HoldingStatus.HASNOT);
-            this.unknownClues.get(player).forEach(set -> {
+            for (final Set<Card> set : this.unknownClues.get(player)) {
                 set.remove(card);
                 if (set.isEmpty()) {
                     throw new IllegalStateException("It's impossibile that this set becomes empty!");
                 }
-            });
-        } else if (this.decks.get(card, player).equals(HoldingStatus.HAS)) {
+            }
+        } else if (!this.commonCards.contains(card) && this.decks.get(card, player).equals(HoldingStatus.HAS)) {
             throw new IllegalStateException("The player was previously marked to have this card!");
         }
     }
@@ -140,14 +142,16 @@ public class AIPlayer extends HumanPlayer {
      */
     public void addUnknownClue(final Player player, final Solution suspect) {
         final Set<Card> cards = new HashSet<>();
-        suspect.getCards().forEach(c -> {
+        for (final Card c : suspect.getCards()) {
             if (this.decks.get(c, player.getName()).equals(HoldingStatus.MAYBE)) {
                 cards.add(c);
             } else if (this.decks.get(c, player.getName()).equals(HoldingStatus.HAS)) {
                 return;
             }
-        });
-        this.unknownClues.put(player.getName(), cards);
+        }
+        if (!cards.isEmpty()) {
+            this.unknownClues.put(player.getName(), cards);
+        }
     }
 
     /**
@@ -193,9 +197,11 @@ public class AIPlayer extends HumanPlayer {
      * @return a set of cards of a certain type whose holder is unknown yet
      */
     public Set<Card> getUnknownCards(final CardType type) {
-        return getClues().entrySet().stream()
+        final Set<Card> unknownCards = getClues().entrySet().stream()
                 .filter(entry -> entry.getKey().getCardType().equals(type) && !entry.getValue())
                 .map(entry -> entry.getKey()).collect(Collectors.toSet());
+        unknownCards.removeAll(this.solution.values());
+        return unknownCards;
     }
 
     /**
@@ -239,14 +245,20 @@ public class AIPlayer extends HumanPlayer {
     }
 
     private boolean updateUknownClues() {
-        for (final Map.Entry<CharacterCard, Set<Card>> entry : this.unknownClues.entries()) {
-            // The given clue isn't unknown anymore
-            if (entry.getValue().size() == 1) {
-                this.playerHasCard(Iterables.getLast(entry.getValue()), entry.getKey());
-                return true;
+        final Map<CharacterCard, Card> tmp = new HashMap<>();
+        for (final CharacterCard character : this.unknownClues.keySet()) {
+            for (final Set<Card> set : this.unknownClues.get(character)) {
+                if (set.size() == 1) {
+                    tmp.put(character, set.stream().findFirst().get());
+                }
             }
         }
-        return false;
+        if (!tmp.isEmpty()) {
+            tmp.forEach((key, card) -> this.playerHasCard(card, key));
+            return true;
+        } else {
+            return false;
+        }
     }
 
     private void updateHints() {

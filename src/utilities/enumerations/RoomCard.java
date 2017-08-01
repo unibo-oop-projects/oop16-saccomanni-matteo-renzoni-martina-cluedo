@@ -2,7 +2,6 @@ package utilities.enumerations;
 
 import java.util.Arrays;
 import java.util.List;
-import java.util.Locale;
 
 import model.cards.Card;
 
@@ -71,11 +70,9 @@ public enum RoomCard implements Card {
      */
     public static Card getCardFromString(final String s) {
         //TODO DA RIMUOVERE!!!
-        final String tmp = s.substring(0, 1).toUpperCase(new Locale("en"))
-                + s.substring(1).toLowerCase(new Locale("en"));
-        System.out.println("getroom from string " + tmp);
+        System.out.println("getroom from string " + s);
         for (final Card c : getRoomCards()) {
-            if (c.toString().equals(tmp)) {
+            if (c.toString().equals(s)) {
                 return c;
             }
         }

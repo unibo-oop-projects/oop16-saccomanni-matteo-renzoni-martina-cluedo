@@ -91,6 +91,7 @@ public class ModelImpl implements Model {
         if (getCurrentPlayer().isOut()) {
             nextTurn();
         }
+        currentPlayer().haveSuspected(false);
     }
 
     @Override
@@ -160,7 +161,7 @@ public class ModelImpl implements Model {
         Preconditions.checkNotNull(suspect);
         Preconditions.checkState(getCurrentPlayer().canSuspect());
         Preconditions.checkState(suspect.getRoom().equals(currentPlayer().getRoom().get()));
-        currentPlayer().suspect();
+        currentPlayer().haveSuspected(true);
         moveOpponent(suspect.getCharacter(), suspect.getRoom());
         final List<Player> otherPlayers = activePlayers();
         otherPlayers.remove(0);
@@ -177,6 +178,7 @@ public class ModelImpl implements Model {
     public boolean checkSolution(final Solution possibleSolution) {
         checkState();
         Preconditions.checkNotNull(possibleSolution);
+        Preconditions.checkState(possibleSolution.getRoom().equals(currentPlayer().getRoom().get()));
         moveOpponent(possibleSolution.getCharacter(), possibleSolution.getRoom());
         return possibleSolution.equals(this.solution);
     }
@@ -235,7 +237,7 @@ public class ModelImpl implements Model {
 
     private void moveOpponent(final CharacterCard opponent, final RoomCard room) {
         for (final Player p : activePlayers()) {
-            if (p.getName().equals(opponent)) {
+            if (p.getName().equals(opponent) && !currentPlayer().getName().equals(opponent)) {
                 p.setCell(this.gameBoard.getRoomCells(room).stream()
                         .filter(cell -> !cell.isOccupied() && cell.getType().equals(CellType.SIMPLE)).findFirst()
                         .get());

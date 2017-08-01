@@ -39,7 +39,6 @@ import view.drawwindow.Notification;
 
 /**
  * Class Controller. This class use Singleton pattern.
- *
  */
 public final class Controller implements ViewObserver {
 
@@ -63,7 +62,7 @@ public final class Controller implements ViewObserver {
                 view.drawNotification("Can't create savings folder!", IconType.ERROR);
             }
         }
-        PlayMusic.getInstance().play("./res/sounds/song3.wav", true);
+        PlayMusic.getInstance().play("/sounds/song3.wav", true);
     }
 
     /**
@@ -113,27 +112,22 @@ public final class Controller implements ViewObserver {
     @Override
     public void guessClick() {
         if (model != null) {
-
             if (!(model.getCurrentPlayer().canSuspect())) {
                 view.drawNotification("You can't do an hypotesis now because you aren't in a room.", IconType.ERROR);
-
             } else {
-                this.view.switchScene("GUESS#" + model.getCurrentPlayer().getRoom().get().toString()); // GUESS#Bedroom
+                this.view.switchScene("GUESS#" + model.getCurrentPlayer().getRoom().get()); // GUESS#Bedroom
             }
-
         }
     }
 
     @Override
     public void accuseClick() {
         if (model != null) {
-
             if (!(model.getCurrentPlayer().getRoom().isPresent())) {
                 view.drawNotification("You can't accuse now because you aren't in a room.", IconType.ERROR);
             } else {
-                this.view.switchScene("ACCUSE#" + model.getCurrentPlayer().getRoom().get().toString()); // ACCUSE#Bedroom
+                this.view.switchScene("ACCUSE#" + model.getCurrentPlayer().getRoom().get()); // ACCUSE#Bedroom
             }
-
         }
     }
 
@@ -148,7 +142,7 @@ public final class Controller implements ViewObserver {
             model = GameInit.getInstance().initGame(m);
             String text = "";
             for (final PlayerInfo p : model.getPlayers()) {
-                text += "\n" + p.getName().toString();
+                text += "\n" + p.getName();
             }
             view.drawNotification("TURNS: " + text, IconType.INFO);
             view.drawNotification("It's " + model.getCurrentPlayer().getName() + " turn.", IconType.INFO);
@@ -197,10 +191,11 @@ public final class Controller implements ViewObserver {
         try {
             // model.getCurrentPlayer().setNotes(view.getNotes());
             model.nextTurn();
-            view.drawNotification("It's " + model.getCurrentPlayer().getName().toString() + "turn.", IconType.INFO);
+            view.drawNotification("It's " + model.getCurrentPlayer().getName() + " turn.", IconType.INFO);
             playGame();
         } catch (Exception e) {
-            view.drawNotification("Players are over " + model.getCurrentPlayer() + "it's the winner!", IconType.WINNER);
+            view.drawNotification("Players are over " + model.getCurrentPlayer().getName() + " it's the winner!",
+                    IconType.WINNER);
             view.switchScene("MENUSCENE");
         }
     }
@@ -221,7 +216,7 @@ public final class Controller implements ViewObserver {
         final boolean win = model.checkSolution(new SolutionImpl(personaggio, arma, stanza));
 
         for (final PlayerInfo p : model.getPlayers()) {
-            if (p.getName().toString().equals(personaggio.toString())) {
+            if (p.getName().equals(personaggio)) {
 
                 view.updatePlayerPosition(p.getName().toString(), p.getPosition());
             }
@@ -229,21 +224,20 @@ public final class Controller implements ViewObserver {
 
         if (win) {
             vittoria = true;
-            str = "Accuse : vittory of the player" + model.getCurrentPlayer().getName().toString() + " with the cards: "
-                    + stanza + " " + arma + " " + personaggio;
-            PlayMusic.getInstance().play("./res/sounds/win.wav", false);
+            str = "Accuse : vittory of the player" + model.getCurrentPlayer().getName() + " with the cards: " + stanza
+                    + " " + arma + " " + personaggio;
+            PlayMusic.getInstance().play("/sounds/win.wav", false);
             view.drawNotification(str, IconType.INFO);
             for (final PlayerInfo p : model.getPlayers()) {
                 p.addHistoryEvent(str);
             }
-            view.drawNotification(
-                    "The player" + model.getCurrentPlayer() + " guessed the solution and win the game! Game is over!",
-                    IconType.WINNER);
+            view.drawNotification("The player" + model.getCurrentPlayer().getName()
+                    + " guessed the solution and win the game! Game is over!", IconType.WINNER);
             view.switchScene("MENUSCENE");
         } else {
-            str = "Accuse: lose of the player " + model.getCurrentPlayer().getName().toString() + " with the cards: "
-                    + stanza + " " + arma + " " + personaggio;
-            PlayMusic.getInstance().play("./res/sounds/lose.wav", false);
+            str = "Accuse: lose of the player " + model.getCurrentPlayer().getName() + " with the cards: " + stanza
+                    + " " + arma + " " + personaggio;
+            PlayMusic.getInstance().play("/sounds/lose.wav", false);
             view.drawNotification(str, IconType.ERROR);
             for (final PlayerInfo p : model.getPlayers()) {
                 p.addHistoryEvent(str);
@@ -272,18 +266,19 @@ public final class Controller implements ViewObserver {
 
         String str = "";
         try {
-
-            final Optional<Pair<PlayerInfo, Card>> sol = model.disproveSuspect(new SolutionImpl(p, a, s));
+            final Solution guess = new SolutionImpl(p, a, s);
+            final Optional<Pair<PlayerInfo, Card>> sol = model.disproveSuspect(guess);
+            this.model.getAIManager().collectClue(model.getCurrentPlayer(), guess, sol);
             for (final PlayerInfo player : model.getPlayers()) {
 
-                if (player.getName().toString().equals(p.toString())) {
+                if (player.getName().equals(p)) {
                     view.updatePlayerPosition(player.getName().toString(), player.getPosition());
                 }
             }
             if (sol.isPresent()) {
 
                 str = "Hypothesis : descovered card --> " + sol.get().getY() + " belonging to "
-                        + sol.get().getX().getName().toString();
+                        + sol.get().getX().getName();
                 view.drawNotification(str, IconType.INFO);
 
                 final PlayerInfo player = model.getCurrentPlayer();
@@ -293,15 +288,14 @@ public final class Controller implements ViewObserver {
                 view.updateHistoryCurrentPlayer(str);
 
                 // il giocatore che mi ha mostrato la carta:
-                sol.get().getX().addHistoryEvent(
-                        "Show " + sol.get().getY().toString() + " to " + model.getCurrentPlayer().getName());
+                sol.get().getX()
+                        .addHistoryEvent("Show " + sol.get().getY() + " to " + model.getCurrentPlayer().getName());
 
                 for (final PlayerInfo ps : model.getPlayers()) {
                     if (ps != model.getCurrentPlayer() && ps != sol.get().getX()) {
-                        ps.addHistoryEvent("Player " + model.getCurrentPlayer().getName().toString()
+                        ps.addHistoryEvent("Player " + model.getCurrentPlayer().getName()
                                 + "tried to guess the solution with the cards: " + s + " " + a + " " + p + " player "
-                                + sol.get().getX().getName().toString() + "showed him a card");
-
+                                + sol.get().getX().getName() + "showed him a card");
 
                     }
 
@@ -313,7 +307,7 @@ public final class Controller implements ViewObserver {
 
                 // non si è ottenuta alcuna carta
                 view.drawNotification("No one had cards to show you!", IconType.INFO);
-                str = "Hypothesis: No one had cards to show to " + model.getCurrentPlayer().getName().toString()
+                str = "Hypothesis: No one had cards to show to " + model.getCurrentPlayer().getName()
                         + " he did an hypothesis with the cards: " + s + " " + a + " " + p;
                 // a tutti la stessa frase..
                 for (final PlayerInfo player : model.getPlayers()) {
@@ -326,9 +320,7 @@ public final class Controller implements ViewObserver {
                     // altri.
 
                 }
-                // collect clue!!!
                 view.updateHistoryCurrentPlayer(str);
-
             }
         } catch (IllegalStateException e) {
             view.drawNotification("You can't accuse the crime in a room different of the one you are in!",
@@ -336,11 +328,10 @@ public final class Controller implements ViewObserver {
         } catch (Exception e) {
             view.drawNotification("You can't guess now!", IconType.ERROR);
         }
-
     }
 
     /**
-     * Manage the closing with or without the savege.
+     * Manage the closing with or without saving.
      */
     public void gameFinished() {
         if (model != null) {
@@ -351,61 +342,57 @@ public final class Controller implements ViewObserver {
 
     private void playGame() {
         PlayerInfo pAttual;
-
         if (!vittoria) {
             pAttual = model.getCurrentPlayer();
             view.updateNextPlayerView(pAttual);
             dado = model.rollDices();
-            // Set<RoomCard> stanze = model.getReachableRooms(dado);
             view.drawNotification("Dice result: " + dado, IconType.YES);
-
             final Set<RoomCard> stanze = model.getReachableRooms(dado);
             if (pAttual.getType() == PlayerType.AI) {
                 final RoomCard r = model.getAIManager().chooseDestination(dado);
                 model.movePlayer(r, dado);
+                view.updatePlayerPosition(model.getCurrentPlayer().getName().toString(),
+                        model.getCurrentPlayer().getPosition());
                 Solution sol = null;
                 if (model.getCurrentPlayer().canSuspect()) {
                     sol = model.getAIManager().generateSuspect();
-                    Optional<Pair<PlayerInfo, Card>> card = model.disproveSuspect(sol);
+                    final Optional<Pair<PlayerInfo, Card>> card = model.disproveSuspect(sol);
                     if (card.isPresent()) {
-                        view.drawNotification("Il giocatore " + model.getCurrentPlayer()
-                                + " di intelligenza artificiale ha fatto un ipotesi con le carte: " + sol.getRoom()
-                                + ", " + sol.getCharacter() + ", " + sol.getWeapon() + "il giocatore"
-                                + card.get().getX().getName().toString() + "gli ha mostrato una carta", IconType.INFO);
+                        view.drawNotification("Il giocatore " + model.getCurrentPlayer().getName() + " ha ipotizzato: "
+                                + sol.getRoom() + ", " + sol.getCharacter() + ", " + sol.getWeapon()
+                                + ".\nIl giocatore " + card.get().getX().getName() + " gli ha mostrato una carta.",
+                                IconType.INFO);
                     } else {
-                        view.drawNotification("Il giocatore " + model.getCurrentPlayer()
-                                + " di intelligenza artificiale ha fatto un ipotesi con le carte: " + sol.getRoom()
-                                + ", " + sol.getCharacter() + ", " + sol.getWeapon()
-                                + "nessuno ha avuto carte da mostrargli.", IconType.INFO);
+                        view.drawNotification("Il giocatore " + model.getCurrentPlayer().getName() + " ha ipotizzato: "
+                                + sol.getRoom() + ", " + sol.getCharacter() + ", " + sol.getWeapon()
+                                + ".\nNessuno ha avuto carte da mostrargli.", IconType.INFO);
                     }
                     model.getAIManager().collectClue(model.getCurrentPlayer(), sol, card);
                     if (model.getAIManager().wantToAccuse()) {
                         sol = model.getAIManager().giveSolution();
                         if (model.checkSolution(sol)) {
                             // se torna true ha vinto, sennò ha perso
+                            view.drawNotification("Il giocatore " + model.getCurrentPlayer().getName()
+                                    + " ha vinto il gioco con le carte: " + sol.getRoom() + ", " + sol.getCharacter()
+                                    + ", " + sol.getWeapon() + ".", IconType.WINNER);
+                            gameFinished();
+                        } else {
                             view.drawNotification(
-                                    "Il giocatore " + model.getCurrentPlayer()
-                                            + " di intelligenza artificiale ha vinto il gioco con le carte: "
-                                            + sol.getRoom() + ", " + sol.getCharacter() + ", " + sol.getWeapon() + ".",
-                                    IconType.WINNER);
-                        }
-                        else{
-                            view.drawNotification(
-                                    "Il giocatore " + model.getCurrentPlayer()
-                                            + " di intelligenza artificiale ha provato a dare la soluzione finale con le carte: "
-                                            + sol.getRoom() + ", " + sol.getCharacter() + ", " + sol.getWeapon() + " e ha perso.",
+                                    "Il giocatore " + model.getCurrentPlayer().getName()
+                                            + " ha provato a dare la soluzione finale con le carte: " + sol.getRoom()
+                                            + ", " + sol.getCharacter() + ", " + sol.getWeapon() + " e ha perso.",
                                     IconType.INFO);
+                            giveUp();
                         }
-
+                    } else {
+                        endTurnClick();
                     }
+                } else {
+                    endTurnClick();
                 }
-
-                endTurnClick();
-
             } else {
                 view.showReachableRooms(stanze, dado);
             }
-
         } else {
             view.drawNotification("PARTITA TERMINATA", IconType.GAMEOVER);
             this.quitClick();
@@ -414,7 +401,6 @@ public final class Controller implements ViewObserver {
 
     @Override
     public void chooseRoom(final RoomCard selectedRoom) {
-        System.out.print("scelta " + selectedRoom);
         model.movePlayer(selectedRoom, dado);
         view.updatePlayerPosition(model.getCurrentPlayer().getName().toString(),
                 model.getCurrentPlayer().getPosition());
@@ -435,7 +421,7 @@ public final class Controller implements ViewObserver {
                 }
                 String text = "";
                 for (final PlayerInfo p : model.getPlayers()) {
-                    text += "\n" + p.getName().toString();
+                    text += "\n" + p.getName();
                 }
                 ostream2.close();
                 view.drawNotification("I TURNI SONO  .... " + text, IconType.INFO);
@@ -454,7 +440,6 @@ public final class Controller implements ViewObserver {
     public void giveUp() {
         view.removePawnPlayer(model.getCurrentPlayer().getName().toString());
         model.removePlayer(model.getCurrentPlayer());
-
         if (model.getPlayers().size() == 1) {
             model.nextTurn();
             BoardScene.updateCurrentAvatar(model.getCurrentPlayer().getName().getImagePath());
@@ -485,5 +470,4 @@ public final class Controller implements ViewObserver {
     public void newGameClick() {
         view.switchScene("SETUPGAME");
     }
-
 }

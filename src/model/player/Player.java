@@ -30,9 +30,12 @@ public interface Player extends PlayerInfo {
     void setCell(Cell newPosition);
 
     /**
-     * Called if the player makes a suspicion.
+     * Set whether the player has already made an accusation.
+     * 
+     * @param alreadySuspected
+     *            true if the player already suspected, false otherwise
      */
-    void suspect();
+    void haveSuspected(boolean alreadySuspected);
 
     /**
      * Called if the player lose the game, then the player is out.

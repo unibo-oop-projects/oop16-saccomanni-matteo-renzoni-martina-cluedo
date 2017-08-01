@@ -1,6 +1,5 @@
 package application;
 
-import java.io.File;
 import javax.sound.sampled.AudioInputStream;
 import javax.sound.sampled.AudioSystem;
 import javax.sound.sampled.Clip;
@@ -39,13 +38,12 @@ public final class PlayMusic {
      */
     public void play(final String fileName, final boolean loopBool) {
         if (!mute) {
-
             if (!loopBool) {
                 (new Thread() {
                     public void run() {
                         AudioInputStream is;
                         try {
-                            is = AudioSystem.getAudioInputStream(new File(fileName));
+                            is = AudioSystem.getAudioInputStream(PlayMusic.class.getResource(fileName));
                             final Clip clip = AudioSystem.getClip();
                             clip.open(is);
                             clip.start();
@@ -67,7 +65,6 @@ public final class PlayMusic {
      */
     public void changeMute() {
         this.mute = !this.mute;
-
         backgroundMusic.mute(this.mute);
     }
 
@@ -77,7 +74,7 @@ public final class PlayMusic {
 
         BackGroundMusic(final String fileName) {
             try {
-                is = AudioSystem.getAudioInputStream(new File(fileName));
+                is = AudioSystem.getAudioInputStream(PlayMusic.class.getResource(fileName));
                 clip = AudioSystem.getClip();
                 clip.open(is);
                 clip.loop(Clip.LOOP_CONTINUOUSLY);
@@ -85,7 +82,6 @@ public final class PlayMusic {
             } catch (Exception e) {
                 e.printStackTrace();
             }
-
         }
 
         public void mute(final boolean mute) {
@@ -98,7 +94,6 @@ public final class PlayMusic {
 
         public void run() {
             try {
-
                 clip.start();
             } catch (Exception e) {
                 e.printStackTrace();

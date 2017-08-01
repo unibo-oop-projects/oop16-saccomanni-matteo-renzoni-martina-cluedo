@@ -304,7 +304,8 @@ public final class BoardScene {
         System.out.println("UPDATE add" + s + " invece nella label ho " + history.getText());
         final StringBuilder hb = new StringBuilder();
         hb.append(history.getText());
-        hb.append("\n" + s);
+        hb.append('\n');
+        hb.append(s);
         history.setText(hb.toString());
 
     }
@@ -321,7 +322,8 @@ public final class BoardScene {
         history.setText("");
         final StringBuilder h = new StringBuilder();
         for (final String s : list) {
-            h.append(s + "\n");
+            h.append(s);
+            h.append('\n');
         }
         history.setText(h.toString());
     }
