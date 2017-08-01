@@ -2,19 +2,17 @@ package view.board;
 
 import java.util.HashMap;
 import java.util.Map;
+
+import javafx.geometry.Pos;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
-import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
-import javafx.scene.layout.RowConstraints;
 import model.cards.Card;
 
 /**
  * 
- * ,dfbkjsd.
- *
  */
-public class Notes extends GridPane {
+public class Clues extends GridPane {
 
     /**
      * Magic Number for the dimensions of the different columns or the row of
@@ -24,35 +22,23 @@ public class Notes extends GridPane {
     private static Map<Card, CheckBox> selections = new HashMap<Card, CheckBox>();
 
     /**
-     * dugshfsnx.
+     * @param height
+     *            the height of the pane
      */
-    public Notes() {
-
-        final ColumnConstraints c1 = new ColumnConstraints();
-        c1.setPercentWidth(NUM50);
-        final ColumnConstraints c2 = new ColumnConstraints();
-        c2.setPercentWidth(NUM50);
-
-        this.getColumnConstraints().addAll(c1, c2);
-
-        Label label;
+    public Clues(final double height) {
+        this.setAlignment(Pos.CENTER);
+        this.setHgap(NUM50);
+        this.setMinHeight(height);
+        this.setMaxHeight(height);
         int i = 0;
         for (final Card card : Card.getAllCards()) {
-
-            label = (new Label(card.toString()));
-            final RowConstraints ri = new RowConstraints();
-            ri.setPercentHeight(4);
-            this.getRowConstraints().add(ri);
+            final Label label = (new Label(card.toString()));
             this.add(label, 0, i);
-
             final CheckBox cb = new CheckBox();
-            ri.setPercentHeight(4);
-            this.getRowConstraints().add(ri);
             this.add(cb, 1, i);
             i++;
             selections.put(card, cb);
         }
-
     }
 
     /**
@@ -62,7 +48,6 @@ public class Notes extends GridPane {
      *            notes aved before.
      */
     public void setNotes(final Map<Card, Boolean> n) {
-
         for (final Card c : selections.keySet()) {
             if (!n.isEmpty()) {
                 selections.get(c).setSelected(n.get(c));
@@ -70,7 +55,6 @@ public class Notes extends GridPane {
                 selections.get(c).setSelected(false);
             }
         }
-
     }
 
     /**
@@ -84,6 +68,5 @@ public class Notes extends GridPane {
             newMap.put(c, selections.get(c).isSelected());
         }
         return newMap;
-
     }
 }

@@ -35,7 +35,7 @@ import utilities.enumerations.WeaponCard;
 import view.View;
 import view.ViewImpl;
 import view.board.BoardScene;
-import view.board.Notes;
+import view.board.Clues;
 import view.drawwindow.Notification;
 
 /**
@@ -170,7 +170,7 @@ public final class Controller implements ViewObserver {
     @Override
     public void saveClick() {
         if (this.model.getCurrentPlayer().getType().equals(PlayerType.HUMAN)) {
-            this.model.getCurrentPlayer().setClues(Notes.getNotes());
+            this.model.getCurrentPlayer().setClues(Clues.getNotes());
             this.model.getCurrentPlayer().setNotes(BoardScene.getTextArea());
         }
         this.model.saveGame();
@@ -194,7 +194,7 @@ public final class Controller implements ViewObserver {
     public void endTurnClick() {
         try {
             if (this.model.getCurrentPlayer().getType().equals(PlayerType.HUMAN)) {
-                this.model.getCurrentPlayer().setClues(Notes.getNotes());
+                this.model.getCurrentPlayer().setClues(Clues.getNotes());
                 this.model.getCurrentPlayer().setNotes(BoardScene.getTextArea());
             }
             model.nextTurn();
