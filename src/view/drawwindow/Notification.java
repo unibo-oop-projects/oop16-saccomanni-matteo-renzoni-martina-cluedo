@@ -137,7 +137,6 @@ public final class Notification {
             comboBox.getItems().add((String) l2);
         }
         comboBox.setValue("");
-        // QUALCOSA DEVE ESSERE SELEZIONATO PER FORZA.
 
         final List<ComboBox<String>> input = new ArrayList<>();
         input.add(comboBox);
@@ -188,16 +187,13 @@ public final class Notification {
             if (typeCopy.toLowerCase(new Locale("en")).contains("guess")
                     || (typeCopy.toLowerCase(new Locale("en")).contains("accuse"))) {
                 final String[] res = (typeCopy.split("#"));
-                System.out.println(res[1]);
                 typeCopy = res[0];
                 comboBoxRoom.setValue(RoomCard.getCardFromString(res[1]));
                 comboBoxRoom.getValue();
             }
-            // devo avere il player e settare la stanza opzionale in cui si
-            // trova, se la staanza non c'è non può fare accusa o altro.
-            // col player qua risolviamo tanti problemi.
             final ImageView ivroo = new ImageView(new Image(
                     MenuScene.class.getResourceAsStream(((RoomCard) comboBoxRoom.getValue()).getImagePath())));
+            // null pointer exception ^^
             ivroo.setPreserveRatio(true);
             ivroo.setFitHeight(100);
 
@@ -320,11 +316,8 @@ public final class Notification {
         }
 
         pane.add(new Label(title), 0, 0);
-
         pane.add(body, 0, 1);
-
         pane.setAlignment(Pos.BOTTOM_RIGHT);
-
         pane.add(ok, 0, 2);
         pane.add(annulla, 1, 2);
 
@@ -342,18 +335,15 @@ public final class Notification {
             exit.setOnAction(e -> {
                 dialog.close();
                 Controller.getController().backToMenu();
-
             });
         }
 
         ok.setOnAction(e -> {
             dialog.close();
-            System.out.println("HO PREMUTO " + type);
             switch (type.toLowerCase(new Locale("en"))) {
             case "choose":
                 final RoomCard r = ((RoomCard) ((ComboBox<?>) input.get(0)).getValue());
                 Controller.getController().chooseRoom(r);
-
                 dialog.setWidth(Toolkit.getDefaultToolkit().getScreenSize().getWidth() * PERCENT20);
                 break;
             case "close":
@@ -371,14 +361,11 @@ public final class Notification {
                 Controller.getController().resumeSelectedClick(((ComboBox<?>) (input.get(0))).getValue().toString());
                 break;
             case "guess":
-
                 final CharacterCard ch = ((CharacterCard) ((ComboBox<?>) input.get(1)).getValue());
                 final RoomCard room = ((RoomCard) ((ComboBox<?>) input.get(0)).getValue());
                 final WeaponCard we = ((WeaponCard) ((ComboBox<?>) input.get(2)).getValue());
                 Controller.getController().guess(room, we, ch);
-
                 break;
-
             case "accuse":
                 final CharacterCard c = ((CharacterCard) ((ComboBox<?>) input.get(1)).getValue());
                 final RoomCard ro = ((RoomCard) ((ComboBox<?>) input.get(0)).getValue());
@@ -400,14 +387,13 @@ public final class Notification {
             dialog.setX(0);
             dialog.setY(0);
         }
+
         final Scene scene = new Scene(pane);
         dialog.initOwner(ViewImpl.getPrimaryStage());
         dialog.setResizable(false);
         dialog.setScene(scene);
         dialog.initModality(Modality.APPLICATION_MODAL);
-
         dialog.showAndWait();
-
     }
 
     /**
@@ -417,7 +403,6 @@ public final class Notification {
      *            observer.
      */
     public static void showExitOption(final ViewObserver ob) {
-
         drawDialog("save", new Pane(), new ArrayList<Object>());
     }
 
@@ -429,11 +414,8 @@ public final class Notification {
      *            cards of the current player.
      */
     public static void createCardsDialog(final Set<Card> set) {
-
         final FlowPane pane = new FlowPane();
-
         ImageView ivwea = null;
-
         final List<ComboBox<String>> input = new ArrayList<>();
         for (final Card c : set) {
             ivwea = new ImageView();
@@ -441,9 +423,7 @@ public final class Notification {
             ivwea.setFitHeight(100);
             ivwea.setImage(new Image(c.getImagePath()));
             pane.getChildren().add(ivwea);
-
         }
         drawDialog("showCards", pane, input);
-
     }
 }

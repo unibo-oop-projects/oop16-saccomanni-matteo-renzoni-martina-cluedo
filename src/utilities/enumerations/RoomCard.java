@@ -69,7 +69,7 @@ public enum RoomCard implements Card {
      * @return the card.
      */
     public static Card getCardFromString(final String s) {
-        //TODO DA RIMUOVERE!!!
+        // TODO DA RIMUOVERE!!!
         System.out.println("getroom from string " + s);
         for (final Card c : getRoomCards()) {
             if (c.toString().equals(s)) {
