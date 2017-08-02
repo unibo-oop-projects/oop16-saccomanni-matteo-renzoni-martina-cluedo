@@ -1,5 +1,6 @@
 package view.drawwindow;
 
+import javafx.geometry.Insets;
 import javafx.geometry.Side;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -26,12 +27,12 @@ public final class CloseDialog {
      * Magic number for the dimension of the stage of the dialog box (width
      * dim).
      */
-    public static final int NUM500 = 500;
+    public static final int NUM430 = 430;
     /**
      * Magic number for the dimension of the stage of the dialog box (height
      * dim).
      */
-    public static final int NUM200 = 200;
+    public static final int NUM90 = 90;
 
     /**
      * Constructor.
@@ -47,7 +48,8 @@ public final class CloseDialog {
 
         final BorderPane pane = new BorderPane();
 
-        pane.setMinSize(NUM500, NUM200);
+        pane.setMinSize(NUM430, NUM90);
+        pane.setPadding(new Insets(10, 10, 10, 10));
 
         final Button ok = new Button("OK");
         final Button cancel = new Button("CANCEL");

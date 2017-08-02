@@ -1,9 +1,9 @@
 package view.drawwindow;
 
-import java.awt.Toolkit;
 import java.util.ArrayList;
 import java.util.List;
 import application.Controller;
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.geometry.Side;
 import javafx.scene.Scene;
@@ -25,11 +25,12 @@ import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 import utilities.enumerations.IconType;
 import view.ViewImpl;
+
 /**
  * Dialog to upload a game.
  *
  */
-public class UploadDialog {
+public final class UploadDialog {
     /**
      * Magic number for the dimension of the stage of the dialog box (width
      * dim).
@@ -52,20 +53,29 @@ public class UploadDialog {
      * Magic number for the dimension of the image.
      */
     public static final int NUM60 = 60;
+
+
     /**
-     * Magic number for the dimension in percent of the stage.
+     * Constructor.
      */
-    public static final double NUM02 = 0.2;
+    private UploadDialog() {
+
+    }
 
     /**
      * Creaction of the pane for the dialog.
+     * 
+     * @param l
+     *            list of saved game.
      */
     public static void createUploadDialog(final List<String> l) {
 
+        final BorderPane bPane = new BorderPane();
         final GridPane pane = new GridPane();
 
         pane.setAlignment(Pos.CENTER);
         pane.setMinSize(NUM500, NUM200);
+        pane.setPadding(new Insets(10, 10, 10, 10));
 
         final ColumnConstraints c1 = new ColumnConstraints();
         c1.setPercentWidth(NUM33);
@@ -75,25 +85,25 @@ public class UploadDialog {
         c3.setPercentWidth(NUM33);
         pane.getColumnConstraints().addAll(c1, c2, c3);
         final RowConstraints r1 = new RowConstraints();
-        r1.setPercentHeight(NUM40);
+        r1.setPercentHeight(NUM60);
         final RowConstraints r2 = new RowConstraints();
-        r2.setPercentHeight(NUM60);
+        r2.setPercentHeight(NUM40);
         pane.getRowConstraints().addAll(r1, r2);
 
         final Button ok = new Button("OK");
         final Button cancel = new Button("CANCEL");
-        pane.add(ok, 0, 2);
-        pane.add(cancel, 1, 2);
+        pane.add(ok, 0, 1);
+        pane.add(cancel, 2, 1);
         final Stage dialog = new Stage();
         dialog.initStyle(StageStyle.UNDECORATED);
-        dialog.setWidth(Toolkit.getDefaultToolkit().getScreenSize().getWidth() * NUM02);
 
-        pane.add(new Label("Choose which game you want to resume."), 0, 0);
+        bPane.setTop(new Label("Choose which game you want to resume."));
+        bPane.setCenter(pane);
 
-        final BorderPane body = new BorderPane();
         final ComboBox<String> comboBox = new ComboBox<String>();
 
-        body.setCenter(comboBox);
+        pane.add(comboBox, 1, 0);
+
         for (final Object l2 : l) {
             comboBox.getItems().add((String) l2);
         }
@@ -101,8 +111,6 @@ public class UploadDialog {
 
         final List<ComboBox<String>> input = new ArrayList<>();
         input.add(comboBox);
-
-        pane.add(body, 0, 1);
 
         ok.setOnAction(e -> {
             dialog.close();
@@ -120,7 +128,7 @@ public class UploadDialog {
         pane.setBackground(new Background(new BackgroundImage(new Image(IconType.WINNER.getBackgound()),
                 BackgroundRepeat.REPEAT, BackgroundRepeat.REPEAT, pos, size)));
 
-        final Scene scene = new Scene(pane);
+        final Scene scene = new Scene(bPane);
         dialog.initOwner(ViewImpl.getPrimaryStage());
         dialog.setResizable(false);
         dialog.setScene(scene);

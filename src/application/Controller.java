@@ -36,7 +36,6 @@ import view.ViewImpl;
 import view.board.BoardScene;
 import view.board.Notes;
 import view.drawwindow.CardsDialog;
-import view.drawwindow.CloseDialog;
 import view.drawwindow.GuessAccuseDialog;
 import view.drawwindow.SaveDialog;
 import view.drawwindow.UploadDialog;

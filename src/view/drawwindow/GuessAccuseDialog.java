@@ -1,12 +1,9 @@
 package view.drawwindow;
 
-import java.awt.Toolkit;
-import java.util.ArrayList;
-import java.util.List;
 import application.Controller;
 import javafx.beans.value.ObservableValue;
 import javafx.geometry.HPos;
-import javafx.geometry.Pos;
+import javafx.geometry.Insets;
 import javafx.geometry.Side;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -19,6 +16,7 @@ import javafx.scene.layout.BackgroundImage;
 import javafx.scene.layout.BackgroundPosition;
 import javafx.scene.layout.BackgroundRepeat;
 import javafx.scene.layout.BackgroundSize;
+import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.RowConstraints;
@@ -33,11 +31,13 @@ import utilities.enumerations.RoomCard;
 import utilities.enumerations.WeaponCard;
 import view.MenuScene;
 import view.ViewImpl;
+
 /**
- *  Dialog to decide with which card you want to do the hipotesy or the final accuse.
+ * Dialog to decide with which card you want to do the hipotesy or the final
+ * accuse.
  *
  */
-public class GuessAccuseDialog {
+public final class GuessAccuseDialog {
     /**
      * Magic number for the dimension of the stage of the dialog box (width
      * dim).
@@ -49,32 +49,48 @@ public class GuessAccuseDialog {
      */
     public static final int NUM200 = 200;
     /**
-     * Magic number for the dimension of the image.
+     * Magic number for the dimension of row or column in percent for the grid
+     * pane.
      */
     public static final int NUM33 = 33;
     /**
-     * Magic number for the dimension of the image.
+     * Magic number for the dimension of row or column in percent for the grid
+     * pane.
      */
-    public static final int NUM40 = 40;
+    public static final int NUM30 = 30;
     /**
-     * Magic number for the dimension of the image.
+     * Magic number for the dimension of row or column in percent for the grid
+     * pane.
      */
-    public static final int NUM60 = 60;
+    public static final int NUM50 = 50;
     /**
-     * Magic number for the dimension in percent of the stage.
+     * Magic number for the dimension of row or column in percent for the grid
+     * pane.
      */
-    public static final double NUM02 = 0.2;
+    public static final int NUM20 = 20;
+
+    /**
+     * Constructor.
+     */
+    private GuessAccuseDialog() {
+
+    }
 
     /**
      * Creaction of the pane for the dialog.
+     * 
+     * @param type
+     *            string to differenciate from guess or accuse.
+     * @param p
+     *            current player
      */
-    public static void createGuessAccuseDialog(final String type, PlayerInfo p) {
+    public static void createGuessAccuseDialog(final String type, final PlayerInfo p) {
 
-
+        final BorderPane bPane = new BorderPane();
         final GridPane pane = new GridPane();
 
-        pane.setAlignment(Pos.CENTER);
-        pane.setMinSize(NUM500, NUM200);
+        bPane.setMinSize(NUM500, NUM200);
+        bPane.setPadding(new Insets(10, 10, 10, 10));
 
         final ColumnConstraints c1 = new ColumnConstraints();
         c1.setPercentWidth(NUM33);
@@ -84,31 +100,26 @@ public class GuessAccuseDialog {
         c3.setPercentWidth(NUM33);
         pane.getColumnConstraints().addAll(c1, c2, c3);
         final RowConstraints r1 = new RowConstraints();
-        r1.setPercentHeight(NUM40);
+        r1.setPercentHeight(NUM30);
         final RowConstraints r2 = new RowConstraints();
-        r2.setPercentHeight(NUM60);
-        pane.getRowConstraints().addAll(r1, r2);
-        
+        r2.setPercentHeight(NUM50);
+        final RowConstraints r3 = new RowConstraints();
+        r3.setPercentHeight(NUM20);
+        pane.getRowConstraints().addAll(r1, r2, r3);
+
         final Button ok = new Button("OK");
         final Button cancel = new Button("CANCEL");
         pane.add(ok, 0, 2);
         pane.add(cancel, 1, 2);
         final Stage dialog = new Stage();
         dialog.initStyle(StageStyle.UNDECORATED);
-        dialog.setWidth(Toolkit.getDefaultToolkit().getScreenSize().getWidth() * NUM02);
 
-        pane.add(new Label("Choose which game you want to resume."), 0, 0);
-
-        final GridPane body = new GridPane();
-        final List<ComboBox<Card>> input = new ArrayList<>();
-
-        // controlla maiuscolo, minuscolo
         switch (type) {
         case "guess":
-            pane.add(new Label("Choose the character, the weapon and the room for your hypothesis."), 0, 0);
+            bPane.setTop(new Label("Choose the character, the weapon and the room for your hypothesis."));
             break;
         case "accuse":
-            pane.add(new Label("Choose the character, the weapon and the room for your formal accuse.."), 0, 0);
+            bPane.setTop(new Label("Choose the character, the weapon and the room for your formal accuse."));
             break;
         default:
             break;
@@ -118,16 +129,7 @@ public class GuessAccuseDialog {
         comboBoxRoom.setValue(RoomCard.BILLIARDS);
         comboBoxRoom.getValue();
 
-        // per quella carta bloccata di merda. va portato qua il player!!! A
-        // TUTTI I COSTI.
-
-        /*
-         * String[] res = (type.split("#")); type = res[0];
-         */
-
-        // SE FUNZIONA PIANGO.
-        comboBoxRoom.setValue(
-                p.getRoom().get() /* RoomCard.getCardFromString(res[1]) */);
+        comboBoxRoom.setValue(p.getRoom().get());
         comboBoxRoom.getValue();
         comboBoxRoom.setDisable(true);
 
@@ -142,9 +144,8 @@ public class GuessAccuseDialog {
 
                 });
 
-        body.add(comboBoxRoom, 2, 0);
-        body.add(ivroo, 2, 1);
-        input.add(comboBoxRoom);
+        pane.add(comboBoxRoom, 2, 0);
+        pane.add(ivroo, 2, 1);
 
         final ComboBox<Card> comboBoxChar = new ComboBox<>();
         final ComboBox<Card> comboBoxWea = new ComboBox<>();
@@ -189,26 +190,22 @@ public class GuessAccuseDialog {
         pane.add(ivcha, 0, 1);
         pane.add(comboBoxWea, 1, 0);
         pane.add(ivwea, 1, 1);
-        input.add(comboBoxChar);
-        input.add(comboBoxWea);
 
-        pane.add(body, 0, 1);
+        bPane.setCenter(pane);
 
         ok.setOnAction(e -> {
             dialog.close();
 
+            final CharacterCard cha = (CharacterCard) (comboBoxChar.getValue());
+            final WeaponCard wea = (WeaponCard) (comboBoxWea.getValue());
+            final RoomCard room = (RoomCard) (comboBoxRoom.getValue());
+
             switch (type) {
             case "guess":
-                final CharacterCard ch = ((CharacterCard) ((ComboBox<?>) input.get(1)).getValue());
-                final RoomCard room = ((RoomCard) ((ComboBox<?>) input.get(0)).getValue());
-                final WeaponCard we = ((WeaponCard) ((ComboBox<?>) input.get(2)).getValue());
-                Controller.getController().guess(room, we, ch);
+                Controller.getController().guess(room, wea, cha);
                 break;
             case "accuse":
-                final CharacterCard c = ((CharacterCard) ((ComboBox<?>) input.get(1)).getValue());
-                final RoomCard ro = ((RoomCard) ((ComboBox<?>) input.get(0)).getValue());
-                final WeaponCard w = ((WeaponCard) ((ComboBox<?>) input.get(2)).getValue());
-                Controller.getController().accuse(ro, w, c);
+                Controller.getController().accuse(room, wea, cha);
                 break;
             default:
                 break;
@@ -224,11 +221,10 @@ public class GuessAccuseDialog {
         final BackgroundPosition pos = new BackgroundPosition(Side.LEFT, 0, false, Side.TOP, 0, false);
         final BackgroundSize size = new BackgroundSize(10, 10, false, false, false, false);
 
-        pane.setBackground(new Background(new BackgroundImage(new Image(IconType.WINNER.getBackgound()),
+        bPane.setBackground(new Background(new BackgroundImage(new Image(IconType.WINNER.getBackgound()),
                 BackgroundRepeat.REPEAT, BackgroundRepeat.REPEAT, pos, size)));
 
-
-        final Scene scene = new Scene(pane);
+        final Scene scene = new Scene(bPane);
         dialog.initOwner(ViewImpl.getPrimaryStage());
         dialog.setResizable(false);
         dialog.setScene(scene);
