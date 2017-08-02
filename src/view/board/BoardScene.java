@@ -1,6 +1,5 @@
 package view.board;
 
-import java.awt.Color;
 import java.awt.Toolkit;
 import java.util.List;
 import java.util.Map;
@@ -14,7 +13,6 @@ import javafx.geometry.Side;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
-import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextArea;
@@ -30,8 +28,6 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.RowConstraints;
-import javafx.scene.layout.StackPane;
-import javafx.scene.shape.Rectangle;
 import model.board.Position;
 import model.cards.Card;
 import model.player.PlayerInfo;
@@ -137,7 +133,7 @@ public final class BoardScene {
     private static final double CELL_SIZE = BOARD_H / 19;
 
     private static ListView<String> listView = new ListView<String>();
-    private static final ObservableList<String> items = FXCollections.observableArrayList();
+    private static final ObservableList<String> ITEMS = FXCollections.observableArrayList();
     private static ImageView avatar;
     private static Notes notes;
     private static TextArea ta = new TextArea();
@@ -367,8 +363,8 @@ public final class BoardScene {
      *            list of the alla string to charge.
      */
     public static void refreshPlayerHistory(final List<String> list) {
-        items.setAll(list);
-        listView.setItems(items);
+        ITEMS.setAll(list);
+        listView.setItems(ITEMS);
     }
 
     /**

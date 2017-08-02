@@ -18,6 +18,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCombination;
 import javafx.stage.Stage;
 import view.board.BoardScene;
+import view.drawwindow.ChooseDialog;
 import view.drawwindow.Notification;
 import view.setupgame.SetUpGameScene;
 
@@ -94,32 +95,21 @@ public class ViewImpl extends Application implements View {
     @Override
     public void switchScene(final String newScene) {
         Parent scene = null;
-        System.out.println("switchscene dove sei " + newScene);
         switch (newScene) {
         case "MENUSCENE":
-            System.out.println("switchscene dove sei " + newScene);
             try {
                 scene = MenuScene.createPane();
-                System.out.println("scene = MenuScene.createPane();");
                 getPrimaryStage().getScene().setRoot(scene);
-                System.out.println(" getPrimaryStage().getScene().setRoot(scene);");
             } catch (Exception e) {
                 e.printStackTrace();
             }
             break;
         case "SETUPGAME":
-
             scene = SetUpGameScene.createPane();
             getPrimaryStage().getScene().setRoot(scene);
             break;
-
         default:
-            if (newScene.contains("GUESS") || newScene.contains("ACCUSE")) {
-                Notification.drawDialogType(newScene);
-            }
-
             break;
-
         }
     }
 
@@ -147,24 +137,18 @@ public class ViewImpl extends Application implements View {
 
     @Override
     public void updatePlayerPosition(final String p, final Position pos) {
-
         if (playersImage.containsKey(p)) {
 
             BoardScene.updatePlayerPos(playersImage.get(p), pos);
-
         }
-
     }
 
     @Override
     public void removePawnPlayer(final String p) {
-
         if (playersImage.containsKey(p)) {
-
             BoardScene.removePlayerPos(playersImage.get(p));
             playersImage.remove(p);
         }
-
     }
 
     @Override
@@ -173,7 +157,8 @@ public class ViewImpl extends Application implements View {
 
     @Override
     public void showReachableRooms(final Set<RoomCard> r, final int d) {
-        Notification.drawDialogType("choose");
+        ChooseDialog.createChooseDialog(d);
+        // Notification.drawDialogType("choose");
     }
 
     @Override
