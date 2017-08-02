@@ -16,18 +16,6 @@ import utilities.enumerations.RoomCard;
  */
 public interface View {
 
-
-
-
-    /**
-     * 
-     * @param player
-     *            param that set the player of the attual turn.
-     */
-
-    // void setCurrentPlayer(PlayerInfo player);
-
-
     /**
      * Show a notification on screen.
      * 
@@ -87,7 +75,6 @@ public interface View {
      */
     void switchScene(String newScene);
 
-
     /**
      * Switch the stage to change scene on screen with more paramiter.
      * 
@@ -127,6 +114,5 @@ public interface View {
      * @return the notes of the current player.
      */
     Map<Card, Boolean> getNotes();
-
 
 }

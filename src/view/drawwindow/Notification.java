@@ -1,19 +1,9 @@
 package view.drawwindow;
 
-import java.awt.Toolkit;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Locale;
-import java.util.Set;
-import application.Controller;
-import application.ViewObserver;
-import javafx.beans.value.ObservableValue;
-import javafx.geometry.HPos;
 import javafx.geometry.Pos;
 import javafx.geometry.Side;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -22,22 +12,11 @@ import javafx.scene.layout.BackgroundImage;
 import javafx.scene.layout.BackgroundPosition;
 import javafx.scene.layout.BackgroundRepeat;
 import javafx.scene.layout.BackgroundSize;
-import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.ColumnConstraints;
-import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.GridPane;
-import javafx.scene.layout.Pane;
-import javafx.scene.layout.RowConstraints;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
-import model.cards.Card;
-import utilities.enumerations.CharacterCard;
 import utilities.enumerations.IconType;
-import utilities.enumerations.RoomCard;
-import utilities.enumerations.WeaponCard;
-import view.MenuScene;
-import view.ViewImpl;
 
 /**
  * Class to open window information during the game.
@@ -54,15 +33,18 @@ public final class Notification {
      */
     private static final int NUM200 = 200;
     /**
-     * Magic number for the dimension of the image.
+     * Magic number for the dimension of row or column in percent for the grid
+     * pane.
      */
     private static final int NUM33 = 33;
     /**
-     * Magic number for the dimension of the image.
+     * Magic number for the dimension of row or column in percent for the grid
+     * pane.
      */
     private static final int NUM40 = 40;
     /**
-     * Magic number for the dimension of the image.
+     * Magic number for the dimension of row or column in percent for the grid
+     * pane.
      */
     private static final int NUM60 = 60;
 
@@ -98,6 +80,7 @@ public final class Notification {
 
         final Stage dialog = new Stage();
         dialog.initStyle(StageStyle.UNDECORATED);
+
         final BackgroundPosition pos = new BackgroundPosition(Side.LEFT, 0, false, Side.TOP, 0, false);
         final BackgroundSize size = new BackgroundSize(10, 10, false, false, false, false);
 
@@ -128,6 +111,7 @@ public final class Notification {
      * @param l
      *            list of game saved.
      */
+
     public static void drawUploadDialog(final List<?> l) {
         final BorderPane pane = new BorderPane();
         final ComboBox<String> comboBox = new ComboBox<String>();
@@ -151,6 +135,7 @@ public final class Notification {
      * @param type
      *            type of the dialog box.
      */
+/*<<<<<<< HEAD
     public static void drawDialogType(final String type) {
         String typeCopy = type;
         if (typeCopy.equals("close")) {
@@ -262,6 +247,94 @@ public final class Notification {
             drawDialog(typeCopy, pane, input);
         }
     }
+=======
+    
+     public static void drawDialogType(String type) { if
+     (type.equals("close")) { drawDialog(type, new Pane(), new
+      ArrayList<Object>()); } else {
+      
+      final GridPane pane = new GridPane(); pane.setAlignment(Pos.CENTER);
+     
+      final ColumnConstraints c1 = new ColumnConstraints();
+      c1.setPercentWidth(NUM33); final ColumnConstraints c2 = new
+      ColumnConstraints(); c2.setPercentWidth(NUM33); final ColumnConstraints
+      c3 = new ColumnConstraints(); c3.setPercentWidth(NUM33);
+      pane.getColumnConstraints().addAll(c1, c2, c3); final RowConstraints r1 =
+      new RowConstraints(); r1.setPercentHeight(NUM40); final RowConstraints r2
+      = new RowConstraints(); r2.setPercentHeight(NUM60);
+      pane.getRowConstraints().addAll(r1, r2); final ComboBox<Card>
+      comboBoxRoom = new ComboBox<>(); if (type.equals("choose")) { // final
+      ComboBox<Card> comboBoxRoom = new ComboBox<>();
+     
+     for (final RoomCard room : RoomCard.getRoomCards()) {
+     comboBoxRoom.getItems().add(room); }
+      
+      comboBoxRoom.setValue(RoomCard.BILLIARDS); comboBoxRoom.getValue(); }
+      //System.out.println("\ntype ? " + type); if
+     (type.toLowerCase().contains("guess") ||
+      (type.toLowerCase().contains("accuse"))) { String[] res =
+      (type.split("#")); type = res[0];
+     comboBoxRoom.setValue(RoomCard.getCardFromString(res[1]));
+     comboBoxRoom.getValue(); } final ImageView ivroo = new ImageView(new
+      Image( MenuScene.class.getResourceAsStream(((RoomCard)
+      comboBoxRoom.getValue()).getImagePath()))); ivroo.setPreserveRatio(true);
+      ivroo.setFitHeight(100);
+      
+      comboBoxRoom.getSelectionModel().selectedItemProperty()
+      .addListener((ObservableValue<? extends Card> arg0, Card arg1, Card arg2)
+      -> { ivroo.setImage( new
+      Image(MenuScene.class.getResourceAsStream(((RoomCard)
+      arg2).getImagePath())));
+     
+      });
+      
+      final List<ComboBox<Card>> input = new ArrayList<>();
+      
+      input.add(comboBoxRoom);
+      
+      if (!type.equals("choose")) { final ComboBox<Card> comboBoxChar = new
+      ComboBox<>(); final ComboBox<Card> comboBoxWea = new ComboBox<>();
+      
+      for (final CharacterCard pers : CharacterCard.getCharacterCards()) {
+      comboBoxChar.getItems().add(pers); } for (final WeaponCard wea :
+      WeaponCard.getWeaponCards()) { comboBoxWea.getItems().add(wea); }
+      
+      comboBoxChar.setValue(CharacterCard.SCARLETT);
+      comboBoxWea.setValue(WeaponCard.REVOLVER); comboBoxChar.getValue();
+      comboBoxWea.getValue();
+      
+      final ImageView ivcha = new ImageView(new Image(
+      MenuScene.class.getResourceAsStream(((CharacterCard)
+      comboBoxChar.getValue()).getImagePath()))); ivcha.setPreserveRatio(true);
+      ivcha.setFitHeight(100); GridPane.setHalignment(ivcha, HPos.CENTER);
+      
+      final ImageView ivwea = new ImageView(new Image(
+      MenuScene.class.getResourceAsStream(((WeaponCard)
+      comboBoxWea.getValue()).getImagePath()))); ivwea.setPreserveRatio(true);
+      ivwea.setFitHeight(100); GridPane.setHalignment(ivwea, HPos.CENTER);
+      
+      comboBoxChar.getSelectionModel().selectedItemProperty()
+      .addListener((ObservableValue<? extends Card> arg0, Card arg1, Card arg2)
+      -> { ivcha.setImage(new Image(
+      MenuScene.class.getResourceAsStream(((CharacterCard)
+      arg2).getImagePath())));
+      
+      }); comboBoxWea.getSelectionModel().selectedItemProperty()
+      .addListener((ObservableValue<? extends Card> arg0, Card arg1, Card arg2)
+      -> { ivwea.setImage( new
+      Image(MenuScene.class.getResourceAsStream(((WeaponCard)
+      arg2).getImagePath())));
+      
+      });
+      
+      pane.add(comboBoxChar, 0, 0); pane.add(ivcha, 0, 1);
+      pane.add(comboBoxWea, 1, 0); pane.add(ivwea, 1, 1);
+      input.add(comboBoxChar); input.add(comboBoxWea); }
+      
+      pane.add(comboBoxRoom, 2, 0); pane.add(ivroo, 2, 1);
+      
+      drawDialog(type, pane, input); } }
+>>>>>>> feature-alpha*/
 
     /**
      * Method to create a Dialog.
@@ -275,6 +348,7 @@ public final class Notification {
      *            list in input which it refers to the combobox imput or string
      *            input. It change according to the method which call this one.
      */
+
     private static void drawDialog(final String type, final Pane body, final List<?> input) {
         final GridPane pane = new GridPane();
         final Button ok = new Button("OK");
@@ -398,6 +472,7 @@ public final class Notification {
      * @param ob
      *            observer.
      */
+
     public static void showExitOption(final ViewObserver ob) {
         drawDialog("save", new Pane(), new ArrayList<Object>());
     }
@@ -409,6 +484,7 @@ public final class Notification {
      * @param set
      *            cards of the current player.
      */
+
     public static void createCardsDialog(final Set<Card> set) {
         final FlowPane pane = new FlowPane();
         ImageView ivwea = null;
@@ -422,4 +498,9 @@ public final class Notification {
         }
         drawDialog("showCards", pane, input);
     }
+<<<<<<< HEAD
 }
+=======
+
+}
+>>>>>>> feature-alpha

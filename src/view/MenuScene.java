@@ -10,7 +10,7 @@ import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
-import view.drawwindow.Notification;
+import view.drawwindow.CloseDialog;
 
 /**
  * First scene.
@@ -80,7 +80,8 @@ public final class MenuScene {
         pane.setVgap(NUM30);
 
         exit.setOnAction(e -> {
-            Notification.drawDialogType("close");
+            CloseDialog.createCloseDialog();
+            //Notification.drawDialogType("close");
         });
 
         newgame.setOnAction(e -> {

@@ -18,6 +18,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCombination;
 import javafx.stage.Stage;
 import view.board.BoardScene;
+import view.drawwindow.ChooseDialog;
 import view.drawwindow.Notification;
 import view.setupgame.SetUpGameScene;
 
@@ -103,15 +104,10 @@ public class ViewImpl extends Application implements View {
             }
             break;
         case "SETUPGAME":
-
             scene = SetUpGameScene.createPane();
             getPrimaryStage().getScene().setRoot(scene);
             break;
         default:
-            if (newScene.contains("GUESS") || newScene.contains("ACCUSE")) {
-                Notification.drawDialogType(newScene);
-            }
-
             break;
         }
     }
@@ -148,7 +144,6 @@ public class ViewImpl extends Application implements View {
 
     @Override
     public void removePawnPlayer(final String p) {
-
         if (playersImage.containsKey(p)) {
             BoardScene.removePlayerPos(playersImage.get(p));
             playersImage.remove(p);
@@ -161,7 +156,8 @@ public class ViewImpl extends Application implements View {
 
     @Override
     public void showReachableRooms(final Set<RoomCard> r, final int d) {
-        Notification.drawDialogType("choose");
+        ChooseDialog.createChooseDialog(d);
+        // Notification.drawDialogType("choose");
     }
 
     @Override

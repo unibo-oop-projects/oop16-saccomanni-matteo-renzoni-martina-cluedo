@@ -17,7 +17,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import com.google.common.base.Optional;
-import com.google.common.collect.Sets;
 import model.GameInit;
 import model.CareMementoTaker;
 import model.Model;
@@ -37,6 +36,11 @@ import view.ViewImpl;
 import view.board.BoardScene;
 import view.board.Clues;
 import view.drawwindow.Notification;
+import view.drawwindow.CardsDialog;
+import view.drawwindow.CloseDialog;
+import view.drawwindow.GuessAccuseDialog;
+import view.drawwindow.SaveDialog;
+import view.drawwindow.UploadDialog;
 
 /**
  * Class Controller. This class use Singleton pattern.
@@ -105,7 +109,8 @@ public final class Controller implements ViewObserver {
     @Override
     public void uploadClick() {
         if (!savedGameList().isEmpty()) {
-            Notification.drawUploadDialog(savedGameList());
+            UploadDialog.createUploadDialog(savedGameList());
+            // Notification.drawUploadDialog(savedGameList());
         } else {
             view.drawNotification("There aren't games to rescue, create a new one! Click 'NEW GAME'!", IconType.INFO);
         }
@@ -117,7 +122,11 @@ public final class Controller implements ViewObserver {
             if (!(model.getCurrentPlayer().canSuspect())) {
                 view.drawNotification("You can't do an hypotesis now because you aren't in a room.", IconType.ERROR);
             } else {
-                this.view.switchScene("GUESS#" + model.getCurrentPlayer().getRoom().get()); // GUESS#Bedroom
+
+                GuessAccuseDialog.createGuessAccuseDialog("guess", model.getCurrentPlayer());
+                // this.view.switchScene("GUESS#" +
+                // model.getCurrentPlayer().getRoom().get().toString()); //
+                // GUESS#Bedroom
             }
         }
     }
@@ -128,7 +137,12 @@ public final class Controller implements ViewObserver {
             if (!(model.getCurrentPlayer().getRoom().isPresent())) {
                 view.drawNotification("You can't accuse now because you aren't in a room.", IconType.ERROR);
             } else {
-                this.view.switchScene("ACCUSE#" + model.getCurrentPlayer().getRoom().get()); // ACCUSE#Bedroom
+
+                GuessAccuseDialog.createGuessAccuseDialog("accuse", model.getCurrentPlayer());
+                // this.view.switchScene("ACCUSE#" +
+                // model.getCurrentPlayer().getRoom().get().toString()); //
+                // ACCUSE#Bedroom
+
             }
         }
     }
@@ -163,7 +177,8 @@ public final class Controller implements ViewObserver {
     @Override
     public void quitClick() {
         if (!vittoria) {
-            Notification.showExitOption(this);
+            SaveDialog.createSaveDialog();
+            // Notification.showExitOption(this);
         }
     }
 
@@ -293,7 +308,8 @@ public final class Controller implements ViewObserver {
 
                 for (final PlayerInfo ps : model.getPlayers()) {
                     if (ps != model.getCurrentPlayer() && ps != sol.get().getX()) {
-                        ps.addHistoryEvent("Player " + model.getCurrentPlayer().getName()
+                        ps.addHistoryEvent("Player " + model.getCurrentPlayer().getName().toString()
+
                                 + "tried to guess the solution with the cards: " + s + " " + a + " " + p + " player "
                                 + sol.get().getX().getName() + "showed him a card");
                     }
@@ -320,10 +336,7 @@ public final class Controller implements ViewObserver {
      * Manage the closing with or without saving.
      */
     public void gameFinished() {
-        if (model != null) {
-            model.endGame();
-        }
-        view.switchScene("MENUSCENE");
+        this.backToMenu();
     }
 
     private void playGame() {
@@ -343,7 +356,9 @@ public final class Controller implements ViewObserver {
                 if (model.getCurrentPlayer().canSuspect()) {
                     sol = model.getAIManager().generateSuspect();
                     final Optional<Pair<PlayerInfo, Card>> card = model.disproveSuspect(sol);
+
                     final String strAI = "The AI player: " + model.getCurrentPlayer().getName();
+
                     if (card.isPresent()) {
                         view.drawNotification(strAI + " have done an hipotesy with the cards: " + sol.getRoom() + ", "
                                 + sol.getCharacter() + ", " + sol.getWeapon() + ".\n" + card.get().getX().getName()
@@ -368,12 +383,14 @@ public final class Controller implements ViewObserver {
                                     IconType.INFO);
                             giveUp();
                         }
+
                     } else {
                         endTurnClick();
                     }
                 } else {
                     endTurnClick();
                 }
+
             } else {
                 view.showReachableRooms(stanze, dado);
             }
@@ -439,7 +456,9 @@ public final class Controller implements ViewObserver {
 
     @Override
     public void showCardsClick() {
-        Notification.createCardsDialog(Sets.union(model.getCurrentPlayer().getCards(), model.getCommonCards()));
+        CardsDialog.createCardsDialog(model.getCurrentPlayer().getCards());
+        // Notification.createCardsDialog(Sets.union(model.getCurrentPlayer().getCards(),
+        // model.getCommonCards()));
     }
 
     @Override
