@@ -332,7 +332,6 @@ public final class Controller implements ViewObserver {
             pAttual = model.getCurrentPlayer();
             view.updateNextPlayerView(pAttual);
             dado = model.rollDices();
-            view.drawNotification("Dice result: " + dado, IconType.YES);
             final Set<RoomCard> stanze = model.getReachableRooms(dado);
             if (pAttual.getType() == PlayerType.AI) {
                 final RoomCard r = model.getAIManager().chooseDestination(dado);
