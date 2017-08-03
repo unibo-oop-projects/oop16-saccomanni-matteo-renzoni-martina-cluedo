@@ -11,7 +11,6 @@ import javafx.geometry.Side;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.ListCell;
-import javafx.scene.control.ComboBox;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextArea;
 import javafx.scene.image.Image;
@@ -27,7 +26,6 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 import javafx.util.Callback;
-import javafx.scene.layout.RowConstraints;
 import model.board.Position;
 import model.cards.Card;
 import model.player.PlayerInfo;
@@ -61,10 +59,6 @@ public final class BoardScene {
 
     private static ImageView avatar = new ImageView();
     private static Clues clues = new Clues(SCREEN_H * NUM50 / 100);
-
-    private static final ObservableList<String> ITEMS = FXCollections.observableArrayList();
-    private static ImageView avatar;
-
 
     private static TextArea ta = new TextArea();
 
@@ -283,9 +277,6 @@ public final class BoardScene {
 
         listView.getItems().clear();
         list.forEach(listView.getItems()::add);
-
-        //ITEMS.setAll(list);
-        //listView.setItems(ITEMS);
 
     }
 

@@ -61,24 +61,6 @@ public enum RoomCard implements Card {
         this.name = name;
     }
 
-    /**
-     * Method which transform from the string to the card.
-     * 
-     * @param s
-     *            string of the name.
-     * @return the card.
-     */
-    public static Card getCardFromString(final String s) {
-        // TODO DA RIMUOVERE!!!
-        System.out.println("getroom from string " + s);
-        for (final Card c : getRoomCards()) {
-            if (c.toString().equals(s)) {
-                return c;
-            }
-        }
-        return null;
-    }
-
     @Override
     public String toString() {
         return this.name;
