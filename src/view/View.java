@@ -2,12 +2,10 @@ package view;
 
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import model.board.Position;
 import model.cards.Card;
 import model.player.PlayerInfo;
 import utilities.enumerations.IconType;
-import utilities.enumerations.RoomCard;
 
 /**
  * 
@@ -32,14 +30,12 @@ public interface View {
     void showExitSave();
 
     /**
-     * Show on screen the list of reachable rooms.
+     * Show on screen the list of rooms.
      * 
-     * @param r
-     *            reachable rooms.
      * @param d
      *            dice result.
      */
-    void showReachableRooms(Set<RoomCard> r, int d);
+    void showRooms(int d);
 
     /**
      * Change position of a player if it move.

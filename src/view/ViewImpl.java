@@ -4,13 +4,11 @@ import java.awt.Toolkit;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import javafx.application.Application;
 import model.board.Position;
 import model.cards.Card;
 import model.player.PlayerInfo;
 import utilities.enumerations.IconType;
-import utilities.enumerations.RoomCard;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.image.Image;
@@ -156,9 +154,8 @@ public class ViewImpl extends Application implements View {
     }
 
     @Override
-    public void showReachableRooms(final Set<RoomCard> r, final int d) {
+    public void showRooms(final int d) {
         ChooseDialog.createChooseDialog(d);
-        // Notification.drawDialogType("choose");
     }
 
     @Override

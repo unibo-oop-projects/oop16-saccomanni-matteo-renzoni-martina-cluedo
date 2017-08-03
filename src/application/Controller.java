@@ -15,7 +15,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import com.google.common.base.Optional;
 import com.google.common.collect.Sets;
 
@@ -223,30 +222,24 @@ public final class Controller implements ViewObserver {
      *            figure the Character which is supposed to be the killer.
      */
     public void accuse(final RoomCard stanza, final WeaponCard arma, final CharacterCard personaggio) {
-        String str = "";
         final boolean win = model.checkSolution(new SolutionImpl(personaggio, arma, stanza));
         for (final PlayerInfo p : model.getPlayers()) {
-            if (p.getName().equals(personaggio)) {
-
-                view.updatePlayerPosition(p.getName().toString(), p.getPosition());
-            }
+            view.updatePlayerPosition(p.getName().toString(), p.getPosition());
         }
         if (win) {
             vittoria = true;
-            str = "Accuse : vittory of the player" + model.getCurrentPlayer().getName() + " with the cards: " + stanza
-                    + " " + arma + " " + personaggio;
-            PlayMusic.getInstance().play("/sounds/win.wav", false);
-            view.drawNotification(str, IconType.INFO);
             for (final PlayerInfo p : model.getPlayers()) {
-                p.addHistoryEvent(str);
+                p.addHistoryEvent("Accuse : vittory of the player" + model.getCurrentPlayer().getName()
+                        + " with the cards: " + stanza + " " + arma + " " + personaggio);
             }
+            PlayMusic.getInstance().play("/sounds/win.wav", false);
             view.drawNotification("The player" + model.getCurrentPlayer().getName()
                     + " guessed the solution and win the game! Game is over!", IconType.WINNER);
             view.switchScene("MENUSCENE");
         } else {
-            str = "Accuse: lose of the player " + model.getCurrentPlayer().getName() + " with the cards: " + stanza
-                    + " " + arma + " " + personaggio;
             PlayMusic.getInstance().play("/sounds/lose.wav", false);
+            final String str = "Accuse: lose of the player " + model.getCurrentPlayer().getName() + " with the cards: "
+                    + stanza + " " + arma + " " + personaggio;
             view.drawNotification(str, IconType.ERROR);
             for (final PlayerInfo p : model.getPlayers()) {
                 p.addHistoryEvent(str);
@@ -276,10 +269,7 @@ public final class Controller implements ViewObserver {
             final Optional<Pair<PlayerInfo, Card>> sol = model.disproveSuspect(guess);
             this.model.getAIManager().collectClue(model.getCurrentPlayer(), guess, sol);
             for (final PlayerInfo player : model.getPlayers()) {
-
-                if (player.getName().equals(p)) {
-                    view.updatePlayerPosition(player.getName().toString(), player.getPosition());
-                }
+                view.updatePlayerPosition(player.getName().toString(), player.getPosition());
             }
             if (sol.isPresent()) {
                 str = "Hypothesis : descovered card --> " + sol.get().getY() + " belonging to "
@@ -327,21 +317,22 @@ public final class Controller implements ViewObserver {
     }
 
     private void playGame() {
-        PlayerInfo pAttual;
+        final PlayerInfo pAttual = model.getCurrentPlayer();
         if (!vittoria) {
-            pAttual = model.getCurrentPlayer();
             view.updateNextPlayerView(pAttual);
             dado = model.rollDices();
-            final Set<RoomCard> stanze = model.getReachableRooms(dado);
             if (pAttual.getType() == PlayerType.AI) {
                 final RoomCard r = model.getAIManager().chooseDestination(dado);
                 model.movePlayer(r, dado);
-                view.updatePlayerPosition(model.getCurrentPlayer().getName().toString(),
-                        model.getCurrentPlayer().getPosition());
+                view.updatePlayerPosition(this.model.getCurrentPlayer().getName().toString(),
+                        this.model.getCurrentPlayer().getPosition());
                 Solution sol = null;
                 if (model.getCurrentPlayer().canSuspect()) {
                     sol = model.getAIManager().generateSuspect();
                     final Optional<Pair<PlayerInfo, Card>> card = model.disproveSuspect(sol);
+                    for (final PlayerInfo p : model.getPlayers()) {
+                        view.updatePlayerPosition(p.getName().toString(), p.getPosition());
+                    }
                     final String strAI = "The AI player: " + model.getCurrentPlayer().getName();
                     if (card.isPresent()) {
                         view.drawNotification(strAI + " have done an hipotesy with the cards: " + sol.getRoom() + ", "
@@ -355,7 +346,11 @@ public final class Controller implements ViewObserver {
                     model.getAIManager().collectClue(model.getCurrentPlayer(), sol, card);
                     if (model.getAIManager().wantToAccuse()) {
                         sol = model.getAIManager().giveSolution();
-                        if (model.checkSolution(sol)) {
+                        final boolean result = model.checkSolution(sol);
+                        for (final PlayerInfo p : model.getPlayers()) {
+                            view.updatePlayerPosition(p.getName().toString(), p.getPosition());
+                        }
+                        if (result) {
                             PlayMusic.getInstance().play("/sounds/win.wav", false);
                             view.drawNotification(strAI + " win the game with the cards: " + sol.getRoom() + ", "
                                     + sol.getCharacter() + ", " + sol.getWeapon() + ".", IconType.WINNER);
@@ -375,7 +370,7 @@ public final class Controller implements ViewObserver {
                     endTurnClick();
                 }
             } else {
-                view.showReachableRooms(stanze, dado);
+                view.showRooms(dado);
             }
         } else {
             view.drawNotification("PARTITA TERMINATA", IconType.GAMEOVER);
