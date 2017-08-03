@@ -17,6 +17,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import com.google.common.base.Optional;
+import com.google.common.collect.Sets;
+
 import model.GameInit;
 import model.CareMementoTaker;
 import model.Model;
@@ -65,7 +67,7 @@ public final class Controller implements ViewObserver {
                 view.drawNotification("Can't create savings folder!", IconType.ERROR);
             }
         }
-        PlayMusic.getInstance().play("/sounds/song3.wav", true);
+        PlayMusic.getInstance().play("/sounds/song.wav", true);
         dado = 0;
     }
 
@@ -108,7 +110,6 @@ public final class Controller implements ViewObserver {
     public void uploadClick() {
         if (!savedGameList().isEmpty()) {
             UploadDialog.createUploadDialog(savedGameList());
-            // Notification.drawUploadDialog(savedGameList());
         } else {
             view.drawNotification("There aren't games to rescue, create a new one! Click 'NEW GAME'!", IconType.INFO);
         }
@@ -120,11 +121,7 @@ public final class Controller implements ViewObserver {
             if (!(model.getCurrentPlayer().canSuspect())) {
                 view.drawNotification("You can't do an hypotesis now because you aren't in a room.", IconType.ERROR);
             } else {
-
                 GuessAccuseDialog.createGuessAccuseDialog("guess", model.getCurrentPlayer());
-                // this.view.switchScene("GUESS#" +
-                // model.getCurrentPlayer().getRoom().get().toString()); //
-                // GUESS#Bedroom
             }
         }
     }
@@ -135,12 +132,7 @@ public final class Controller implements ViewObserver {
             if (!(model.getCurrentPlayer().getRoom().isPresent())) {
                 view.drawNotification("You can't accuse now because you aren't in a room.", IconType.ERROR);
             } else {
-
                 GuessAccuseDialog.createGuessAccuseDialog("accuse", model.getCurrentPlayer());
-                // this.view.switchScene("ACCUSE#" +
-                // model.getCurrentPlayer().getRoom().get().toString()); //
-                // ACCUSE#Bedroom
-
             }
         }
     }
@@ -176,7 +168,6 @@ public final class Controller implements ViewObserver {
     public void quitClick() {
         if (!vittoria) {
             SaveDialog.createSaveDialog();
-            // Notification.showExitOption(this);
         }
     }
 
@@ -234,7 +225,6 @@ public final class Controller implements ViewObserver {
     public void accuse(final RoomCard stanza, final WeaponCard arma, final CharacterCard personaggio) {
         String str = "";
         final boolean win = model.checkSolution(new SolutionImpl(personaggio, arma, stanza));
-
         for (final PlayerInfo p : model.getPlayers()) {
             if (p.getName().equals(personaggio)) {
 
@@ -306,8 +296,7 @@ public final class Controller implements ViewObserver {
 
                 for (final PlayerInfo ps : model.getPlayers()) {
                     if (ps != model.getCurrentPlayer() && ps != sol.get().getX()) {
-                        ps.addHistoryEvent("Player " + model.getCurrentPlayer().getName().toString()
-
+                        ps.addHistoryEvent("Player " + model.getCurrentPlayer().getName()
                                 + "tried to guess the solution with the cards: " + s + " " + a + " " + p + " player "
                                 + sol.get().getX().getName() + "showed him a card");
                     }
@@ -354,9 +343,7 @@ public final class Controller implements ViewObserver {
                 if (model.getCurrentPlayer().canSuspect()) {
                     sol = model.getAIManager().generateSuspect();
                     final Optional<Pair<PlayerInfo, Card>> card = model.disproveSuspect(sol);
-
                     final String strAI = "The AI player: " + model.getCurrentPlayer().getName();
-
                     if (card.isPresent()) {
                         view.drawNotification(strAI + " have done an hipotesy with the cards: " + sol.getRoom() + ", "
                                 + sol.getCharacter() + ", " + sol.getWeapon() + ".\n" + card.get().getX().getName()
@@ -375,20 +362,19 @@ public final class Controller implements ViewObserver {
                                     + sol.getCharacter() + ", " + sol.getWeapon() + ".", IconType.WINNER);
                             gameFinished();
                         } else {
+                            PlayMusic.getInstance().play("/sounds/lose.wav", false);
                             view.drawNotification(
                                     strAI + " tried the final accuse with the cards: " + sol.getRoom() + ", "
                                             + sol.getCharacter() + ", " + sol.getWeapon() + " and lose the game.",
                                     IconType.INFO);
                             giveUp();
                         }
-
                     } else {
                         endTurnClick();
                     }
                 } else {
                     endTurnClick();
                 }
-
             } else {
                 view.showReachableRooms(stanze, dado);
             }
@@ -454,9 +440,7 @@ public final class Controller implements ViewObserver {
 
     @Override
     public void showCardsClick() {
-        CardsDialog.createCardsDialog(model.getCurrentPlayer().getCards());
-        // Notification.createCardsDialog(Sets.union(model.getCurrentPlayer().getCards(),
-        // model.getCommonCards()));
+        CardsDialog.createCardsDialog(Sets.union(model.getCurrentPlayer().getCards(), model.getCommonCards()));
     }
 
     @Override

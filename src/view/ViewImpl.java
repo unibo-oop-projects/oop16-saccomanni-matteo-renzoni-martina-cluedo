@@ -28,7 +28,7 @@ import view.setupgame.SetUpGameScene;
  */
 public class ViewImpl extends Application implements View {
 
-    private static final String ICON = "images/logo.jpg";
+    private static final String ICON = "images/icon.png";
     /**
      * Magic number for the dimension of the image.
      */

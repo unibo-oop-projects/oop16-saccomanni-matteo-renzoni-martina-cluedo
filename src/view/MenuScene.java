@@ -66,7 +66,7 @@ public final class MenuScene {
             PlayMusic.getInstance().changeMute();
         });
 
-        final ImageView iv = new ImageView(new Image("/images/initlogo.jpg"));
+        final ImageView iv = new ImageView(new Image("/images/logo.png"));
         iv.setPreserveRatio(true);
         iv.setFitHeight(NUM300);
         label.setGraphic(iv);
@@ -81,7 +81,6 @@ public final class MenuScene {
 
         exit.setOnAction(e -> {
             CloseDialog.createCloseDialog();
-            //Notification.drawDialogType("close");
         });
 
         newgame.setOnAction(e -> {
@@ -98,7 +97,5 @@ public final class MenuScene {
         });
 
         return pane;
-
     }
-
 }
