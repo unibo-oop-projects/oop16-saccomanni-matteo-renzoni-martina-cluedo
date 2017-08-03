@@ -393,6 +393,7 @@ public final class Controller implements ViewObserver {
                 final InputStream bstream2 = new BufferedInputStream(file2);
                 final ObjectInputStream ostream2 = new ObjectInputStream(bstream2);
                 final ModelMemento meme = (ModelMemento) ostream2.readObject();
+                ostream2.close();
                 model = GameInit.getInstance().loadGame(meme);
                 final boolean success = new File(SAVING_DIR_PATH + gamename).delete();
                 if (!success) {
@@ -402,7 +403,6 @@ public final class Controller implements ViewObserver {
                 for (final PlayerInfo p : model.getPlayers()) {
                     text += "\n" + p.getName();
                 }
-                ostream2.close();
                 view.drawNotification("I TURNI SONO  .... " + text, IconType.INFO);
                 view.drawNotification("It's " + model.getCurrentPlayer().getName() + " turn.", IconType.INFO);
                 this.view.switchScene("BOARDSCENE", model.getPlayers());
