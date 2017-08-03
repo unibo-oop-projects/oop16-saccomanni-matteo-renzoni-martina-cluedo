@@ -77,6 +77,7 @@ public class ViewImpl extends Application implements View {
     public void start(final Stage arg0) {
         ViewImpl.setPrimaryStage(arg0);
         final Scene scene = new Scene(MenuScene.createPane());
+        scene.getStylesheets().add("/style/style.css");
         getPrimaryStage().setHeight(SCREEN_H);
         getPrimaryStage().setWidth(SCREEN_W);
         getPrimaryStage().getIcons().add(new Image(ICON));

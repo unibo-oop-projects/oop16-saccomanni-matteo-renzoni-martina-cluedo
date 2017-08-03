@@ -56,6 +56,7 @@ public final class PlayMusic {
                 }).start();
             } else {
                 backgroundMusic = new BackGroundMusic(fileName);
+                backgroundMusic.start();
             }
         }
     }
@@ -66,6 +67,15 @@ public final class PlayMusic {
     public void changeMute() {
         this.mute = !this.mute;
         backgroundMusic.mute(this.mute);
+    }
+
+    /**
+     * Returns if the music is activated or not.
+     * 
+     * @return true if it's muted, false otherwise
+     */
+    public boolean isMute() {
+        return this.mute;
     }
 
     private class BackGroundMusic extends Thread {

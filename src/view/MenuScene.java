@@ -1,101 +1,88 @@
 package view;
 
+import java.awt.Toolkit;
+
 import application.Controller;
 import application.PlayMusic;
 import application.ViewObserver;
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
-import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.layout.GridPane;
+import javafx.scene.layout.VBox;
 import view.drawwindow.CloseDialog;
 
 /**
- * First scene.
- *
+ * Initial menu scene.
  */
 public final class MenuScene {
-    /**
-     * Magic number for the dimension of the image.
-     */
-    public static final int NUM300 = 300;
-    /**
-     * Magic number for the distance between the buttons.
-     */
-    public static final int NUM30 = 30;
-    /**
-     * Magic number for the dimension of the icon in the button mute.
-     */
-    public static final int NUM20 = 20;
-    /**
-     * Magic number for manage the columns in grid pane.
-     */
-    public static final int NUM5 = 5;
+    private static final double SCREEN_H = Toolkit.getDefaultToolkit().getScreenSize().getHeight();
+    private static final double IMAGE_DIMENSION = SCREEN_H * 0.3;
+    private static final double BUTTON_DISTANCE = 30;
+    private static final double ICON_DIMENSION = 20;
 
     private MenuScene() {
-
     }
 
     /**
-     * Method which create the menù scene.
+     * Method which creates the menu scene.
      * 
      * @return parent to show.
      */
     public static Parent createPane() {
         final ViewObserver observer = Controller.getController();
-
-        final GridPane pane = new GridPane();
-        pane.setAlignment(Pos.CENTER);
-        final Button exit = new Button("EXIT APP");
-        final Button newgame = new Button("NEW GAME");
-        final Button loadgame = new Button("LOAD GAME");
-        final Button instruction = new Button("INSTRUCTIONS");
-        final Label label = new Label();
-        final Button mute = new Button("MUTE");
-
-        ImageView muteIm = new ImageView();
-        muteIm = new ImageView("images/mute.jpg");
-        muteIm.setFitHeight(NUM20);
+        final VBox rootPane = new VBox();
+        rootPane.setAlignment(Pos.CENTER);
+        final Button btnNewGame = new Button("NEW GAME");
+        final Button btnLoadGame = new Button("LOAD GAME");
+        final Button btnInstructions = new Button("INSTRUCTIONS");
+        final Button btnExit = new Button("EXIT");
+        final Button btnMute = new Button("MUTE MUSIC");
+        final ImageView muteIm = new ImageView("images/soundOn.png");
+        muteIm.setFitHeight(ICON_DIMENSION);
         muteIm.setPreserveRatio(true);
-        mute.setGraphic(muteIm);
-        mute.setText("Set the game mute.");
-        mute.setAlignment(Pos.TOP_RIGHT);
-        mute.setOnAction(e -> {
+        btnMute.setGraphic(muteIm);
+        btnMute.setOnAction(e -> {
             PlayMusic.getInstance().changeMute();
+            if (PlayMusic.getInstance().isMute()) {
+                muteIm.setImage(new Image("images/soundOff.png"));
+                btnMute.setText("PLAY MUSIC");
+            } else {
+                muteIm.setImage(new Image("images/soundOff.png"));
+                btnMute.setText("MUTE MUSIC");
+            }
         });
+        final ImageView imgLogo = new ImageView(new Image("/images/logo.png"));
+        imgLogo.setPreserveRatio(true);
+        imgLogo.setFitHeight(IMAGE_DIMENSION);
+        rootPane.getChildren().add(imgLogo);
+        VBox.setMargin(imgLogo, new Insets(0, 0, imgLogo.getFitHeight() / 4, 0));
+        rootPane.getChildren().add(btnNewGame);
+        rootPane.getChildren().add(btnLoadGame);
+        rootPane.getChildren().add(btnInstructions);
+        rootPane.getChildren().add(btnExit);
+        rootPane.getChildren().add(btnMute);
+        rootPane.setSpacing(BUTTON_DISTANCE);
 
-        final ImageView iv = new ImageView(new Image("/images/logo.png"));
-        iv.setPreserveRatio(true);
-        iv.setFitHeight(NUM300);
-        label.setGraphic(iv);
-
-        pane.add(mute, 0, 0);
-        pane.add(iv, 0, 1);
-        pane.add(newgame, 0, 2);
-        pane.add(loadgame, 0, 3);
-        pane.add(instruction, 0, 4);
-        pane.add(exit, 0, NUM5);
-        pane.setVgap(NUM30);
-
-        exit.setOnAction(e -> {
+        btnExit.setOnAction(e -> {
             CloseDialog.createCloseDialog();
         });
 
-        newgame.setOnAction(e -> {
+        btnNewGame.setOnAction(e -> {
             observer.newGameClick();
         });
 
-        loadgame.setOnAction(e -> {
+        btnLoadGame.setOnAction(e -> {
             observer.uploadClick();
         });
 
-        instruction.setOnAction(e -> {
+        btnInstructions.setOnAction(e -> {
             // la view aprirà un file di testo con tutte le istruzioni.
             // --> View.setInstruction();
         });
 
-        return pane;
+        return rootPane;
     }
 }
