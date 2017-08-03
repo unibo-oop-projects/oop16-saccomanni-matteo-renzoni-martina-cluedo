@@ -121,7 +121,7 @@ public final class Controller implements ViewObserver {
                 view.drawNotification("You can't do an hypotesis now because you aren't in a room.", IconType.ERROR);
             } else {
 
-                GuessAccuseDialog.createGuessAccuseDialog("guess", model.getCurrentPlayer());
+                GuessAccuseDialog.createGuessAccuseDialog(true, model.getCurrentPlayer());
                 // this.view.switchScene("GUESS#" +
                 // model.getCurrentPlayer().getRoom().get().toString()); //
                 // GUESS#Bedroom
@@ -136,7 +136,7 @@ public final class Controller implements ViewObserver {
                 view.drawNotification("You can't accuse now because you aren't in a room.", IconType.ERROR);
             } else {
 
-                GuessAccuseDialog.createGuessAccuseDialog("accuse", model.getCurrentPlayer());
+                GuessAccuseDialog.createGuessAccuseDialog(false, model.getCurrentPlayer());
                 // this.view.switchScene("ACCUSE#" +
                 // model.getCurrentPlayer().getRoom().get().toString()); //
                 // ACCUSE#Bedroom
@@ -238,7 +238,7 @@ public final class Controller implements ViewObserver {
         for (final PlayerInfo p : model.getPlayers()) {
             if (p.getName().equals(personaggio)) {
 
-                view.updatePlayerPosition(p.getName().toString(), p.getPosition());
+                view.updatePlayerPosition(p);
             }
         }
         if (win) {
@@ -288,7 +288,7 @@ public final class Controller implements ViewObserver {
             for (final PlayerInfo player : model.getPlayers()) {
 
                 if (player.getName().equals(p)) {
-                    view.updatePlayerPosition(player.getName().toString(), player.getPosition());
+                    view.updatePlayerPosition(player);
                 }
             }
             if (sol.isPresent()) {
@@ -348,8 +348,7 @@ public final class Controller implements ViewObserver {
             if (pAttual.getType() == PlayerType.AI) {
                 final RoomCard r = model.getAIManager().chooseDestination(dado);
                 model.movePlayer(r, dado);
-                view.updatePlayerPosition(model.getCurrentPlayer().getName().toString(),
-                        model.getCurrentPlayer().getPosition());
+                view.updatePlayerPosition(model.getCurrentPlayer());
                 Solution sol = null;
                 if (model.getCurrentPlayer().canSuspect()) {
                     sol = model.getAIManager().generateSuspect();
@@ -401,8 +400,7 @@ public final class Controller implements ViewObserver {
     @Override
     public void chooseRoom(final RoomCard selectedRoom) {
         model.movePlayer(selectedRoom, dado);
-        view.updatePlayerPosition(model.getCurrentPlayer().getName().toString(),
-                model.getCurrentPlayer().getPosition());
+        view.updatePlayerPosition(model.getCurrentPlayer());
     }
 
     @Override

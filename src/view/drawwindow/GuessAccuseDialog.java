@@ -79,12 +79,12 @@ public final class GuessAccuseDialog {
     /**
      * Creaction of the pane for the dialog.
      * 
-     * @param type
-     *            string to differenciate from guess or accuse.
+     * @param i
+     *            boolean to differenciate from guess or accuse.
      * @param p
      *            current player
      */
-    public static void createGuessAccuseDialog(final String type, final PlayerInfo p) {
+    public static void createGuessAccuseDialog(final boolean i, final PlayerInfo p) {
 
         final BorderPane bPane = new BorderPane();
         final GridPane pane = new GridPane();
@@ -114,15 +114,10 @@ public final class GuessAccuseDialog {
         final Stage dialog = new Stage();
         dialog.initStyle(StageStyle.UNDECORATED);
 
-        switch (type) {
-        case "guess":
+        if (i) {
             bPane.setTop(new Label("Choose the character, the weapon and the room for your hypothesis."));
-            break;
-        case "accuse":
+        } else {
             bPane.setTop(new Label("Choose the character, the weapon and the room for your formal accuse."));
-            break;
-        default:
-            break;
         }
 
         final ComboBox<Card> comboBoxRoom = new ComboBox<>();
@@ -200,15 +195,10 @@ public final class GuessAccuseDialog {
             final WeaponCard wea = (WeaponCard) (comboBoxWea.getValue());
             final RoomCard room = (RoomCard) (comboBoxRoom.getValue());
 
-            switch (type) {
-            case "guess":
+            if (i) {
                 Controller.getController().guess(room, wea, cha);
-                break;
-            case "accuse":
+            } else {
                 Controller.getController().accuse(room, wea, cha);
-                break;
-            default:
-                break;
             }
 
         });

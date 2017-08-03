@@ -3,7 +3,6 @@ package view;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import model.board.Position;
 import model.cards.Card;
 import model.player.PlayerInfo;
 import utilities.enumerations.IconType;
@@ -46,10 +45,8 @@ public interface View {
      * 
      * @param p
      *            player to update the position.
-     * @param pos
-     *            new position of the player to update in the view.
      */
-    void updatePlayerPosition(String p, Position pos);
+    void updatePlayerPosition(PlayerInfo p);
 
     /**
      * Show the list of saved game on screen.

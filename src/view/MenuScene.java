@@ -93,8 +93,7 @@ public final class MenuScene {
         });
 
         instruction.setOnAction(e -> {
-            // la view aprirà un file di testo con tutte le istruzioni.
-            // --> View.setInstruction();
+
         });
 
         return pane;

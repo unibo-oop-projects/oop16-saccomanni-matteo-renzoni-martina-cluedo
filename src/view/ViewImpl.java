@@ -6,7 +6,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import javafx.application.Application;
-import model.board.Position;
 import model.cards.Card;
 import model.player.PlayerInfo;
 import utilities.enumerations.IconType;
@@ -135,10 +134,10 @@ public class ViewImpl extends Application implements View {
     }
 
     @Override
-    public void updatePlayerPosition(final String p, final Position pos) {
-        if (playersImage.containsKey(p)) {
+    public void updatePlayerPosition(final PlayerInfo p) {
+        if (playersImage.containsKey(p.getName().toString())) {
 
-            BoardScene.updatePlayerPos(playersImage.get(p), pos);
+            BoardScene.updatePlayerPos(playersImage.get(p.getName().toString()), p.getPosition());
         }
     }
 
