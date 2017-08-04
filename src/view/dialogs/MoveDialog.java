@@ -1,4 +1,4 @@
-package view.drawwindow;
+package view.dialogs;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -34,7 +34,7 @@ import view.ViewImpl;
  * Dialog to choose the room to approach.
  *
  */
-public final class ChooseDialog {
+public final class MoveDialog {
     /**
      * Magic number for the dimension of the stage of the dialog box (width
      * dim).
@@ -64,7 +64,7 @@ public final class ChooseDialog {
     /**
      * Constructor.
      */
-    private ChooseDialog() {
+    private MoveDialog() {
 
     }
 

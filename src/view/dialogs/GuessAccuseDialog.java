@@ -1,4 +1,4 @@
-package view.drawwindow;
+package view.dialogs;
 
 import java.awt.Toolkit;
 import java.util.Locale;
@@ -36,7 +36,7 @@ public final class GuessAccuseDialog {
 
     private static final double SCREEN_H = Toolkit.getDefaultToolkit().getScreenSize().getHeight();
     private static final double STAGE_H = SCREEN_H * 0.4;
-    private static final int NUM33 = 33;
+    private static final int COL_W = 33;
     private static final int PADDING = 20;
     private static final int COMBO_W = 150;
 
@@ -89,11 +89,11 @@ public final class GuessAccuseDialog {
         final GridPane innerPane = new GridPane();
 
         final ColumnConstraints c1 = new ColumnConstraints();
-        c1.setPercentWidth(NUM33);
+        c1.setPercentWidth(COL_W);
         final ColumnConstraints c2 = new ColumnConstraints();
-        c2.setPercentWidth(NUM33);
+        c2.setPercentWidth(COL_W);
         final ColumnConstraints c3 = new ColumnConstraints();
-        c3.setPercentWidth(NUM33);
+        c3.setPercentWidth(COL_W);
         innerPane.getColumnConstraints().addAll(c1, c2, c3);
         innerPane.setAlignment(Pos.CENTER);
         innerPane.setHgap(PADDING);

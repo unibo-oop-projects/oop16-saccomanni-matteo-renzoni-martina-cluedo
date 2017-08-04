@@ -1,4 +1,4 @@
-package view.drawwindow;
+package view.dialogs;
 
 import application.Controller;
 import javafx.geometry.Insets;

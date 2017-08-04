@@ -1,4 +1,4 @@
-package view.drawwindow;
+package view.dialogs;
 
 import java.util.ArrayList;
 import java.util.List;
