@@ -1,14 +1,10 @@
-package view.drawwindow;
+package view.dialogs;
 
-import java.util.ArrayList;
-import java.util.List;
 import application.Controller;
 import javafx.geometry.Insets;
-import javafx.geometry.Pos;
 import javafx.geometry.Side;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.layout.Background;
@@ -19,7 +15,6 @@ import javafx.scene.layout.BackgroundSize;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
-import javafx.scene.layout.RowConstraints;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
@@ -27,94 +22,79 @@ import utilities.enumerations.IconType;
 import view.ViewImpl;
 
 /**
- * Dialog to upload a game.
+ * Dialog to save the game.
  *
  */
-public final class UploadDialog {
+public final class SaveDialog {
     /**
      * Magic number for the dimension of the stage of the dialog box (width
      * dim).
      */
-    public static final int NUM500 = 500;
+    public static final int NUM430 = 430;
     /**
      * Magic number for the dimension of the stage of the dialog box (height
      * dim).
      */
-    public static final int NUM200 = 200;
+    public static final int NUM90 = 90;
     /**
      * Magic number for the dimension of the image.
      */
     public static final int NUM33 = 33;
-    /**
-     * Magic number for the dimension of the image.
-     */
-    public static final int NUM40 = 40;
-    /**
-     * Magic number for the dimension of the image.
-     */
-    public static final int NUM60 = 60;
-
 
     /**
      * Constructor.
      */
-    private UploadDialog() {
+    private SaveDialog() {
 
     }
 
     /**
      * Creaction of the pane for the dialog.
-     * 
-     * @param l
-     *            list of saved game.
      */
-    public static void createUploadDialog(final List<String> l) {
+    public static void createSaveDialog() {
 
-        final BorderPane bPane = new BorderPane();
-        final GridPane pane = new GridPane();
+        final BorderPane pane = new BorderPane();
 
-        pane.setAlignment(Pos.CENTER);
-        pane.setMinSize(NUM500, NUM200);
-        pane.setPadding(new Insets(10, 10, 10, 10));
+        pane.setMinSize(NUM430, NUM90);
+        pane.setPadding(new Insets(10));
 
+        final Button save = new Button();
+        final Button cancel = new Button();
+        final Button exit = new Button();
+
+        final GridPane grid = new GridPane();
         final ColumnConstraints c1 = new ColumnConstraints();
         c1.setPercentWidth(NUM33);
         final ColumnConstraints c2 = new ColumnConstraints();
         c2.setPercentWidth(NUM33);
         final ColumnConstraints c3 = new ColumnConstraints();
         c3.setPercentWidth(NUM33);
-        pane.getColumnConstraints().addAll(c1, c2, c3);
-        final RowConstraints r1 = new RowConstraints();
-        r1.setPercentHeight(NUM60);
-        final RowConstraints r2 = new RowConstraints();
-        r2.setPercentHeight(NUM40);
-        pane.getRowConstraints().addAll(r1, r2);
+        grid.getColumnConstraints().addAll(c1, c2, c3);
 
-        final Button ok = new Button("OK");
-        final Button cancel = new Button("CANCEL");
-        pane.add(ok, 0, 1);
-        pane.add(cancel, 2, 1);
+        grid.add(save, 0, 0);
+        grid.add(exit, 1, 0);
+        grid.add(cancel, 2, 0);
+
         final Stage dialog = new Stage();
         dialog.initStyle(StageStyle.UNDECORATED);
 
-        bPane.setTop(new Label("Choose which game you want to resume."));
-        bPane.setCenter(pane);
+        pane.setTop(new Label("Do you want to save before exit?"));
+        save.setText("SAVE AND EXIT");
+        cancel.setText("BACK TO GAME");
+        exit.setText("EXIT WITHOUT SAVE");
 
-        final ComboBox<String> comboBox = new ComboBox<String>();
+        pane.setCenter(grid);
 
-        pane.add(comboBox, 1, 0);
-
-        for (final Object l2 : l) {
-            comboBox.getItems().add((String) l2);
-        }
-        comboBox.setValue("");
-
-        final List<ComboBox<String>> input = new ArrayList<>();
-        input.add(comboBox);
-
-        ok.setOnAction(e -> {
+        exit.setOnAction(e -> {
             dialog.close();
-            Controller.getController().resumeSelectedClick(((ComboBox<String>) (input.get(0))).getValue().toString());
+            Controller.getController().backToMenu();
+        });
+
+        save.setOnAction(e -> {
+            dialog.close();
+            Controller.getController().saveClick();
+            Controller.getController().backToMenu();
+            Notification.drawNotification(ViewImpl.getPrimaryStage(), "File saved.", IconType.INFO);
         });
         cancel.setOnAction(e -> {
             dialog.close();
@@ -128,11 +108,12 @@ public final class UploadDialog {
         pane.setBackground(new Background(new BackgroundImage(new Image(IconType.WINNER.getBackgound()),
                 BackgroundRepeat.REPEAT, BackgroundRepeat.REPEAT, pos, size)));
 
-        final Scene scene = new Scene(bPane);
+        final Scene scene = new Scene(pane);
         dialog.initOwner(ViewImpl.getPrimaryStage());
         dialog.setResizable(false);
         dialog.setScene(scene);
         dialog.initModality(Modality.APPLICATION_MODAL);
         dialog.show();
     }
+
 }

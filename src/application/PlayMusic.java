@@ -99,7 +99,7 @@ public final class PlayMusic {
             if (mute) {
                 clip.stop();
             } else {
-                clip.start();
+                clip.loop(Clip.LOOP_CONTINUOUSLY);
             }
         }
 

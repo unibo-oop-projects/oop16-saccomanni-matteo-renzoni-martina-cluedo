@@ -1,4 +1,4 @@
-package view.drawwindow;
+package view.dialogs;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Side;

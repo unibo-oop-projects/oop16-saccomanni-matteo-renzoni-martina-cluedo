@@ -36,10 +36,10 @@ import view.View;
 import view.ViewImpl;
 import view.board.BoardScene;
 import view.board.Clues;
-import view.drawwindow.CardsDialog;
-import view.drawwindow.GuessAccuseDialog;
-import view.drawwindow.SaveDialog;
-import view.drawwindow.UploadDialog;
+import view.dialogs.CardsDialog;
+import view.dialogs.GuessAccuseDialog;
+import view.dialogs.SaveDialog;
+import view.dialogs.UploadDialog;
 
 /**
  * Class Controller. This class use Singleton pattern.

@@ -4,6 +4,7 @@ import java.awt.Toolkit;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
 import javafx.application.Application;
 import model.cards.Card;
 import model.player.PlayerInfo;
@@ -15,8 +16,8 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCombination;
 import javafx.stage.Stage;
 import view.board.BoardScene;
-import view.drawwindow.ChooseDialog;
-import view.drawwindow.Notification;
+import view.dialogs.MoveDialog;
+import view.dialogs.Notification;
 import view.setupgame.SetUpGameScene;
 
 /**
@@ -150,7 +151,7 @@ public class ViewImpl extends Application implements View {
 
     @Override
     public void showRooms(final int d) {
-        ChooseDialog.createChooseDialog(d);
+        MoveDialog.createChooseDialog(d);
     }
 
     @Override

@@ -52,7 +52,7 @@ public final class SetUpGameScene {
         rootPane.setVgap(COL1_WIDTH);
         rootPane.setPrefSize(SCREEN_W, SCREEN_H);
 
-        final Label title = new Label("Choose the game characters:");
+        final Label title = new Label("Choose the game characters");
         title.getStyleClass().add("title");
         rootPane.add(title, 0, 0);
         GridPane.setHalignment(title, HPos.CENTER);
@@ -93,7 +93,7 @@ public final class SetUpGameScene {
             innerPane.add(lblName, 0, i);
 
             final ComboBox<String> cmbParticipate = new ComboBox<String>();
-            cmbParticipate.getItems().addAll("YES", "NO");
+            cmbParticipate.getItems().addAll("NO", "YES");
             cmbParticipate.setPrefWidth(100);
             cmbParticipate.setValue("NO");
             GridPane.setHalignment(cmbParticipate, HPos.CENTER);
