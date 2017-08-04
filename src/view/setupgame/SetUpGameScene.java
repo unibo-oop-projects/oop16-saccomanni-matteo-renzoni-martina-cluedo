@@ -93,7 +93,7 @@ public final class SetUpGameScene {
             innerPane.add(lblName, 0, i);
 
             final ComboBox<String> cmbParticipate = new ComboBox<String>();
-            cmbParticipate.getItems().addAll("YES", "NO");
+            cmbParticipate.getItems().addAll("NO", "YES");
             cmbParticipate.setPrefWidth(100);
             cmbParticipate.setValue("NO");
             GridPane.setHalignment(cmbParticipate, HPos.CENTER);

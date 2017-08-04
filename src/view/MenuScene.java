@@ -50,7 +50,7 @@ public final class MenuScene {
                 muteIm.setImage(new Image("images/soundOff.png"));
                 btnMute.setText("PLAY MUSIC");
             } else {
-                muteIm.setImage(new Image("images/soundOff.png"));
+                muteIm.setImage(new Image("images/soundOn.png"));
                 btnMute.setText("MUTE MUSIC");
             }
         });
