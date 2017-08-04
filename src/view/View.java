@@ -19,17 +19,12 @@ public interface View {
      * @param str
      *            string of what have to show.
      * @param icon
-     *            icon to show in the window.
+     *            icon to add in the window.
      */
     void drawNotification(String str, IconType icon);
 
     /**
-     * Method which show Exit or/and Save the play after quitclick.
-     */
-    void showExitSave();
-
-    /**
-     * Show on screen the list of rooms.
+     * Show on screen the list of rooms to choose where you want to move.
      * 
      * @param d
      *            dice result.
@@ -37,7 +32,7 @@ public interface View {
     void showRooms(int d);
 
     /**
-     * Change position of a player if it move.
+     * Change position of a player if he decided to move.
      * 
      * @param p
      *            player to update the position.
@@ -61,7 +56,7 @@ public interface View {
     void init(String... args);
 
     /**
-     * Switch the stage to change scene on screen.
+     * Switch the stage to menù scene or set up game scene.
      * 
      * @param newScene
      *            the new scene to show.
@@ -69,17 +64,15 @@ public interface View {
     void switchScene(String newScene);
 
     /**
-     * Switch the stage to change scene on screen with more paramiter.
+     * Switch the stage to board scene.
      * 
-     * @param newScene
-     *            the new scene to show
      * @param list
-     *            list of string
+     *            list of players
      */
-    void switchScene(String newScene, List<PlayerInfo> list);
+    void switchScene(List<PlayerInfo> list);
 
     /**
-     * Update avatar, notes and history for the player.
+     * Update avatar, notes, clues and history for the player in his turn.
      * 
      * @param pAttual
      *            the player which is the turn to update.
@@ -98,11 +91,12 @@ public interface View {
      * Remove pawn of the current player.
      * 
      * @param currentPlayer
-     *            current player.
+     *            current player to remove his pawn.
      */
     void removePawnPlayer(String currentPlayer);
 
     /**
+     * Get notes from view, to update Player informations.
      * 
      * @return the notes of the current player.
      */

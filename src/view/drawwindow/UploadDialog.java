@@ -114,7 +114,7 @@ public final class UploadDialog {
 
         ok.setOnAction(e -> {
             dialog.close();
-            Controller.getController().resumeSelectedClick(((ComboBox<?>) (input.get(0))).getValue().toString());
+            Controller.getController().resumeSelectedClick(((ComboBox<String>) (input.get(0))).getValue().toString());
         });
         cancel.setOnAction(e -> {
             dialog.close();

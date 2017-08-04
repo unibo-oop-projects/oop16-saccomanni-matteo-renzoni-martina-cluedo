@@ -90,9 +90,9 @@ public final class Controller implements ViewObserver {
     }
 
     /**
-     * Method which returns all the games saved.
+     * Method which returns the list of saved games.
      * 
-     * @return the list of the games saved.
+     * @return list of saved games.
      */
     private List<String> savedGameList() {
         final File dir = new File(SAVING_DIR_PATH);
@@ -136,12 +136,7 @@ public final class Controller implements ViewObserver {
         }
     }
 
-    /**
-     * Method that start a new game.
-     * 
-     * @param m
-     *            list of players selected from the view.
-     */
+    @Override
     public void setupNewGameClick(final Map<CharacterCard, PlayerType> m) {
         try {
             model = GameInit.getInstance().initGame(m);
@@ -151,7 +146,7 @@ public final class Controller implements ViewObserver {
             }
             view.drawNotification("TURNS: " + text, IconType.INFO);
             view.drawNotification("It's " + model.getCurrentPlayer().getName() + " turn.", IconType.INFO);
-            this.view.switchScene("BOARDSCENE", model.getPlayers());
+            this.view.switchScene(model.getPlayers());
             this.playGame();
         } catch (IllegalArgumentException e) {
             view.drawNotification("You have to select minimum 3 character.", IconType.ERROR);
@@ -206,12 +201,13 @@ public final class Controller implements ViewObserver {
         } catch (Exception e) {
             view.drawNotification("Players are over " + model.getCurrentPlayer().getName() + " it's the winner!",
                     IconType.WINNER);
-            view.switchScene("MENUSCENE");
+            this.backToMenu();
         }
     }
 
     /**
-     * Do a formal accuse.
+     * This method check if the card given for the formal accuse are corrects
+     * and show response in view.
      * 
      * @param stanza
      *            figure the Room where is the Character in the moment of the
@@ -238,7 +234,7 @@ public final class Controller implements ViewObserver {
             PlayMusic.getInstance().play("/sounds/win.wav", false);
             view.drawNotification("The player" + model.getCurrentPlayer().getName()
                     + " guessed the solution and win the game! Game is over!", IconType.WINNER);
-            view.switchScene("MENUSCENE");
+            this.backToMenu();
         } else {
             PlayMusic.getInstance().play("/sounds/lose.wav", false);
             final String str = "Accuse: lose of the player " + model.getCurrentPlayer().getName() + " with the cards: "
@@ -255,7 +251,8 @@ public final class Controller implements ViewObserver {
     }
 
     /**
-     * Hypothesis of solution.
+     * This method check if the card given for the hipotesy are corrects, show
+     * response in view and update history for all the players..
      * 
      * @param s
      *            figure the Room where is the Character in the moment of the
@@ -315,7 +312,7 @@ public final class Controller implements ViewObserver {
     }
 
     /**
-     * Manage the closing with or without saving.
+     * Manage the end of the game.
      */
     public void gameFinished() {
         this.backToMenu();
@@ -408,7 +405,7 @@ public final class Controller implements ViewObserver {
                 }
                 view.drawNotification("I TURNI SONO  .... " + text, IconType.INFO);
                 view.drawNotification("It's " + model.getCurrentPlayer().getName() + " turn.", IconType.INFO);
-                this.view.switchScene("BOARDSCENE", model.getPlayers());
+                this.view.switchScene(model.getPlayers());
                 this.view.updateNextPlayerView(model.getCurrentPlayer());
             } catch (Exception e) {
                 e.printStackTrace();

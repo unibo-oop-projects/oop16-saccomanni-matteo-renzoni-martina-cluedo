@@ -134,7 +134,7 @@ public final class GuessAccuseDialog {
         ivroo.setFitHeight(100);
 
         comboBoxRoom.getSelectionModel().selectedItemProperty()
-                .addListener((ObservableValue<? extends Card> arg0, Card arg1, Card arg2) -> {
+                .addListener((ObservableValue<?  extends Card> arg0, Card arg1, Card arg2) -> {
                     ivroo.setImage(new Image(MenuScene.class.getResourceAsStream(((RoomCard) arg2).getImagePath())));
 
                 });

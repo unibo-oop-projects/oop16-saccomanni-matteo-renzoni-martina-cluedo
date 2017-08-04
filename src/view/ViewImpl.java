@@ -52,7 +52,7 @@ public class ViewImpl extends Application implements View {
      * @param stage
      *            stage to set.
      */
-    public static void setPrimaryStage(final Stage stage) {
+    private static void setPrimaryStage(final Stage stage) {
         ViewImpl.primaryStage = stage;
     }
 
@@ -111,7 +111,7 @@ public class ViewImpl extends Application implements View {
     }
 
     @Override
-    public void switchScene(final String newScene, final List<PlayerInfo> l) {
+    public void switchScene(final List<PlayerInfo> l) {
         Parent scene = null;
         playersImage = new HashMap<>();
         scene = BoardScene.createPane(l, playersImage);
@@ -126,10 +126,6 @@ public class ViewImpl extends Application implements View {
     @Override
     public void drawNotification(final String str, final IconType icon) {
         Notification.drawNotification(getPrimaryStage(), str, icon);
-    }
-
-    @Override
-    public void showExitSave() {
     }
 
     @Override

@@ -12,7 +12,7 @@ import utilities.enumerations.RoomCard;
 public interface ViewObserver {
 
     /**
-     * Choose a Room.
+     * Method to update the player position after the user selection.
      * 
      * @param selectedRoom
      *            the room where you want to go or the one you want to approach.
@@ -25,35 +25,35 @@ public interface ViewObserver {
     void quitClick();
 
     /**
-     * End your turn.
+     * End turn of a player and set the next one.
      */
     void endTurnClick();
 
     /**
-     * Start a new game.
+     * Method which initialize the game with the settings choosed.
      * 
      * @param m
-     *            the list of player selected from the view.
+     *            list of players selected from the view.
      */
     void setupNewGameClick(Map<CharacterCard, PlayerType> m);
 
     /**
-     * Close the game and show the first scenery.
+     * If a player choose to give up the game the others can continue playing.
      */
     void giveUp();
 
     /**
-     * Save an unended game.
+     * Save a game if it's not finished.
      */
     void saveClick();
 
     /**
-     * To resume a game, after have selected a card.
+     * To load a chosen game.
      * 
-     * @param roomname
-     *            the selected room.
+     * @param name
+     *            the selected game.
      */
-    void resumeSelectedClick(String roomname);
+    void resumeSelectedClick(String name);
 
     /**
      * Method which create a dialog to show the cards of the current player.
@@ -67,18 +67,17 @@ public interface ViewObserver {
     void uploadClick();
 
     /**
-     * Method to control if you can do an hypothesis and open the dialog to do
-     * that.
+     * Method to control if you can do an hypothesis and open the dialog to.
      */
     void guessClick();
 
     /**
-     * Method to control if you can do an accuse and open the dialog to do that.
+     * Method to control if you can do an accuse and open the dialog to.
      */
     void accuseClick();
 
     /**
-     * Method which switch the scene after mouse click to start a new game.
+     * Method which switch the scene to the settings scene before the start of a new game.
      */
     void newGameClick();
 

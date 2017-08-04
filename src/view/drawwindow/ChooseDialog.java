@@ -137,7 +137,7 @@ public final class ChooseDialog {
 
         ok.setOnAction(e -> {
             dialog.close();
-            final RoomCard r = ((RoomCard) ((ComboBox<?>) input.get(0)).getValue());
+            final RoomCard r = ((RoomCard) ((ComboBox<Card>) input.get(0)).getValue());
             Controller.getController().chooseRoom(r);
         });
         cancel.setOnAction(e -> {
