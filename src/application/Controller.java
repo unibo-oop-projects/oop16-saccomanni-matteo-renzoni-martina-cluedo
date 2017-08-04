@@ -58,6 +58,7 @@ public final class Controller implements ViewObserver {
      * Constructor.
      */
     private Controller() {
+        this.model = null;
         this.view = new ViewImpl();
         final File dir = new File(SAVING_DIR_PATH);
         if (!dir.exists()) {
