@@ -1,25 +1,16 @@
 package view.dialogs;
 
-import java.util.ArrayList;
 import java.util.List;
 import application.Controller;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-import javafx.geometry.Side;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
-import javafx.scene.image.Image;
-import javafx.scene.layout.Background;
-import javafx.scene.layout.BackgroundImage;
-import javafx.scene.layout.BackgroundPosition;
-import javafx.scene.layout.BackgroundRepeat;
-import javafx.scene.layout.BackgroundSize;
 import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.ColumnConstraints;
-import javafx.scene.layout.GridPane;
-import javafx.scene.layout.RowConstraints;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
@@ -28,107 +19,65 @@ import view.ViewImpl;
 
 /**
  * Dialog to upload a game.
- *
  */
 public final class UploadDialog {
-    /**
-     * Magic number for the dimension of the stage of the dialog box (width
-     * dim).
-     */
-    public static final int NUM500 = 500;
-    /**
-     * Magic number for the dimension of the stage of the dialog box (height
-     * dim).
-     */
-    public static final int NUM200 = 200;
-    /**
-     * Magic number for the dimension of the image.
-     */
-    public static final int NUM33 = 33;
-    /**
-     * Magic number for the dimension of the image.
-     */
-    public static final int NUM40 = 40;
-    /**
-     * Magic number for the dimension of the image.
-     */
-    public static final int NUM60 = 60;
-
+    private static final int PADDING = 20;
+    private static final int COMBO_W = 270;
 
     /**
      * Constructor.
      */
     private UploadDialog() {
-
     }
 
     /**
-     * Creaction of the pane for the dialog.
+     * Creation of the pane for the dialog.
      * 
-     * @param l
+     * @param savedGames
      *            list of saved game.
      */
-    public static void createUploadDialog(final List<String> l) {
-
-        final BorderPane bPane = new BorderPane();
-        final GridPane pane = new GridPane();
-
-        pane.setAlignment(Pos.CENTER);
-        pane.setMinSize(NUM500, NUM200);
-        pane.setPadding(new Insets(10, 10, 10, 10));
-
-        final ColumnConstraints c1 = new ColumnConstraints();
-        c1.setPercentWidth(NUM33);
-        final ColumnConstraints c2 = new ColumnConstraints();
-        c2.setPercentWidth(NUM33);
-        final ColumnConstraints c3 = new ColumnConstraints();
-        c3.setPercentWidth(NUM33);
-        pane.getColumnConstraints().addAll(c1, c2, c3);
-        final RowConstraints r1 = new RowConstraints();
-        r1.setPercentHeight(NUM60);
-        final RowConstraints r2 = new RowConstraints();
-        r2.setPercentHeight(NUM40);
-        pane.getRowConstraints().addAll(r1, r2);
-
-        final Button ok = new Button("OK");
-        final Button cancel = new Button("CANCEL");
-        pane.add(ok, 0, 1);
-        pane.add(cancel, 2, 1);
+    public static void createUploadDialog(final List<String> savedGames) {
         final Stage dialog = new Stage();
         dialog.initStyle(StageStyle.UNDECORATED);
-
-        bPane.setTop(new Label("Choose which game you want to resume."));
-        bPane.setCenter(pane);
-
-        final ComboBox<String> comboBox = new ComboBox<String>();
-
-        pane.add(comboBox, 1, 0);
-
-        for (final Object l2 : l) {
-            comboBox.getItems().add((String) l2);
-        }
-        comboBox.setValue("");
-
-        final List<ComboBox<String>> input = new ArrayList<>();
-        input.add(comboBox);
-
-        ok.setOnAction(e -> {
-            dialog.close();
-            Controller.getController().resumeSelectedClick(((ComboBox<String>) (input.get(0))).getValue().toString());
-        });
-        cancel.setOnAction(e -> {
-            dialog.close();
-        });
-
         dialog.centerOnScreen();
 
-        final BackgroundPosition pos = new BackgroundPosition(Side.LEFT, 0, false, Side.TOP, 0, false);
-        final BackgroundSize size = new BackgroundSize(10, 10, false, false, false, false);
+        final VBox rootPane = new VBox();
+        rootPane.setAlignment(Pos.CENTER);
+        rootPane.setPadding(new Insets(PADDING));
+        rootPane.setSpacing(PADDING);
+        rootPane.setStyle("-fx-background-color: #" + IconType.WINNER.getBackgound() + ";");
 
-        pane.setBackground(new Background(new BackgroundImage(new Image(IconType.WINNER.getBackgound()),
-                BackgroundRepeat.REPEAT, BackgroundRepeat.REPEAT, pos, size)));
+        final Label title = new Label("Which game do you want to resume?");
+        title.getStyleClass().add("title");
+        BorderPane.setAlignment(title, Pos.CENTER);
+        rootPane.getChildren().add(title);
 
-        final Scene scene = new Scene(bPane);
+        final ComboBox<String> comboBox = new ComboBox<String>();
+        savedGames.forEach(comboBox.getItems()::add);
+        comboBox.setValue(savedGames.get(0));
+        comboBox.setPrefWidth(COMBO_W);
+        rootPane.getChildren().add(comboBox);
+
+        final HBox buttonsPane = new HBox();
+        buttonsPane.setAlignment(Pos.CENTER);
+        buttonsPane.setSpacing(PADDING);
+        final Button btnCancel = new Button("CANCEL");
+        buttonsPane.getChildren().add(btnCancel);
+        final Button btnOk = new Button("RESUME");
+        buttonsPane.getChildren().add(btnOk);
+        rootPane.getChildren().add(buttonsPane);
+
+        btnOk.setOnAction(e -> {
+            dialog.close();
+            Controller.getController().resumeSelectedClick(comboBox.getValue());
+        });
+
+        btnCancel.setOnAction(e -> {
+            dialog.close();
+        });
+
+        final Scene scene = new Scene(rootPane);
+        scene.getStylesheets().add("/style/style.css");
         dialog.initOwner(ViewImpl.getPrimaryStage());
         dialog.setResizable(false);
         dialog.setScene(scene);
