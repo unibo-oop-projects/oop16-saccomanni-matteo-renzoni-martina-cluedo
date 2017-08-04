@@ -1,163 +1,117 @@
 package view.dialogs;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.awt.Toolkit;
+
 import application.Controller;
 import javafx.beans.value.ObservableValue;
 import javafx.geometry.Insets;
-import javafx.geometry.Side;
+import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.layout.Background;
-import javafx.scene.layout.BackgroundImage;
-import javafx.scene.layout.BackgroundPosition;
-import javafx.scene.layout.BackgroundRepeat;
-import javafx.scene.layout.BackgroundSize;
 import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.ColumnConstraints;
-import javafx.scene.layout.GridPane;
-import javafx.scene.layout.RowConstraints;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
-import model.cards.Card;
-import utilities.enumerations.IconType;
 import utilities.enumerations.RoomCard;
 import view.MenuScene;
 import view.ViewImpl;
 
 /**
- * Dialog to choose the room to approach.
- *
+ * Dialog to choose the room to reach.
  */
 public final class MoveDialog {
-    /**
-     * Magic number for the dimension of the stage of the dialog box (width
-     * dim).
-     */
-    public static final int NUM500 = 500;
-    /**
-     * Magic number for the dimension of the stage of the dialog box (height
-     * dim).
-     */
-    public static final int NUM200 = 200;
-    /**
-     * Magic number for the dimension of row or column in percent for the grid
-     * pane.
-     */
-    public static final int NUM50 = 50;
-    /**
-     * Magic number for the dimension of row or column in percent for the grid
-     * pane.
-     */
-    public static final int NUM20 = 20;
-    /**
-     * Magic number for the dimension of row or column in percent for the grid
-     * pane.
-     */
-    public static final int NUM30 = 30;
+    private static final double SCREEN_W = Toolkit.getDefaultToolkit().getScreenSize().getWidth();
+    private static final double SCREEN_H = Toolkit.getDefaultToolkit().getScreenSize().getHeight();
+    private static final double IMG_H = SCREEN_H * 0.25;
+    private static final int PADDING = 20;
+    private static final int COMBO_W = 150;
 
     /**
      * Constructor.
      */
     private MoveDialog() {
-
     }
 
     /**
-     * Creaction of the pane for the dialog.
+     * Creation of the pane for the dialog.
      * 
      * @param dice
      *            dice result.
      */
     public static void createChooseDialog(final int dice) {
-
-        final BorderPane bPane = new BorderPane();
-
-        bPane.setMinSize(NUM500, NUM200);
-        bPane.setTop(new Label("Choose the room where you want to go or the room you want to approach."));
-
-        final GridPane pane = new GridPane();
-
-        final ColumnConstraints c1 = new ColumnConstraints();
-        c1.setPercentWidth(NUM50);
-        final ColumnConstraints c2 = new ColumnConstraints();
-        c2.setPercentWidth(NUM50);
-        pane.getColumnConstraints().addAll(c1, c2);
-        final RowConstraints r1 = new RowConstraints();
-        r1.setPercentHeight(NUM20);
-        final RowConstraints r2 = new RowConstraints();
-        r2.setPercentHeight(NUM50);
-        final RowConstraints r3 = new RowConstraints();
-        r3.setPercentHeight(NUM30);
-        pane.getRowConstraints().addAll(r1, r2, r3);
-        pane.setPadding(new Insets(10, 10, 10, 10));
-
-        final Button ok = new Button("OK");
-        final Button cancel = new Button("CANCEL");
-        pane.add(ok, 0, 2);
-        pane.add(cancel, 1, 2);
         final Stage dialog = new Stage();
         dialog.initStyle(StageStyle.UNDECORATED);
+        dialog.centerOnScreen();
 
-        cancel.setText("DO NOT MOVE");
+        final BorderPane rootPane = new BorderPane();
+        rootPane.setPadding(new Insets(PADDING));
+        rootPane.setStyle("-fx-background-color: #B0ECFF;");
 
-        pane.add(new Label("Dice Result :" + dice), 0, 0);
+        final Label title = new Label("Choose a room");
+        title.getStyleClass().add("title");
+        BorderPane.setAlignment(title, Pos.CENTER);
+        rootPane.setTop(title);
 
-        final ComboBox<Card> comboBoxRoom = new ComboBox<>();
-        for (final RoomCard room : RoomCard.getRoomCards()) {
-            comboBoxRoom.getItems().add(room);
-        }
+        final VBox innerPane = new VBox();
+        innerPane.setPadding(new Insets(PADDING));
+        innerPane.setAlignment(Pos.CENTER);
+        innerPane.setSpacing(PADDING);
 
-        comboBoxRoom.setValue(RoomCard.BILLIARDS);
-        comboBoxRoom.getValue();
+        final Label subtitle = new Label("The result of the dice roll is " + dice);
+        subtitle.getStyleClass().add("subtitle");
+        innerPane.getChildren().add(subtitle);
 
-        final ImageView ivroo = new ImageView(
-                new Image(MenuScene.class.getResourceAsStream(((RoomCard) comboBoxRoom.getValue()).getImagePath())));
-        ivroo.setPreserveRatio(true);
-        ivroo.setFitHeight(100);
-
-        comboBoxRoom.getSelectionModel().selectedItemProperty()
-                .addListener((ObservableValue<? extends Card> arg0, Card arg1, Card arg2) -> {
-                    ivroo.setImage(new Image(MenuScene.class.getResourceAsStream(((RoomCard) arg2).getImagePath())));
-
+        final ComboBox<RoomCard> cmbRooms = new ComboBox<>();
+        RoomCard.getRoomCards().forEach(cmbRooms.getItems()::add);
+        cmbRooms.setValue(RoomCard.STUDIO);
+        cmbRooms.setPrefWidth(COMBO_W);
+        final ImageView imgRoom = new ImageView(
+                new Image(MenuScene.class.getResourceAsStream((cmbRooms.getValue()).getImagePath())));
+        imgRoom.setPreserveRatio(true);
+        imgRoom.setFitHeight(IMG_H);
+        cmbRooms.getSelectionModel().selectedItemProperty()
+                .addListener((ObservableValue<? extends RoomCard> arg0, RoomCard arg1, RoomCard arg2) -> {
+                    imgRoom.setImage(new Image(MenuScene.class.getResourceAsStream(arg2.getImagePath())));
                 });
+        innerPane.getChildren().add(cmbRooms);
+        innerPane.getChildren().add(imgRoom);
 
-        final List<ComboBox<Card>> input = new ArrayList<>();
+        final HBox buttonsPane = new HBox();
+        buttonsPane.setAlignment(Pos.CENTER);
+        buttonsPane.setSpacing(PADDING);
+        final Button btnCancel = new Button("STAY");
+        buttonsPane.getChildren().add(btnCancel);
+        final Button btnMove = new Button("MOVE");
+        buttonsPane.getChildren().add(btnMove);
+        innerPane.getChildren().add(buttonsPane);
 
-        input.add(comboBoxRoom);
-        pane.add(comboBoxRoom, 0, 1);
-        pane.add(ivroo, 1, 1);
-
-        bPane.setCenter(pane);
-
-        ok.setOnAction(e -> {
+        btnMove.setOnAction(e -> {
             dialog.close();
-            final RoomCard r = ((RoomCard) ((ComboBox<?>) input.get(0)).getValue());
+            final RoomCard r = cmbRooms.getValue();
             Controller.getController().chooseRoom(r);
         });
-        cancel.setOnAction(e -> {
+
+        btnCancel.setOnAction(e -> {
             dialog.close();
         });
 
-        dialog.setX(0);
-        dialog.setY(0);
-
-        final BackgroundPosition pos = new BackgroundPosition(Side.LEFT, 0, false, Side.TOP, 0, false);
-        final BackgroundSize size = new BackgroundSize(10, 10, false, false, false, false);
-
-        bPane.setBackground(new Background(new BackgroundImage(new Image(IconType.WINNER.getBackgound()),
-                BackgroundRepeat.REPEAT, BackgroundRepeat.REPEAT, pos, size)));
-
-        final Scene scene = new Scene(bPane);
+        rootPane.setCenter(innerPane);
+        final Scene scene = new Scene(rootPane);
+        scene.getStylesheets().add("/style/style.css");
         dialog.initOwner(ViewImpl.getPrimaryStage());
         dialog.setResizable(false);
         dialog.setScene(scene);
         dialog.initModality(Modality.APPLICATION_MODAL);
+        dialog.show();
+        dialog.hide();
+        dialog.setX(SCREEN_W - dialog.getWidth());
+        dialog.setY(SCREEN_H - dialog.getHeight());
         dialog.show();
     }
 }
