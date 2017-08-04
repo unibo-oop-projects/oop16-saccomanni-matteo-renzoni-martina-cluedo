@@ -95,7 +95,6 @@ public final class BoardScene {
         leftPane.setMinHeight(SCREEN_H);
         leftPane.setSpacing(10);
         leftPane.setPadding(new Insets(10, 10, 10, 10));
-        //leftPane.setStyle("-fx-background-color: #23AD3F;");
         final BorderPane historyPane = new BorderPane();
         listView.setCellFactory(new Callback<ListView<String>, ListCell<String>>() {
             public ListCell<String> call(final ListView<String> list) {
@@ -114,7 +113,6 @@ public final class BoardScene {
         historyPane.setCenter(listView);
         historyPane.setMinHeight(SCREEN_H * NUM30 / 100);
         historyPane.setMaxHeight(SCREEN_H * NUM30 / 100);
-        historyPane.setStyle("-fx-background-color: #DDDDDD;");
         leftPane.getChildren().add(historyPane);
         clues = new Clues(SCREEN_H * NUM50 / 100);
         leftPane.getChildren().add(clues);

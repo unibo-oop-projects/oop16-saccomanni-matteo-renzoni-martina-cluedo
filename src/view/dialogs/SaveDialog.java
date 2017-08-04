@@ -36,7 +36,7 @@ public final class SaveDialog {
 
         final BorderPane rootPane = new BorderPane();
         rootPane.setPadding(new Insets(PADDING));
-        rootPane.setStyle("-fx-background-color: #B0ECFF;");
+        rootPane.setStyle("-fx-background-color: #" + IconType.WINNER.getBackgound() + ";");
 
         final Label title = new Label("What do you want to do?");
         title.getStyleClass().add("title");

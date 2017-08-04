@@ -18,6 +18,7 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
+import utilities.enumerations.IconType;
 import utilities.enumerations.RoomCard;
 import view.MenuScene;
 import view.ViewImpl;
@@ -51,7 +52,7 @@ public final class MoveDialog {
 
         final BorderPane rootPane = new BorderPane();
         rootPane.setPadding(new Insets(PADDING));
-        rootPane.setStyle("-fx-background-color: #B0ECFF;");
+        rootPane.setStyle("-fx-background-color: #" + IconType.WINNER.getBackgound() + ";");
 
         final Label title = new Label("Choose a room");
         title.getStyleClass().add("title");

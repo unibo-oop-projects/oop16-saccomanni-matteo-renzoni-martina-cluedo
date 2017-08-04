@@ -14,6 +14,7 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
+import utilities.enumerations.IconType;
 import view.ViewImpl;
 
 /**
@@ -44,7 +45,7 @@ public final class UploadDialog {
         rootPane.setAlignment(Pos.CENTER);
         rootPane.setPadding(new Insets(PADDING));
         rootPane.setSpacing(PADDING);
-        rootPane.setStyle("-fx-background-color: #B0ECFF;");
+        rootPane.setStyle("-fx-background-color: #" + IconType.WINNER.getBackgound() + ";");
 
         final Label title = new Label("Which game do you want to resume?");
         title.getStyleClass().add("title");
