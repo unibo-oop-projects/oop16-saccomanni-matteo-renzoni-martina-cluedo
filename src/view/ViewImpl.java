@@ -4,12 +4,10 @@ import java.awt.Toolkit;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import javafx.application.Application;
 import model.cards.Card;
 import model.player.PlayerInfo;
 import utilities.enumerations.IconType;
-import utilities.enumerations.RoomCard;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.image.Image;
@@ -27,7 +25,7 @@ import view.setupgame.SetUpGameScene;
  */
 public class ViewImpl extends Application implements View {
 
-    private static final String ICON = "images/logo.jpg";
+    private static final String ICON = "images/icon.png";
     /**
      * Magic number for the dimension of the image.
      */
@@ -76,6 +74,7 @@ public class ViewImpl extends Application implements View {
     public void start(final Stage arg0) {
         ViewImpl.setPrimaryStage(arg0);
         final Scene scene = new Scene(MenuScene.createPane());
+        scene.getStylesheets().add("/style/style.css");
         getPrimaryStage().setHeight(SCREEN_H);
         getPrimaryStage().setWidth(SCREEN_W);
         getPrimaryStage().getIcons().add(new Image(ICON));
@@ -154,9 +153,8 @@ public class ViewImpl extends Application implements View {
     }
 
     @Override
-    public void showReachableRooms(final Set<RoomCard> r, final int d) {
+    public void showRooms(final int d) {
         ChooseDialog.createChooseDialog(d);
-        // Notification.drawDialogType("choose");
     }
 
     @Override

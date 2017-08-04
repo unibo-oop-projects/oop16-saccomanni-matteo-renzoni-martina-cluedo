@@ -136,7 +136,7 @@ public class ModelImpl implements Model {
             if (currentPlayer().getRoom().isPresent()) {
                 rechableCells = Sets.filter(this.gameBoard.getHallwayCells(),
                         cell -> !cell.isOccupied() && this.gameBoard.getDistance(cell.getPosition(), this.gameBoard
-                                .getDoor(currentPlayer().getRoom().get()).getDestination().getPosition()) <= steps);
+                                .getDoor(currentPlayer().getRoom().get()).getDestination().getPosition()) < steps);
             } else {
                 rechableCells = Sets.filter(this.gameBoard.getHallwayCells(), cell -> !cell.isOccupied()
                         && this.gameBoard.getDistance(cell.getPosition(), currentPlayer().getPosition()) <= steps);
