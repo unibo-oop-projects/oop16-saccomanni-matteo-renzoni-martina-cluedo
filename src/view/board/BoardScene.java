@@ -10,6 +10,7 @@ import javafx.geometry.Pos;
 import javafx.geometry.Side;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextArea;
@@ -29,35 +30,34 @@ import javafx.util.Callback;
 import model.board.Position;
 import model.cards.Card;
 import model.player.PlayerInfo;
+import utilities.enumerations.CharacterCard;
 
 /**
  * Graphical User Interface in javaFx for the principal game scene.
  */
 public final class BoardScene {
     private static final String BOARD = "images/board.png";
-    private static final int NUM300 = 300;
-    private static final int NUM1 = 1;
-    private static final int NUM2 = 2;
-    private static final int NUM3 = 3;
-    private static final int NUM4 = 4;
-    private static final int NUM5 = 5;
-    private static final int NUM6 = 6;
-    private static final int NUM60 = 60;
-    private static final int NUM30 = 30;
-    private static final int NUM50 = 50;
-    private static final int NUM20 = 20;
     private static final double SCREEN_H = Toolkit.getDefaultToolkit().getScreenSize().getHeight();
     private static final double SCREEN_W = Toolkit.getDefaultToolkit().getScreenSize().getWidth();
-    private static final double BOARD_H = SCREEN_H * 0.95;
-    private static final double TOOLBAR_W = SCREEN_W * NUM20 / 100;
-    private static final double BOARD_START_POSITION_X = (SCREEN_W - BOARD_H - 2 * TOOLBAR_W) / 2;
-    private static final double BOARD_START_POSITION_Y = (SCREEN_H - BOARD_H) / 2;
-    private static final double CELL_SIZE = BOARD_H / 19;
+    private static final int BOARD_HEIGHT = 95;
+    private static final int LEFTPANE_SIZE = 23;
+    private static final int CENTERPANE_SIZE = 60;
+    private static final int RIGHTPANE_SIZE = 17;
+    private static final double HYSTORY_H = SCREEN_H * 0.30;
+    private static final double CLUES_H = SCREEN_H * 0.35;
+    private static final double HYSTORY_PADDING = 30;
+    private static final int PADDING = 15;
+    private static final int BOARD_ROWS = 19;
 
+    private static double boardDim;
+    private static double boardStartX;
+    private static double boardStartY;
+    private static double cellSize;
     private static ListView<String> listView = new ListView<String>();
-    private static ImageView avatar = new ImageView();
-    private static Clues clues = new Clues(SCREEN_H * NUM50 / 100);
-    private static TextArea ta = new TextArea();
+    private static Label name;
+    private static ImageView avatar;
+    private static Clues clues;
+    private static TextArea txtNotes;
 
     /**
      * Constructor.
@@ -78,20 +78,21 @@ public final class BoardScene {
         final ViewObserver observer = Controller.getController();
 
         // Root pane
-        final GridPane pane = new GridPane();
+        final GridPane rootPane = new GridPane();
         final ColumnConstraints c1 = new ColumnConstraints();
-        c1.setPercentWidth(NUM20);
+        c1.setPercentWidth(LEFTPANE_SIZE);
         final ColumnConstraints c2 = new ColumnConstraints();
-        c2.setPercentWidth(NUM60);
+        c2.setPercentWidth(CENTERPANE_SIZE);
         final ColumnConstraints c3 = new ColumnConstraints();
-        c3.setPercentWidth(NUM20);
-        pane.getColumnConstraints().addAll(c1, c2, c3);
+        c3.setPercentWidth(RIGHTPANE_SIZE);
+        rootPane.getColumnConstraints().addAll(c1, c2, c3);
 
         // Left pane: contains history, clues and notes
         final VBox leftPane = new VBox();
         leftPane.setMinHeight(SCREEN_H);
-        leftPane.setSpacing(10);
-        leftPane.setPadding(new Insets(10, 10, 10, 10));
+        leftPane.setSpacing(PADDING);
+        leftPane.setAlignment(Pos.CENTER);
+        leftPane.setPadding(new Insets(PADDING));
         final BorderPane historyPane = new BorderPane();
         listView.setCellFactory(new Callback<ListView<String>, ListCell<String>>() {
             public ListCell<String> call(final ListView<String> list) {
@@ -99,7 +100,7 @@ public final class BoardScene {
                     public void updateItem(final String item, final boolean empty) {
                         super.updateItem(item, empty);
                         final Text text = new Text(item);
-                        text.wrappingWidthProperty().bind(list.widthProperty().subtract(10));
+                        text.wrappingWidthProperty().bind(list.widthProperty().subtract(HYSTORY_PADDING));
                         text.textProperty().bind(itemProperty());
                         setPrefWidth(0);
                         setGraphic(text);
@@ -108,26 +109,34 @@ public final class BoardScene {
             }
         });
         historyPane.setCenter(listView);
-        historyPane.setMinHeight(SCREEN_H * NUM30 / 100);
-        historyPane.setMaxHeight(SCREEN_H * NUM30 / 100);
+        historyPane.setMinHeight(HYSTORY_H);
+        historyPane.setMaxHeight(HYSTORY_H);
+        leftPane.getChildren().add(new Label("History"));
         leftPane.getChildren().add(historyPane);
-        clues = new Clues(SCREEN_H * NUM50 / 100);
+        clues = new Clues(CLUES_H, LEFTPANE_SIZE * SCREEN_W / 100);
+        leftPane.getChildren().add(new Label("Clues notebook"));
         leftPane.getChildren().add(clues);
-        ta.setWrapText(true);
-        leftPane.getChildren().add(ta);
+        txtNotes = new TextArea();
+        txtNotes.setWrapText(true);
+        leftPane.getChildren().add(new Label("Notes"));
+        leftPane.getChildren().add(txtNotes);
 
         // Center pane: contains the board
         final BorderPane centerPane = new BorderPane();
         centerPane.setMinHeight(SCREEN_H);
         // Sets board as background
-        final BackgroundPosition pos = new BackgroundPosition(Side.LEFT, BOARD_START_POSITION_X, false, Side.TOP,
-                BOARD_START_POSITION_Y, false);
-        final BackgroundSize size = new BackgroundSize(BOARD_H, BOARD_H, false, false, false, false);
+        boardDim = Math.min(SCREEN_H * BOARD_HEIGHT, CENTERPANE_SIZE * SCREEN_W) / 100;
+        boardStartX = (CENTERPANE_SIZE * SCREEN_W / 100 - boardDim) / 2;
+        boardStartY = (SCREEN_H - boardDim) / 2;
+        cellSize = boardDim / BOARD_ROWS;
+        final BackgroundPosition pos = new BackgroundPosition(Side.LEFT, boardStartX, false, Side.TOP, boardStartY,
+                false);
+        final BackgroundSize size = new BackgroundSize(boardDim, boardDim, false, false, false, false);
         final Background bg = new Background(new BackgroundImage(new Image(BOARD), BackgroundRepeat.NO_REPEAT,
                 BackgroundRepeat.NO_REPEAT, pos, size));
         centerPane.setBackground(bg);
         // Sets pawns
-        final double pawnHeight = CELL_SIZE * 0.8;
+        final double pawnHeight = cellSize * 0.8;
         for (final PlayerInfo p : l) {
             final ImageView pawnIm = new ImageView(p.getName().getPawnPath());
             pawnIm.setFitHeight(pawnHeight);
@@ -138,57 +147,64 @@ public final class BoardScene {
         }
 
         // Right pane: contains the buttons
-        final GridPane rightPane = new GridPane();
-        rightPane.setAlignment(Pos.CENTER);
+        final VBox rightPane = new VBox();
         rightPane.setMinHeight(SCREEN_H);
+        rightPane.setSpacing(PADDING);
+        rightPane.setAlignment(Pos.CENTER);
+        rightPane.setPadding(new Insets(PADDING));
         avatar = new ImageView();
-        avatar.setFitHeight(NUM300);
+        avatar.setFitHeight(SCREEN_H / 4);
         avatar.setPreserveRatio(true);
-        final Button guess = new Button("GUESS");
-        final Button accuse = new Button("ACCUSE");
-        final Button endturn = new Button("END TURN");
-        final Button giveup = new Button("GIVE UP");
-        final Button quit = new Button("QUIT");
-        final Button showCards = new Button("YOUR CARDS");
-        rightPane.add(avatar, 0, 0);
-        rightPane.add(guess, 0, NUM1);
-        rightPane.add(accuse, 0, NUM2);
-        rightPane.add(endturn, 0, NUM3);
-        rightPane.add(giveup, 0, NUM4);
-        rightPane.add(quit, 0, NUM5);
-        rightPane.add(showCards, 0, NUM6);
+        final Button btnShowCards = new Button("YOUR CARDS");
+        final Button btnGuess = new Button("GUESS");
+        final Button btnAccuse = new Button("ACCUSE");
+        final Button btnEndTurn = new Button("END TURN");
+        final Button btnGiveUp = new Button("GIVE UP");
+        final Button btnQuit = new Button("QUIT");
+        rightPane.getChildren().add(new Label("Now it's the turn of"));
+        rightPane.getChildren().add(avatar);
+        name = new Label("Name");
+        name.setWrapText(true);
+        name.getStyleClass().add("title");
+        rightPane.getChildren().add(name);
+        rightPane.getChildren().add(btnGuess);
+        rightPane.getChildren().add(btnAccuse);
+        rightPane.getChildren().add(btnEndTurn);
+        rightPane.getChildren().add(btnShowCards);
+        rightPane.getChildren().add(btnGiveUp);
+        rightPane.getChildren().add(btnQuit);
 
         // Assembly
-        pane.add(leftPane, 0, 0);
-        pane.add(centerPane, 1, 0);
-        pane.add(rightPane, 2, 0);
+        rootPane.add(leftPane, 0, 0);
+        rootPane.add(centerPane, 1, 0);
+        rootPane.add(rightPane, 2, 0);
 
         // Action listeners
-        guess.setOnAction(e -> {
+        btnGuess.setOnAction(e -> {
             observer.guessClick();
         });
-        accuse.setOnAction(e -> {
+        btnAccuse.setOnAction(e -> {
             observer.accuseClick();
         });
-        endturn.setOnAction(e -> {
+        btnEndTurn.setOnAction(e -> {
             observer.endTurnClick();
         });
-        giveup.setOnAction(e -> {
+        btnGiveUp.setOnAction(e -> {
             observer.giveUp();
         });
-        quit.setOnAction(e -> {
+        btnQuit.setOnAction(e -> {
             observer.quitClick();
         });
 
-        showCards.setOnAction(e -> {
+        btnShowCards.setOnAction(e -> {
             observer.showCardsClick();
         });
 
-        return pane;
+        return rootPane;
     }
 
     /**
-     * To update the right Avatar and match with the right player.
+     * To update the right avatar and match with the right player.
      * 
      * @param path
      *            the path of the image.
@@ -198,11 +214,21 @@ public final class BoardScene {
     }
 
     /**
+     * Sets the name of the current player.
+     * 
+     * @param character
+     *            the character of current player
+     */
+    public static void updateCurrentName(final CharacterCard character) {
+        name.setText(character.toString());
+    }
+
+    /**
      * Method called to update the notes in every turn for the player who is
      * playing.
      * 
      * @param pNotes
-     *            Notes of the attual player.
+     *            Notes of the actual player.
      */
     public static void updateNote(final Map<Card, Boolean> pNotes) {
         clues.setNotes(pNotes);
@@ -221,15 +247,15 @@ public final class BoardScene {
      * To update player position on the board on screen.
      * 
      * @param pawnImage
-     *            the right pawn accociate to the character.
+     *            the right pawn associate to the character.
      * @param position
      *            new position to update.
      */
     public static void updatePlayerPos(final ImageView pawnImage, final Position position) {
-        final double pawnStartPosX = BOARD_START_POSITION_X + position.getX() * CELL_SIZE
+        final double pawnStartPosX = boardStartX + position.getX() * cellSize
                 + pawnImage.getBoundsInParent().getWidth() / 2 + 1;
-        final double pawnStartPosY = BOARD_START_POSITION_Y + position.getY() * (CELL_SIZE)
-                + (CELL_SIZE - pawnImage.getFitHeight()) / 2;
+        final double pawnStartPosY = boardStartY + position.getY() * cellSize
+                + (cellSize - pawnImage.getFitHeight()) / 2;
 
         pawnImage.setX(pawnStartPosX);
         pawnImage.setY(pawnStartPosY);
@@ -257,26 +283,24 @@ public final class BoardScene {
     }
 
     /**
-     * Method to refresh the player history when start his turn.
+     * Method to refresh the player history when his turn starts.
      * 
      * @param list
-     *            list of the alla string to charge.
+     *            list of events to show.
      */
     public static void refreshPlayerHistory(final List<String> list) {
-
         listView.getItems().clear();
         list.forEach(listView.getItems()::add);
-
     }
 
     /**
      * Method to set the text area updated.
      * 
      * @param notes2
-     *            string to set in the tet area.
+     *            string to set in the text area.
      */
     public static void refreshTextArea(final String notes2) {
-        ta.setText(notes2);
+        txtNotes.setText(notes2);
     }
 
     /**
@@ -285,6 +309,6 @@ public final class BoardScene {
      * @return text in string format.
      */
     public static String getTextArea() {
-        return ta.getText();
+        return txtNotes.getText();
     }
 }

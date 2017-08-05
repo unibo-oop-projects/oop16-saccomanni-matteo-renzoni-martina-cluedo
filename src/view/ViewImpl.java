@@ -116,7 +116,6 @@ public class ViewImpl extends Application implements View {
     @Override
     public void updatePlayerPosition(final PlayerInfo p) {
         if (playersImage.containsKey(p.getName().toString())) {
-
             BoardScene.updatePlayerPos(playersImage.get(p.getName().toString()), p.getPosition());
         }
     }
@@ -141,6 +140,7 @@ public class ViewImpl extends Application implements View {
     @Override
     public void updateNextPlayerView(final PlayerInfo pAttual) {
         BoardScene.updateCurrentAvatar(pAttual.getName().getImagePath());
+        BoardScene.updateCurrentName(pAttual.getName());
         BoardScene.refreshPlayerHistory(pAttual.getHistory());
         BoardScene.updateNote(pAttual.getClues());
         BoardScene.refreshTextArea(pAttual.getNotes());
