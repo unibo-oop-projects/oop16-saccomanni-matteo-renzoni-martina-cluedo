@@ -65,7 +65,7 @@ public final class SaveDialog {
             dialog.close();
             Controller.getController().saveClick();
             Controller.getController().backToMenu();
-            Notification.drawNotification(ViewImpl.getPrimaryStage(), "File saved.", IconType.INFO);
+            Notification.drawNotification(ViewImpl.getPrimaryStage(), "Game saved!", IconType.INFO);
         });
 
         btnCancel.setOnAction(e -> {

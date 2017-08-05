@@ -20,7 +20,7 @@ import utilities.enumerations.IconType;
  */
 public final class Notification {
     private static final double SCREEN_W = Toolkit.getDefaultToolkit().getScreenSize().getWidth();
-    private static final double MIN_STAGE_W = SCREEN_W * 0.3;
+    private static final double MIN_STAGE_W = SCREEN_W * 0.25;
     private static final double MAX_STAGE_W = SCREEN_W * 0.5;
     private static final int PADDING = 20;
     private static final int LABEL_HEIGHT = 120;

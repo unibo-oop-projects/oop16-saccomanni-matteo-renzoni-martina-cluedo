@@ -44,7 +44,7 @@ public final class BoardScene {
     private static final int CENTERPANE_SIZE = 60;
     private static final int RIGHTPANE_SIZE = 17;
     private static final double HYSTORY_H = SCREEN_H * 0.30;
-    private static final double CLUES_H = SCREEN_H * 0.35;
+    private static final double CLUES_H = SCREEN_H * 0.37;
     private static final double HYSTORY_PADDING = 30;
     private static final int PADDING = 15;
     private static final int BOARD_ROWS = 19;
