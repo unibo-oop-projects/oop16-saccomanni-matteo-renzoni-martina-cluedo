@@ -21,8 +21,9 @@ import utilities.enumerations.IconType;
 public final class Notification {
     private static final double SCREEN_W = Toolkit.getDefaultToolkit().getScreenSize().getWidth();
     private static final double MIN_STAGE_W = SCREEN_W * 0.3;
-    private static final double MAX_STAGE_W = SCREEN_W * 0.4;
+    private static final double MAX_STAGE_W = SCREEN_W * 0.5;
     private static final int PADDING = 20;
+    private static final int LABEL_HEIGHT = 120;
 
     /**
      * Constructor.
@@ -62,6 +63,7 @@ public final class Notification {
         imageIcon.setPreserveRatio(true);
         final Label label = new Label(content);
         label.setWrapText(true);
+        label.setMaxHeight(LABEL_HEIGHT);
         innerPane.getChildren().add(imageIcon);
         innerPane.getChildren().add(label);
 

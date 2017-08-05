@@ -32,7 +32,6 @@ import model.player.PlayerInfo;
 
 /**
  * Graphical User Interface in javaFx for the principal game scene.
- *
  */
 public final class BoardScene {
     private static final String BOARD = "images/board.png";
@@ -56,10 +55,8 @@ public final class BoardScene {
     private static final double CELL_SIZE = BOARD_H / 19;
 
     private static ListView<String> listView = new ListView<String>();
-
     private static ImageView avatar = new ImageView();
     private static Clues clues = new Clues(SCREEN_H * NUM50 / 100);
-
     private static TextArea ta = new TextArea();
 
     /**
@@ -153,12 +150,6 @@ public final class BoardScene {
         final Button giveup = new Button("GIVE UP");
         final Button quit = new Button("QUIT");
         final Button showCards = new Button("YOUR CARDS");
-        /*
-         * ImageView cardsIm = new ImageView(); cardsIm = new
-         * ImageView("images/initlogo.jpg"); cardsIm.setFitHeight(pawnHeight);
-         * cardsIm.setPreserveRatio(true); showCards.setGraphic(cardsIm);
-         * showCards.setText("Your cards!");
-         */
         rightPane.add(avatar, 0, 0);
         rightPane.add(guess, 0, NUM1);
         rightPane.add(accuse, 0, NUM2);

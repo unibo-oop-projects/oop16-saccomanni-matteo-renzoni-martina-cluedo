@@ -23,7 +23,6 @@ import view.ViewImpl;
 
 /**
  * Dialog which show your cards.
- *
  */
 public final class CardsDialog {
     private static final double SCREEN_H = Toolkit.getDefaultToolkit().getScreenSize().getHeight();

@@ -32,12 +32,11 @@ import view.ViewImpl;
  * accuse.
  */
 public final class GuessAccuseDialog {
-
     private static final double SCREEN_H = Toolkit.getDefaultToolkit().getScreenSize().getHeight();
     private static final double STAGE_H = SCREEN_H * 0.4;
     private static final int COL_W = 33;
     private static final int PADDING = 20;
-    private static final int COMBO_W = 150;
+    private static final int COMBO_W = 170;
 
     /**
      * Constructor.

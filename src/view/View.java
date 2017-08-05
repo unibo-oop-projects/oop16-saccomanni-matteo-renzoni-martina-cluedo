@@ -7,9 +7,7 @@ import model.player.PlayerInfo;
 import utilities.enumerations.IconType;
 
 /**
- * 
  * View Interface.
- *
  */
 public interface View {
 

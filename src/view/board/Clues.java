@@ -10,15 +10,10 @@ import javafx.scene.layout.GridPane;
 import model.cards.Card;
 
 /**
- * 
+ * This class represents the notebook for the clues.
  */
 public class Clues extends GridPane {
-
-    /**
-     * Magic Number for the dimensions of the different columns or the row of
-     * the scene.
-     */
-    public static final int NUM50 = 50;
+    private static final int PADDING = 50;
     private static Map<Card, CheckBox> selections = new HashMap<Card, CheckBox>();
 
     /**
@@ -27,7 +22,7 @@ public class Clues extends GridPane {
      */
     public Clues(final double height) {
         this.setAlignment(Pos.CENTER);
-        this.setHgap(NUM50);
+        this.setHgap(PADDING);
         this.setMinHeight(height);
         this.setMaxHeight(height);
         int i = 0;
