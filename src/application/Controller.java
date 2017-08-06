@@ -54,7 +54,6 @@ public final class Controller implements ViewObserver {
             + ".cluedo" + System.getProperty("file.separator");
     private static final Controller SINGLETON = new Controller();
     private Model model;
-    private boolean vittoria;
     private final View view;
     private int dado;
 
@@ -152,7 +151,6 @@ public final class Controller implements ViewObserver {
             view.drawNotification(
                     "Players will play according to the following rounds:\n\n" + Joiner.on("\n").join(characters),
                     IconType.INFO);
-            view.drawNotification("Now it's the turn of " + model.getCurrentPlayer().getName(), IconType.INFO);
             for (final PlayerInfo p : model.getPlayers()) {
                 p.addHistoryEvent(
                         "Players play according to the following rounds: " + Joiner.on(", ").join(characters));
@@ -163,6 +161,9 @@ public final class Controller implements ViewObserver {
                 }
             }
             this.view.switchScene(model.getPlayers());
+            view.updateNextPlayerView(this.model.getCurrentPlayer());
+            view.drawNotification("Now it's the turn of " + model.getCurrentPlayer().getName(), IconType.INFO);
+            BoardScene.showLeftToolbar(this.model.getCurrentPlayer().getType().equals(PlayerType.HUMAN));
             this.playGame();
         } catch (IllegalArgumentException e) {
             view.drawNotification("You have to select at least 3 characters", IconType.ERROR);
@@ -176,9 +177,7 @@ public final class Controller implements ViewObserver {
 
     @Override
     public void quitClick() {
-        if (!vittoria) {
-            SaveDialog.createSaveDialog();
-        }
+        SaveDialog.createSaveDialog();
     }
 
     @Override
@@ -206,13 +205,16 @@ public final class Controller implements ViewObserver {
 
     @Override
     public void endTurnClick() {
+        BoardScene.showLeftToolbar(false);
         try {
             if (this.model.getCurrentPlayer().getType().equals(PlayerType.HUMAN)) {
                 this.model.getCurrentPlayer().setClues(Clues.getNotes());
                 this.model.getCurrentPlayer().setNotes(BoardScene.getTextArea());
             }
             model.nextTurn();
+            view.updateNextPlayerView(model.getCurrentPlayer());
             view.drawNotification("Now it's the turn of " + model.getCurrentPlayer().getName(), IconType.INFO);
+            BoardScene.showLeftToolbar(this.model.getCurrentPlayer().getType().equals(PlayerType.HUMAN));
             playGame();
         } catch (Exception e) {
             view.drawNotification(model.getCurrentPlayer().getName() + " wins the game!\n"
@@ -241,9 +243,8 @@ public final class Controller implements ViewObserver {
             }
         }
         if (win) {
-            vittoria = true;
             PlayMusic.getInstance().play("/sounds/win.wav", false);
-            view.drawNotification(model.getCurrentPlayer().getName() + "has accused and wins the game!"
+            view.drawNotification(model.getCurrentPlayer().getName() + " has accused and wins the game!"
                     + "\nThe killer was Mario " + character + " with the " + weapon + " in the " + room,
                     IconType.WINNER);
             backToMenu();
@@ -300,8 +301,7 @@ public final class Controller implements ViewObserver {
 
     private void playGame() {
         final PlayerInfo pAttual = model.getCurrentPlayer();
-        if (!vittoria) {
-            view.updateNextPlayerView(pAttual);
+        if (!model.isOver()) {
             dado = model.rollDices();
             if (pAttual.getType() == PlayerType.AI) {
                 final RoomCard r = model.getAIManager().chooseDestination(dado);
@@ -357,9 +357,10 @@ public final class Controller implements ViewObserver {
                 view.drawNotification(
                         "Players will play according to the following rounds:\n\n" + Joiner.on("\n").join(characters),
                         IconType.INFO);
-                view.drawNotification("Now it's the turn of " + model.getCurrentPlayer().getName(), IconType.INFO);
                 this.view.switchScene(model.getPlayers());
                 this.view.updateNextPlayerView(model.getCurrentPlayer());
+                view.drawNotification("Now it's the turn of " + model.getCurrentPlayer().getName(), IconType.INFO);
+                BoardScene.showLeftToolbar(this.model.getCurrentPlayer().getType().equals(PlayerType.HUMAN));
             } catch (Exception e) {
                 e.printStackTrace();
             }
@@ -373,18 +374,18 @@ public final class Controller implements ViewObserver {
         final CharacterCard currentCharacter = this.model.getCurrentPlayer().getName();
         view.removePawnPlayer(currentCharacter.toString());
         model.removePlayer(model.getCurrentPlayer());
+        for (final PlayerInfo p : model.getPlayers()) {
+            p.addHistoryEvent(currentCharacter + " left the game. The cards of " + currentCharacter + " were: "
+                    + Joiner.on(", ").join(this.model.getCurrentPlayer().getCards()));
+        }
         if (model.getPlayers().size() == 1) {
             model.nextTurn();
-            BoardScene.updateCurrentAvatar(model.getCurrentPlayer().getName().getImagePath());
+            view.updateNextPlayerView(model.getCurrentPlayer());
             PlayMusic.getInstance().play("/sounds/win.wav", false);
             view.drawNotification(model.getCurrentPlayer().getName() + " wins the game!\n"
                     + "All other players have lost or left the game", IconType.WINNER);
             backToMenu();
         } else {
-            for (final PlayerInfo p : model.getPlayers()) {
-                p.addHistoryEvent(currentCharacter + " left the game. The cards of " + currentCharacter + " were: "
-                        + Joiner.on(", ").join(this.model.getCurrentPlayer().getCards()));
-            }
             endTurnClick();
         }
     }

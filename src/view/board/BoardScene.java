@@ -8,6 +8,7 @@ import application.ViewObserver;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.geometry.Side;
+import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -54,6 +55,7 @@ public final class BoardScene {
     private static double boardStartY;
     private static double cellSize;
     private static ListView<String> listView = new ListView<String>();
+    private static GridPane rootPane;
     private static Label name;
     private static ImageView avatar;
     private static Clues clues;
@@ -78,7 +80,7 @@ public final class BoardScene {
         final ViewObserver observer = Controller.getController();
 
         // Root pane
-        final GridPane rootPane = new GridPane();
+        rootPane = new GridPane();
         final ColumnConstraints c1 = new ColumnConstraints();
         c1.setPercentWidth(LEFTPANE_SIZE);
         final ColumnConstraints c2 = new ColumnConstraints();
@@ -175,6 +177,7 @@ public final class BoardScene {
         rightPane.getChildren().add(btnQuit);
 
         // Assembly
+        leftPane.setVisible(false);
         rootPane.add(leftPane, 0, 0);
         rootPane.add(centerPane, 1, 0);
         rootPane.add(rightPane, 2, 0);
@@ -310,5 +313,19 @@ public final class BoardScene {
      */
     public static String getTextArea() {
         return txtNotes.getText();
+    }
+
+    /**
+     * Shows or hides the left pane with the clues.
+     * 
+     * @param show
+     *            true if the clues are to be shown, false otherwise
+     */
+    public static void showLeftToolbar(final boolean show) {
+        for (final Node node : rootPane.getChildren()) {
+            if (GridPane.getColumnIndex(node).equals(0) && GridPane.getRowIndex(node).equals(0)) {
+                node.setVisible(show);
+            }
+        }
     }
 }
