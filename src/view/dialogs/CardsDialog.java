@@ -22,7 +22,7 @@ import view.ViewImpl;
 /**
  * Dialog which show your cards.
  */
-public final class CardsDialog implements Dialog {
+public final class CardsDialog extends Dialog {
 
     private static final CardsDialog SINGLETON = new CardsDialog();
 
@@ -48,11 +48,11 @@ public final class CardsDialog implements Dialog {
 
         final GridPane rootPane = new GridPane();
         rootPane.setAlignment(Pos.CENTER);
-        rootPane.setPadding(new Insets(PADDING));
-        rootPane.setHgap(PADDING);
-        rootPane.setVgap(PADDING);
-        rootPane.setMinWidth(SCREEN_W * 0.5);
-        rootPane.setMaxWidth(SCREEN_W * 0.5);
+        rootPane.setPadding(new Insets(getPadding()));
+        rootPane.setHgap(getPadding());
+        rootPane.setVgap(getPadding());
+        rootPane.setMinWidth(getScreenW() * 0.5);
+        rootPane.setMaxWidth(getScreenW() * 0.5);
         rootPane.setStyle("-fx-background-color: #" + IconType.WINNER.getBackgound() + ";");
 
         final Label title = new Label("Your cards");
@@ -61,12 +61,12 @@ public final class CardsDialog implements Dialog {
         title.getStyleClass().add("title");
 
         final FlowPane body = new FlowPane();
-        body.setMinWidth(SCREEN_W * 0.5);
+        body.setMinWidth(getScreenW() * 0.5);
         body.setAlignment(Pos.CENTER);
         for (final Card c : set) {
             final ImageView imgCard = new ImageView();
             imgCard.setPreserveRatio(true);
-            imgCard.setFitHeight(IMG_H);
+            imgCard.setFitHeight(getImgH());
             imgCard.setImage(new Image(c.getImagePath()));
             final Tooltip tooltip = new Tooltip();
             tooltip.setText(c.toString());

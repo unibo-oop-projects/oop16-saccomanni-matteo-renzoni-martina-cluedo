@@ -1,7 +1,5 @@
 package view.dialogs;
 
-import java.awt.Toolkit;
-
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -19,20 +17,18 @@ import utilities.enumerations.IconType;
  * Class to display informations during the game.
  */
 
-public final class Notification implements Dialog {
-    private static final double SCREEN_W = Toolkit.getDefaultToolkit().getScreenSize().getWidth();
-    private static final double MIN_STAGE_W = SCREEN_W * 0.25;
-    private static final double MAX_STAGE_W = SCREEN_W * 0.5;
-    private static final int PADDING = 20;
-    private static final int LABEL_HEIGHT = 120;
+public final class Notification extends Dialog {
 
+    private static final Notification SINGLETON = new Notification();
 
     /**
-     * Constructor.
+     * Instance of GuessAccuseDialog.
+     * 
+     * @return the instance
      */
-    private Notification() {
+    public static Notification getNotification() {
+        return SINGLETON;
     }
-
     /**
      * Draw notification of an information.
      * 
@@ -43,30 +39,30 @@ public final class Notification implements Dialog {
      * @param icon
      *            notification icon.
      */
-    public static void drawNotification(final Stage stage, final String content, final IconType icon) {
+    public void drawNotification(final Stage stage, final String content, final IconType icon) {
 
         final Stage dialog = new Stage();
         dialog.initStyle(StageStyle.UNDECORATED);
         dialog.centerOnScreen();
 
         final VBox rootPane = new VBox();
-        rootPane.setMinWidth(MIN_STAGE_W);
-        rootPane.setMaxWidth(MAX_STAGE_W);
-        rootPane.setPadding(new Insets(PADDING));
+        rootPane.setMinWidth(getMinStageW());
+        rootPane.setMaxWidth(getMaxStageW());
+        rootPane.setPadding(new Insets(getPadding()));
         rootPane.setAlignment(Pos.CENTER);
-        rootPane.setSpacing(PADDING);
+        rootPane.setSpacing(getPadding());
         rootPane.setStyle("-fx-background-color: #" + icon.getBackgound() + ";");
 
         final HBox innerPane = new HBox();
         innerPane.setAlignment(Pos.CENTER_LEFT);
-        innerPane.setSpacing(PADDING);
+        innerPane.setSpacing(getPadding());
 
         final ImageView imageIcon = new ImageView(icon.getIconPath());
         imageIcon.setFitHeight(100);
         imageIcon.setPreserveRatio(true);
         final Label label = new Label(content);
         label.setWrapText(true);
-        label.setMaxHeight(LABEL_HEIGHT);
+        label.setMaxHeight(getLabelHeight());
         innerPane.getChildren().add(imageIcon);
         innerPane.getChildren().add(label);
 

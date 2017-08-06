@@ -21,7 +21,7 @@ import view.ViewImpl;
  * Dialog to upload a game.
  */
 
-public final class UploadDialog implements Dialog {
+public final class UploadDialog extends Dialog {
 
     private static final UploadDialog SINGLETON = new UploadDialog();
 

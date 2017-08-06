@@ -1,7 +1,5 @@
 package view.dialogs;
 
-import java.awt.Toolkit;
-
 import application.Controller;
 import javafx.beans.value.ObservableValue;
 import javafx.geometry.HPos;
@@ -33,14 +31,10 @@ import view.ViewImpl;
  * accuse.
  */
 
-public final class GuessAccuseDialog implements Dialog {
+public final class GuessAccuseDialog extends Dialog {
 
     private static final GuessAccuseDialog SINGLETON = new GuessAccuseDialog();
 
-    private static final double SCREEN_H = Toolkit.getDefaultToolkit().getScreenSize().getHeight();
-    private static final double STAGE_H = SCREEN_H * 0.4;
-    private static final int COL_W = 33;
-    private static final int PADDING = 20;
     private static final int COMBO_W = 170;
 
 
@@ -67,7 +61,7 @@ public final class GuessAccuseDialog implements Dialog {
         dialog.centerOnScreen();
 
         final BorderPane rootPane = new BorderPane();
-        rootPane.setPadding(new Insets(PADDING));
+        rootPane.setPadding(new Insets(getPadding()));
         rootPane.setStyle("-fx-background-color: #" + IconType.WINNER.getBackgound() + ";");
 
         final Label title = new Label();
@@ -86,20 +80,20 @@ public final class GuessAccuseDialog implements Dialog {
         }
         rootPane.setTop(head);
         title.getStyleClass().add("title");
-        BorderPane.setMargin(head, new Insets(0, 0, PADDING, 0));
+        BorderPane.setMargin(head, new Insets(0, 0, getPadding(), 0));
 
         final GridPane innerPane = new GridPane();
 
         final ColumnConstraints c1 = new ColumnConstraints();
-        c1.setPercentWidth(COL_W);
+        c1.setPercentWidth(getColW());
         final ColumnConstraints c2 = new ColumnConstraints();
-        c2.setPercentWidth(COL_W);
+        c2.setPercentWidth(getColW());
         final ColumnConstraints c3 = new ColumnConstraints();
-        c3.setPercentWidth(COL_W);
+        c3.setPercentWidth(getColW());
         innerPane.getColumnConstraints().addAll(c1, c2, c3);
         innerPane.setAlignment(Pos.CENTER);
-        innerPane.setHgap(PADDING);
-        innerPane.setVgap(PADDING);
+        innerPane.setHgap(getPadding());
+        innerPane.setVgap(getPadding());
 
         final ComboBox<CharacterCard> cmbCharacters = new ComboBox<>();
         final ComboBox<WeaponCard> cmbWeapons = new ComboBox<>();
@@ -121,17 +115,17 @@ public final class GuessAccuseDialog implements Dialog {
         final ImageView imgCharacter = new ImageView(
                 new Image(MenuScene.class.getResourceAsStream(cmbCharacters.getValue().getImagePath())));
         imgCharacter.setPreserveRatio(true);
-        imgCharacter.setFitHeight(STAGE_H / 2);
+        imgCharacter.setFitHeight(getStageH() / 2);
         GridPane.setHalignment(imgCharacter, HPos.CENTER);
         final ImageView imgWeapon = new ImageView(
                 new Image(MenuScene.class.getResourceAsStream(cmbWeapons.getValue().getImagePath())));
         imgWeapon.setPreserveRatio(true);
-        imgWeapon.setFitHeight(STAGE_H / 2);
+        imgWeapon.setFitHeight(getStageH() / 2);
         GridPane.setHalignment(imgWeapon, HPos.CENTER);
         final ImageView imgRoom = new ImageView(
                 new Image(MenuScene.class.getResourceAsStream(cmbRooms.getValue().getImagePath())));
         imgRoom.setPreserveRatio(true);
-        imgRoom.setFitHeight(STAGE_H / 2);
+        imgRoom.setFitHeight(getStageH() / 2);
         GridPane.setHalignment(imgRoom, HPos.CENTER);
 
         cmbCharacters.getSelectionModel().selectedItemProperty().addListener(
