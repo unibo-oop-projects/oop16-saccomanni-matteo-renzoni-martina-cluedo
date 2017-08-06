@@ -16,11 +16,11 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 import model.cards.Card;
+import utilities.enumerations.IconType;
 import view.ViewImpl;
 
 /**
  * Dialog which show your cards.
- *
  */
 public final class CardsDialog implements Dialog {
 
@@ -53,7 +53,7 @@ public final class CardsDialog implements Dialog {
         rootPane.setVgap(PADDING);
         rootPane.setMinWidth(SCREEN_W * 0.5);
         rootPane.setMaxWidth(SCREEN_W * 0.5);
-        rootPane.setStyle("-fx-background-color: #B0ECFF;");
+        rootPane.setStyle("-fx-background-color: #" + IconType.WINNER.getBackgound() + ";");
 
         final Label title = new Label("Your cards");
         GridPane.setHalignment(title, HPos.CENTER);

@@ -1,5 +1,7 @@
 package view.dialogs;
 
+import java.awt.Toolkit;
+
 import application.Controller;
 import javafx.beans.value.ObservableValue;
 import javafx.geometry.HPos;
@@ -20,6 +22,7 @@ import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 import model.player.PlayerInfo;
 import utilities.enumerations.CharacterCard;
+import utilities.enumerations.IconType;
 import utilities.enumerations.RoomCard;
 import utilities.enumerations.WeaponCard;
 import view.MenuScene;
@@ -29,9 +32,17 @@ import view.ViewImpl;
  * Dialog to decide with which card you want to do the guess or the final
  * accuse.
  */
+
 public final class GuessAccuseDialog implements Dialog {
 
     private static final GuessAccuseDialog SINGLETON = new GuessAccuseDialog();
+
+    private static final double SCREEN_H = Toolkit.getDefaultToolkit().getScreenSize().getHeight();
+    private static final double STAGE_H = SCREEN_H * 0.4;
+    private static final int COL_W = 33;
+    private static final int PADDING = 20;
+    private static final int COMBO_W = 170;
+
 
     /**
      * Instance of GuessAccuseDialog.
@@ -57,7 +68,7 @@ public final class GuessAccuseDialog implements Dialog {
 
         final BorderPane rootPane = new BorderPane();
         rootPane.setPadding(new Insets(PADDING));
-        rootPane.setStyle("-fx-background-color: #B0ECFF;");
+        rootPane.setStyle("-fx-background-color: #" + IconType.WINNER.getBackgound() + ";");
 
         final Label title = new Label();
         final VBox head = new VBox();

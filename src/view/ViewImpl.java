@@ -22,27 +22,11 @@ import view.setupgame.SetUpGameScene;
 
 /**
  * Class which implements the View Interface.
- * 
  */
 public class ViewImpl extends Application implements View {
-
     private static final String ICON = "images/icon.png";
-    /**
-     * Magic number for the dimension of the image.
-     */
-    public static final int NUM300 = 300;
-    /**
-     * Screen height.
-     */
-    public static final double SCREEN_H = Toolkit.getDefaultToolkit().getScreenSize().getHeight();
-    /**
-     * Screen width.
-     */
-    public static final double SCREEN_W = Toolkit.getDefaultToolkit().getScreenSize().getWidth();
-    /**
-     * Board height.
-     */
-    public static final double BOARD_H = SCREEN_H * 0.95;
+    private static final double SCREEN_H = Toolkit.getDefaultToolkit().getScreenSize().getHeight();
+    private static final double SCREEN_W = Toolkit.getDefaultToolkit().getScreenSize().getWidth();
     private static Stage primaryStage;
 
     private Map<String, ImageView> playersImage;
@@ -132,7 +116,6 @@ public class ViewImpl extends Application implements View {
     @Override
     public void updatePlayerPosition(final PlayerInfo p) {
         if (playersImage.containsKey(p.getName().toString())) {
-
             BoardScene.updatePlayerPos(playersImage.get(p.getName().toString()), p.getPosition());
         }
     }
@@ -157,6 +140,7 @@ public class ViewImpl extends Application implements View {
     @Override
     public void updateNextPlayerView(final PlayerInfo pAttual) {
         BoardScene.updateCurrentAvatar(pAttual.getName().getImagePath());
+        BoardScene.updateCurrentName(pAttual.getName());
         BoardScene.refreshPlayerHistory(pAttual.getHistory());
         BoardScene.updateNote(pAttual.getClues());
         BoardScene.refreshTextArea(pAttual.getNotes());

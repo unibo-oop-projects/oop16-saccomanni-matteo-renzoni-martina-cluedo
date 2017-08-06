@@ -23,10 +23,8 @@ import view.MenuScene;
 
 /**
  * Scene to start a new game where you can choose the Players characteristics.
- * 
  */
 public final class SetUpGameScene {
-
     private static final double SCREEN_H = Toolkit.getDefaultToolkit().getScreenSize().getHeight();
     private static final double SCREEN_W = Toolkit.getDefaultToolkit().getScreenSize().getWidth();
     private static final int COL1_WIDTH = 30;
@@ -110,7 +108,7 @@ public final class SetUpGameScene {
         }
 
         final Button btnBack = new Button("BACK");
-        final Button btnStart = new Button("CONFIRM");
+        final Button btnStart = new Button("START");
         innerPane.add(btnBack, 0, i);
         GridPane.setMargin(btnBack, new Insets(COL1_WIDTH, 0, 0, 0));
         GridPane.setHalignment(btnBack, HPos.CENTER);

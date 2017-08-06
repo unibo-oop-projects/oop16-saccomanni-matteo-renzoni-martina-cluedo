@@ -53,10 +53,22 @@ public enum IconType {
     /**
      * Returns the background image of the dialog associated to the icon.
      * 
-     * @return the background image path
+     * @return the background color
      */
     public String getBackgound() {
-        final String path = "/icons/" + this.name.replace('.', ' ') + "Background.png";
-        return path.replaceAll(" ", "");
+        switch (this) {
+        case INFO:
+            return "D0EF72";
+        case ERROR:
+            return "F79398";
+        case YES:
+            return "FFD064";
+        case GAMEOVER:
+            return "9286FB";
+        case WINNER:
+            return "B0ECFF";
+        default:
+            return "";
+        }
     }
 };
