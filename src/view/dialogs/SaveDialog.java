@@ -17,25 +17,34 @@ import view.ViewImpl;
 /**
  * Dialog to save the game.
  */
-public final class SaveDialog {
-    private static final int PADDING = 20;
+
+public final class SaveDialog extends Dialog {
+
+    private static final SaveDialog SINGLETON = new SaveDialog();
+
 
     /**
-     * Constructor.
+     * Instance of SaveDialog.
+     * 
+     * @return the instance
      */
-    private SaveDialog() {
+    public static SaveDialog getDialog() {
+        return SINGLETON;
     }
+
 
     /**
      * Creation of the pane for the dialog.
      */
-    public static void createSaveDialog() {
+
+    public void createSaveDialog() {
+
         final Stage dialog = new Stage();
         dialog.initStyle(StageStyle.UNDECORATED);
         dialog.centerOnScreen();
 
         final BorderPane rootPane = new BorderPane();
-        rootPane.setPadding(new Insets(PADDING));
+        rootPane.setPadding(new Insets(getPadding()));
         rootPane.setStyle("-fx-background-color: #" + IconType.WINNER.getBackgound() + ";");
 
         final Label title = new Label("What do you want to do?");
@@ -45,8 +54,8 @@ public final class SaveDialog {
 
         final HBox buttonsPane = new HBox();
         buttonsPane.setAlignment(Pos.CENTER);
-        buttonsPane.setSpacing(PADDING);
-        buttonsPane.setPadding(new Insets(PADDING, 0, 0, 0));
+        buttonsPane.setSpacing(getPadding());
+        buttonsPane.setPadding(new Insets(getPadding(), 0, 0, 0));
         final Button btnCancel = new Button("BACK TO GAME");
         final Button btnSave = new Button("SAVE AND QUIT");
         final Button btnExit = new Button("QUIT WITHOUT SAVE");
@@ -65,7 +74,7 @@ public final class SaveDialog {
             dialog.close();
             Controller.getController().saveClick();
             Controller.getController().backToMenu();
-            Notification.drawNotification(ViewImpl.getPrimaryStage(), "Game saved!", IconType.INFO);
+            Notification.getNotification().drawNotification(ViewImpl.getPrimaryStage(), "Game saved!", IconType.INFO);
         });
 
         btnCancel.setOnAction(e -> {

@@ -16,25 +16,35 @@ import view.ViewImpl;
 /**
  * Dialog to close the game.
  */
-public final class CloseDialog {
-    private static final int PADDING = 20;
+
+public final class CloseDialog extends Dialog {
+
+    private static final CloseDialog SINGLETON = new CloseDialog();
+
 
     /**
-     * Constructor.
+     * Instance of CloseDialog.
+     * 
+     * @return the instance
      */
-    private CloseDialog() {
+
+    public static CloseDialog getDialog() {
+        return SINGLETON;
     }
+
 
     /**
      * Creation of the pane for the dialog.
      */
-    public static void createCloseDialog() {
+
+    public void createCloseDialog() {
+
         final Stage dialog = new Stage();
         dialog.initStyle(StageStyle.UNDECORATED);
         dialog.centerOnScreen();
 
         final BorderPane rootPane = new BorderPane();
-        rootPane.setPadding(new Insets(PADDING));
+        rootPane.setPadding(new Insets(getPadding()));
         rootPane.setStyle("-fx-background-color: #" + IconType.WINNER.getBackgound() + ";");
 
         final Label title = new Label("Do you really want to exit?");
@@ -44,8 +54,8 @@ public final class CloseDialog {
 
         final HBox buttonsPane = new HBox();
         buttonsPane.setAlignment(Pos.CENTER);
-        buttonsPane.setSpacing(PADDING);
-        buttonsPane.setPadding(new Insets(PADDING, 0, 0, 0));
+        buttonsPane.setSpacing(getPadding());
+        buttonsPane.setPadding(new Insets(getPadding(), 0, 0, 0));
         final Button btnYes = new Button("YES");
         buttonsPane.getChildren().add(btnYes);
         final Button btnNo = new Button("NO");

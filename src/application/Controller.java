@@ -112,7 +112,8 @@ public final class Controller implements ViewObserver {
     @Override
     public void uploadClick() {
         if (!savedGameList().isEmpty()) {
-            UploadDialog.createUploadDialog(savedGameList());
+            UploadDialog.getDialog().createUploadDialog(savedGameList());
+            // UploadDialog.createUploadDialog(savedGameList());
         } else {
             view.drawNotification("There aren't saved games to resume, create a new one.\nClick the NEW GAME button!",
                     IconType.INFO);
@@ -126,7 +127,9 @@ public final class Controller implements ViewObserver {
                 view.drawNotification("You can't make an hypothesis now: you aren't in a room or you "
                         + "have already made an hypothesis during this round", IconType.ERROR);
             } else {
-                GuessAccuseDialog.createGuessAccuseDialog(true, model.getCurrentPlayer());
+                GuessAccuseDialog.getDialog().createGuessAccuseDialog(true, model.getCurrentPlayer());
+                // GuessAccuseDialog.createGuessAccuseDialog(true,
+                // model.getCurrentPlayer());
             }
         }
     }
@@ -137,7 +140,9 @@ public final class Controller implements ViewObserver {
             if (!(model.getCurrentPlayer().getRoom().isPresent())) {
                 view.drawNotification("You can't accuse now: you aren't in a room", IconType.ERROR);
             } else {
-                GuessAccuseDialog.createGuessAccuseDialog(false, model.getCurrentPlayer());
+                GuessAccuseDialog.getDialog().createGuessAccuseDialog(false, model.getCurrentPlayer());
+                // GuessAccuseDialog.createGuessAccuseDialog(false,
+                // model.getCurrentPlayer());
             }
         }
     }
@@ -177,7 +182,7 @@ public final class Controller implements ViewObserver {
 
     @Override
     public void quitClick() {
-        SaveDialog.createSaveDialog();
+        SaveDialog.getDialog().createSaveDialog();
     }
 
     @Override
@@ -392,7 +397,10 @@ public final class Controller implements ViewObserver {
 
     @Override
     public void showCardsClick() {
-        CardsDialog.createCardsDialog(Sets.union(model.getCurrentPlayer().getCards(), model.getCommonCards()));
+        CardsDialog.getDialog()
+                .createCardsDialog(Sets.union(model.getCurrentPlayer().getCards(), model.getCommonCards()));
+        // CardsDialog.createCardsDialog(Sets.union(model.getCurrentPlayer().getCards(),
+        // model.getCommonCards()));
     }
 
     @Override

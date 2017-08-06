@@ -67,7 +67,8 @@ public final class MenuScene {
         rootPane.setSpacing(BUTTON_DISTANCE);
 
         btnExit.setOnAction(e -> {
-            CloseDialog.createCloseDialog();
+            CloseDialog.getDialog().createCloseDialog();
+            //CloseDialog.createCloseDialog();
         });
 
         btnNewGame.setOnAction(e -> {

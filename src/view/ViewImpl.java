@@ -110,7 +110,7 @@ public class ViewImpl extends Application implements View {
 
     @Override
     public void drawNotification(final String str, final IconType icon) {
-        Notification.drawNotification(getPrimaryStage(), str, icon);
+        Notification.getNotification().drawNotification(getPrimaryStage(), str, icon);
     }
 
     @Override
@@ -134,7 +134,7 @@ public class ViewImpl extends Application implements View {
 
     @Override
     public void showRooms(final int d) {
-        MoveDialog.createChooseDialog(d);
+        MoveDialog.getDialog().createChooseDialog(d);
     }
 
     @Override

@@ -1,7 +1,5 @@
 package view.dialogs;
 
-import java.awt.Toolkit;
-
 import application.Controller;
 import javafx.beans.value.ObservableValue;
 import javafx.geometry.Insets;
@@ -26,17 +24,16 @@ import view.ViewImpl;
 /**
  * Dialog to choose the room to reach.
  */
-public final class MoveDialog {
-    private static final double SCREEN_W = Toolkit.getDefaultToolkit().getScreenSize().getWidth();
-    private static final double SCREEN_H = Toolkit.getDefaultToolkit().getScreenSize().getHeight();
-    private static final double IMG_H = SCREEN_H * 0.25;
-    private static final int PADDING = 20;
-    private static final int COMBO_W = 150;
+public final class MoveDialog extends Dialog {
+    private static final MoveDialog SINGLETON = new MoveDialog();
 
     /**
-     * Constructor.
+     * Instance of MoveDialog.
+     * 
+     * @return the instance
      */
-    private MoveDialog() {
+    public static MoveDialog getDialog() {
+        return SINGLETON;
     }
 
     /**
@@ -45,13 +42,13 @@ public final class MoveDialog {
      * @param dice
      *            dice result.
      */
-    public static void createChooseDialog(final int dice) {
+    public void createChooseDialog(final int dice) {
         final Stage dialog = new Stage();
         dialog.initStyle(StageStyle.UNDECORATED);
         dialog.centerOnScreen();
 
         final BorderPane rootPane = new BorderPane();
-        rootPane.setPadding(new Insets(PADDING));
+        rootPane.setPadding(new Insets(getPadding()));
         rootPane.setStyle("-fx-background-color: #" + IconType.WINNER.getBackgound() + ";");
 
         final Label title = new Label("Choose a room");
@@ -60,9 +57,9 @@ public final class MoveDialog {
         rootPane.setTop(title);
 
         final VBox innerPane = new VBox();
-        innerPane.setPadding(new Insets(PADDING));
+        innerPane.setPadding(new Insets(getPadding()));
         innerPane.setAlignment(Pos.CENTER);
-        innerPane.setSpacing(PADDING);
+        innerPane.setSpacing(getPadding());
 
         final Label subtitle = new Label("The result of the dice roll is " + dice);
         subtitle.getStyleClass().add("subtitle");
@@ -71,11 +68,11 @@ public final class MoveDialog {
         final ComboBox<RoomCard> cmbRooms = new ComboBox<>();
         RoomCard.getRoomCards().forEach(cmbRooms.getItems()::add);
         cmbRooms.setValue(RoomCard.STUDIO);
-        cmbRooms.setPrefWidth(COMBO_W);
+        cmbRooms.setPrefWidth(getComboW());
         final ImageView imgRoom = new ImageView(
                 new Image(MenuScene.class.getResourceAsStream((cmbRooms.getValue()).getImagePath())));
         imgRoom.setPreserveRatio(true);
-        imgRoom.setFitHeight(IMG_H);
+        imgRoom.setFitHeight(getImgH());
         cmbRooms.getSelectionModel().selectedItemProperty()
                 .addListener((ObservableValue<? extends RoomCard> arg0, RoomCard arg1, RoomCard arg2) -> {
                     imgRoom.setImage(new Image(MenuScene.class.getResourceAsStream(arg2.getImagePath())));
@@ -85,7 +82,7 @@ public final class MoveDialog {
 
         final HBox buttonsPane = new HBox();
         buttonsPane.setAlignment(Pos.CENTER);
-        buttonsPane.setSpacing(PADDING);
+        buttonsPane.setSpacing(getPadding());
         final Button btnCancel = new Button("STAY");
         buttonsPane.getChildren().add(btnCancel);
         final Button btnMove = new Button("MOVE");
@@ -111,8 +108,8 @@ public final class MoveDialog {
         dialog.initModality(Modality.APPLICATION_MODAL);
         dialog.show();
         dialog.hide();
-        dialog.setX(SCREEN_W - dialog.getWidth());
-        dialog.setY(SCREEN_H - dialog.getHeight());
+        dialog.setX(getScreenW() - dialog.getWidth());
+        dialog.setY(getScreenH() - dialog.getHeight());
         dialog.show();
     }
 }
