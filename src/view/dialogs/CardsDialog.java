@@ -1,8 +1,6 @@
 package view.dialogs;
 
-import java.awt.Toolkit;
 import java.util.Set;
-
 import javafx.geometry.HPos;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -24,16 +22,17 @@ import view.ViewImpl;
  * Dialog which show your cards.
  *
  */
-public final class CardsDialog {
-    private static final double SCREEN_H = Toolkit.getDefaultToolkit().getScreenSize().getHeight();
-    private static final double SCREEN_W = Toolkit.getDefaultToolkit().getScreenSize().getWidth();
-    private static final double IMG_H = SCREEN_H * 0.2;
-    private static final int PADDING = 20;
+public final class CardsDialog implements Dialog {
+
+    private static final CardsDialog SINGLETON = new CardsDialog();
 
     /**
-     * Constructor.
+     * Instance of CardsDialog.
+     * 
+     * @return the instance
      */
-    private CardsDialog() {
+    public static CardsDialog getDialog() {
+        return SINGLETON;
     }
 
     /**
@@ -42,7 +41,7 @@ public final class CardsDialog {
      * @param set
      *            set of cards associated to a player.
      */
-    public static void createCardsDialog(final Set<Card> set) {
+    public void createCardsDialog(final Set<Card> set) {
         final Stage dialog = new Stage();
         dialog.initStyle(StageStyle.UNDECORATED);
         dialog.centerOnScreen();

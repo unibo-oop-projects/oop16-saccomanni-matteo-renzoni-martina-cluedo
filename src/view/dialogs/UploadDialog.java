@@ -30,37 +30,19 @@ import view.ViewImpl;
  * Dialog to upload a game.
  *
  */
-public final class UploadDialog {
-    /**
-     * Magic number for the dimension of the stage of the dialog box (width
-     * dim).
-     */
-    public static final int NUM500 = 500;
-    /**
-     * Magic number for the dimension of the stage of the dialog box (height
-     * dim).
-     */
-    public static final int NUM200 = 200;
-    /**
-     * Magic number for the dimension of the image.
-     */
-    public static final int NUM33 = 33;
-    /**
-     * Magic number for the dimension of the image.
-     */
-    public static final int NUM40 = 40;
-    /**
-     * Magic number for the dimension of the image.
-     */
-    public static final int NUM60 = 60;
+public final class UploadDialog implements Dialog {
 
+    private static final UploadDialog SINGLETON = new UploadDialog();
 
     /**
-     * Constructor.
+     * Instance of UploadDialog.
+     * 
+     * @return the instance
      */
-    private UploadDialog() {
-
+    public static UploadDialog getDialog() {
+        return SINGLETON;
     }
+
 
     /**
      * Creaction of the pane for the dialog.
@@ -68,21 +50,21 @@ public final class UploadDialog {
      * @param l
      *            list of saved game.
      */
-    public static void createUploadDialog(final List<String> l) {
+    public void createUploadDialog(final List<String> l) {
 
         final BorderPane bPane = new BorderPane();
         final GridPane pane = new GridPane();
 
         pane.setAlignment(Pos.CENTER);
-        pane.setMinSize(NUM500, NUM200);
+        pane.setMinSize(S_WIDTH2, S_HEIGHT2);
         pane.setPadding(new Insets(10, 10, 10, 10));
 
         final ColumnConstraints c1 = new ColumnConstraints();
-        c1.setPercentWidth(NUM33);
+        c1.setPercentWidth(COL_W);
         final ColumnConstraints c2 = new ColumnConstraints();
-        c2.setPercentWidth(NUM33);
+        c2.setPercentWidth(COL_W);
         final ColumnConstraints c3 = new ColumnConstraints();
-        c3.setPercentWidth(NUM33);
+        c3.setPercentWidth(COL_W);
         pane.getColumnConstraints().addAll(c1, c2, c3);
         final RowConstraints r1 = new RowConstraints();
         r1.setPercentHeight(NUM60);

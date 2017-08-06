@@ -1,6 +1,5 @@
 package view.dialogs;
 
-import java.awt.Toolkit;
 import application.Controller;
 import javafx.beans.value.ObservableValue;
 import javafx.geometry.HPos;
@@ -30,18 +29,17 @@ import view.ViewImpl;
  * Dialog to decide with which card you want to do the guess or the final
  * accuse.
  */
-public final class GuessAccuseDialog {
+public final class GuessAccuseDialog implements Dialog {
 
-    private static final double SCREEN_H = Toolkit.getDefaultToolkit().getScreenSize().getHeight();
-    private static final double STAGE_H = SCREEN_H * 0.4;
-    private static final int COL_W = 33;
-    private static final int PADDING = 20;
-    private static final int COMBO_W = 150;
+    private static final GuessAccuseDialog SINGLETON = new GuessAccuseDialog();
 
     /**
-     * Constructor.
+     * Instance of GuessAccuseDialog.
+     * 
+     * @return the instance
      */
-    private GuessAccuseDialog() {
+    public static GuessAccuseDialog getDialog() {
+        return SINGLETON;
     }
 
     /**
@@ -52,7 +50,7 @@ public final class GuessAccuseDialog {
      * @param p
      *            current player
      */
-    public static void createGuessAccuseDialog(final boolean b, final PlayerInfo p) {
+    public void createGuessAccuseDialog(final boolean b, final PlayerInfo p) {
         final Stage dialog = new Stage();
         dialog.initStyle(StageStyle.UNDECORATED);
         dialog.centerOnScreen();

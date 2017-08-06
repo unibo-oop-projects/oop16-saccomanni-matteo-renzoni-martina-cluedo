@@ -25,37 +25,29 @@ import view.ViewImpl;
  * Dialog to save the game.
  *
  */
-public final class SaveDialog {
-    /**
-     * Magic number for the dimension of the stage of the dialog box (width
-     * dim).
-     */
-    public static final int NUM430 = 430;
-    /**
-     * Magic number for the dimension of the stage of the dialog box (height
-     * dim).
-     */
-    public static final int NUM90 = 90;
-    /**
-     * Magic number for the dimension of the image.
-     */
-    public static final int NUM33 = 33;
+public final class SaveDialog implements Dialog {
+
+    //private SaveDialog() {}
+
+    private static final SaveDialog SINGLETON = new SaveDialog();
 
     /**
-     * Constructor.
+     * Instance of SaveDialog.
+     * 
+     * @return the instance
      */
-    private SaveDialog() {
-
+    public static SaveDialog getDialog() {
+        return SINGLETON;
     }
 
     /**
      * Creaction of the pane for the dialog.
      */
-    public static void createSaveDialog() {
+    public void createSaveDialog() {
 
         final BorderPane pane = new BorderPane();
 
-        pane.setMinSize(NUM430, NUM90);
+        pane.setMinSize(S_WIDTH, S_HEIGHT);
         pane.setPadding(new Insets(10));
 
         final Button save = new Button();
@@ -64,11 +56,11 @@ public final class SaveDialog {
 
         final GridPane grid = new GridPane();
         final ColumnConstraints c1 = new ColumnConstraints();
-        c1.setPercentWidth(NUM33);
+        c1.setPercentWidth(COL_W);
         final ColumnConstraints c2 = new ColumnConstraints();
-        c2.setPercentWidth(NUM33);
+        c2.setPercentWidth(COL_W);
         final ColumnConstraints c3 = new ColumnConstraints();
-        c3.setPercentWidth(NUM33);
+        c3.setPercentWidth(COL_W);
         grid.getColumnConstraints().addAll(c1, c2, c3);
 
         grid.add(save, 0, 0);

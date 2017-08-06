@@ -22,17 +22,7 @@ import utilities.enumerations.IconType;
 /**
  * Class to open window information during the game.
  */
-public final class Notification {
-    /**
-     * Magic number for the dimension of the stage of the dialog box (width
-     * dim).
-     */
-    private static final int NUM500 = 500;
-    /**
-     * Magic number for the dimension of the stage of the dialog box (height
-     * dim).
-     */
-    private static final int NUM200 = 200;
+public final class Notification implements Dialog {
 
     /**
      * Constructor.
@@ -55,7 +45,7 @@ public final class Notification {
 
         final GridPane homePane = new GridPane();
         homePane.setAlignment(Pos.CENTER);
-        homePane.setMinSize(NUM500, NUM200);
+        homePane.setMinSize(S_WIDTH2, S_HEIGHT2);
         homePane.setPadding(new Insets(10, 10, 10, 10));
         final Button ok = new Button("OK");
         final Label label = new Label(content);

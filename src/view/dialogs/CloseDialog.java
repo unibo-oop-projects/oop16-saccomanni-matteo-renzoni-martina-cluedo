@@ -22,33 +22,27 @@ import view.ViewImpl;
  * Dialog to close the game.
  *
  */
-public final class CloseDialog {
-    /**
-     * Magic number for the dimension of the stage of the dialog box (width
-     * dim).
-     */
-    public static final int NUM430 = 430;
-    /**
-     * Magic number for the dimension of the stage of the dialog box (height
-     * dim).
-     */
-    public static final int NUM90 = 90;
+public final class CloseDialog implements Dialog {
+
+    private static final CloseDialog SINGLETON = new CloseDialog();
 
     /**
-     * Constructor.
+     * Instance of CloseDialog.
+     * 
+     * @return the instance
      */
-    private CloseDialog() {
-
+    public static CloseDialog getDialog() {
+        return SINGLETON;
     }
 
     /**
      * Creaction of the pane for the dialog.
      */
-    public static void createCloseDialog() {
+    public void createCloseDialog() {
 
         final BorderPane pane = new BorderPane();
 
-        pane.setMinSize(NUM430, NUM90);
+        pane.setMinSize(S_WIDTH, S_HEIGHT);
         pane.setPadding(new Insets(10, 10, 10, 10));
 
         final Button ok = new Button("OK");
