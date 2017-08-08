@@ -17,11 +17,9 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.stream.Collectors;
-
 import com.google.common.base.Joiner;
 import com.google.common.base.Optional;
 import com.google.common.collect.Sets;
-
 import model.GameInit;
 import model.CareMementoTaker;
 import model.Model;
@@ -113,7 +111,6 @@ public final class Controller implements ViewObserver {
     public void uploadClick() {
         if (!savedGameList().isEmpty()) {
             UploadDialog.getDialog().createUploadDialog(savedGameList());
-            // UploadDialog.createUploadDialog(savedGameList());
         } else {
             view.drawNotification("There aren't saved games to resume, create a new one.\nClick the NEW GAME button!",
                     IconType.INFO);
@@ -128,8 +125,6 @@ public final class Controller implements ViewObserver {
                         + "have already made an hypothesis during this round", IconType.ERROR);
             } else {
                 GuessAccuseDialog.getDialog().createGuessAccuseDialog(true, model.getCurrentPlayer());
-                // GuessAccuseDialog.createGuessAccuseDialog(true,
-                // model.getCurrentPlayer());
             }
         }
     }
@@ -141,42 +136,44 @@ public final class Controller implements ViewObserver {
                 view.drawNotification("You can't accuse now: you aren't in a room", IconType.ERROR);
             } else {
                 GuessAccuseDialog.getDialog().createGuessAccuseDialog(false, model.getCurrentPlayer());
-                // GuessAccuseDialog.createGuessAccuseDialog(false,
-                // model.getCurrentPlayer());
             }
         }
     }
 
     @Override
     public void setupNewGameClick(final Map<CharacterCard, PlayerType> m) {
-        try {
-            model = GameInit.getInstance().initGame(m);
-            final List<CharacterCard> characters = this.model.getPlayers().stream().map(player -> player.getName())
-                    .collect(Collectors.toList());
-            view.drawNotification(
-                    "Players will play according to the following rounds:\n\n" + Joiner.on("\n").join(characters),
-                    IconType.INFO);
-            for (final PlayerInfo p : model.getPlayers()) {
-                p.addHistoryEvent(
-                        "Players play according to the following rounds: " + Joiner.on(", ").join(characters));
-                p.addHistoryEvent("Your cards are: " + Joiner.on(", ").join(p.getCards()));
-                if (!this.model.getCommonCards().isEmpty()) {
-                    p.addHistoryEvent("Common cards known to all players are: "
-                            + Joiner.on(", ").join(this.model.getCommonCards()));
-                }
-            }
-            this.view.switchScene(model.getPlayers());
-            view.updateNextPlayerView(this.model.getCurrentPlayer());
-            view.drawNotification("Now it's the turn of " + model.getCurrentPlayer().getName(), IconType.INFO);
-            BoardScene.showLeftToolbar(this.model.getCurrentPlayer().getType().equals(PlayerType.HUMAN));
-            this.playGame();
-        } catch (IllegalArgumentException e) {
+        if (m.size() < 3) {
             view.drawNotification("You have to select at least 3 characters", IconType.ERROR);
-        } catch (IllegalStateException e) {
-            view.drawNotification("Game already inizialized", IconType.ERROR);
-        } catch (IOException e) {
-            view.drawNotification("UKNOWN ERROR", IconType.ERROR);
-            e.printStackTrace();
+        } else {
+            if (model != null) {
+                view.drawNotification("Game already inizialized", IconType.ERROR);
+            } else {
+                try {
+                    model = GameInit.getInstance().initGame(m);
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+                final List<CharacterCard> characters = this.model.getPlayers().stream().map(player -> player.getName())
+                        .collect(Collectors.toList());
+                view.drawNotification(
+                        "Players will play according to the following rounds:\n\n" + Joiner.on("\n").join(characters),
+                        IconType.INFO);
+                for (final PlayerInfo p : model.getPlayers()) {
+                    p.addHistoryEvent(
+                            "Players play according to the following rounds: " + Joiner.on(", ").join(characters));
+                    p.addHistoryEvent("Your cards are: " + Joiner.on(", ").join(p.getCards()));
+                    if (!this.model.getCommonCards().isEmpty()) {
+                        p.addHistoryEvent("Common cards known to all players are: "
+                                + Joiner.on(", ").join(this.model.getCommonCards()));
+                    }
+                }
+
+                this.view.switchScene(model.getPlayers());
+                view.updateNextPlayerView(this.model.getCurrentPlayer());
+                view.drawNotification("Now it's the turn of " + model.getCurrentPlayer().getName(), IconType.INFO);
+                BoardScene.showLeftToolbar(this.model.getCurrentPlayer().getType().equals(PlayerType.HUMAN));
+                this.playGame();
+            }
         }
     }
 
@@ -204,28 +201,23 @@ public final class Controller implements ViewObserver {
             ostream.writeObject(CareMementoTaker.getInstance().getMemento());
             ostream.close();
         } catch (Exception e) {
-            e.printStackTrace();
+            view.drawNotification("Error during the file saving.", IconType.ERROR);
         }
     }
 
     @Override
     public void endTurnClick() {
         BoardScene.showLeftToolbar(false);
-        try {
-            if (this.model.getCurrentPlayer().getType().equals(PlayerType.HUMAN)) {
-                this.model.getCurrentPlayer().setClues(Clues.getNotes());
-                this.model.getCurrentPlayer().setNotes(BoardScene.getTextArea());
-            }
-            model.nextTurn();
-            view.updateNextPlayerView(model.getCurrentPlayer());
-            view.drawNotification("Now it's the turn of " + model.getCurrentPlayer().getName(), IconType.INFO);
-            BoardScene.showLeftToolbar(this.model.getCurrentPlayer().getType().equals(PlayerType.HUMAN));
-            playGame();
-        } catch (Exception e) {
-            view.drawNotification(model.getCurrentPlayer().getName() + " wins the game!\n"
-                    + "All other players have lost or left the game", IconType.WINNER);
-            this.backToMenu();
+        if (this.model.getCurrentPlayer().getType().equals(PlayerType.HUMAN)) {
+            this.model.getCurrentPlayer().setClues(Clues.getNotes());
+            this.model.getCurrentPlayer().setNotes(BoardScene.getTextArea());
         }
+        model.nextTurn();
+        view.updateNextPlayerView(model.getCurrentPlayer());
+        view.drawNotification("Now it's the turn of " + model.getCurrentPlayer().getName(), IconType.INFO);
+        BoardScene.showLeftToolbar(this.model.getCurrentPlayer().getType().equals(PlayerType.HUMAN));
+        playGame();
+
     }
 
     /**
@@ -279,29 +271,23 @@ public final class Controller implements ViewObserver {
      */
     public void guess(final RoomCard s, final WeaponCard a, final CharacterCard p) {
         String str = "";
-        try {
-            final Solution guess = new SolutionImpl(p, a, s);
-            final Optional<Pair<PlayerInfo, Card>> sol = model.disproveSuspect(guess);
-            this.model.getAIManager().collectClue(model.getCurrentPlayer(), guess, sol);
-            for (final PlayerInfo player : model.getPlayers()) {
-                if (player.getName().equals(p)) {
-                    view.updatePlayerPosition(player);
-                }
+        final Solution guess = new SolutionImpl(p, a, s);
+        final Optional<Pair<PlayerInfo, Card>> sol = model.disproveSuspect(guess);
+        this.model.getAIManager().collectClue(model.getCurrentPlayer(), guess, sol);
+        for (final PlayerInfo player : model.getPlayers()) {
+            if (player.getName().equals(p)) {
+                view.updatePlayerPosition(player);
             }
-            if (this.model.getCurrentPlayer().getType().equals(PlayerType.HUMAN)) {
-                if (sol.isPresent()) {
-                    str = sol.get().getX().getName() + " shows you the " + sol.get().getY() + " card";
-                    view.drawNotification(str, IconType.INFO);
-                } else {
-                    view.drawNotification("No one has cards to show you!", IconType.INFO);
-                }
-            }
-            addHistoryGuess(guess, sol);
-        } catch (IllegalStateException e) {
-            view.drawNotification("You can't imagine a scene of crime other than the current room", IconType.ERROR);
-        } catch (Exception e) {
-            view.drawNotification("You can't make an hypothesis now", IconType.ERROR);
         }
+        if (this.model.getCurrentPlayer().getType().equals(PlayerType.HUMAN)) {
+            if (sol.isPresent()) {
+                str = sol.get().getX().getName() + " shows you the " + sol.get().getY() + " card";
+                view.drawNotification(str, IconType.INFO);
+            } else {
+                view.drawNotification("No one has cards to show you!", IconType.INFO);
+            }
+        }
+        addHistoryGuess(guess, sol);
     }
 
     private void playGame() {
@@ -353,22 +339,23 @@ public final class Controller implements ViewObserver {
                 final ModelMemento meme = (ModelMemento) ostream2.readObject();
                 ostream2.close();
                 model = GameInit.getInstance().loadGame(meme);
-                final boolean success = new File(SAVING_DIR_PATH + gamename).delete();
-                if (!success) {
-                    view.drawNotification("Cannot delete the save file", IconType.ERROR);
-                }
-                final List<CharacterCard> characters = this.model.getPlayers().stream().map(player -> player.getName())
-                        .collect(Collectors.toList());
-                view.drawNotification(
-                        "Players will play according to the following rounds:\n\n" + Joiner.on("\n").join(characters),
-                        IconType.INFO);
-                this.view.switchScene(model.getPlayers());
-                this.view.updateNextPlayerView(model.getCurrentPlayer());
-                view.drawNotification("Now it's the turn of " + model.getCurrentPlayer().getName(), IconType.INFO);
-                BoardScene.showLeftToolbar(this.model.getCurrentPlayer().getType().equals(PlayerType.HUMAN));
             } catch (Exception e) {
                 e.printStackTrace();
             }
+            final boolean success = new File(SAVING_DIR_PATH + gamename).delete();
+            if (!success) {
+                view.drawNotification("Cannot delete the save file", IconType.ERROR);
+            }
+            final List<CharacterCard> characters = this.model.getPlayers().stream().map(player -> player.getName())
+                    .collect(Collectors.toList());
+            view.drawNotification(
+                    "Players will play according to the following rounds:\n\n" + Joiner.on("\n").join(characters),
+                    IconType.INFO);
+            this.view.switchScene(model.getPlayers());
+            this.view.updateNextPlayerView(model.getCurrentPlayer());
+            view.drawNotification("Now it's the turn of " + model.getCurrentPlayer().getName(), IconType.INFO);
+            BoardScene.showLeftToolbar(this.model.getCurrentPlayer().getType().equals(PlayerType.HUMAN));
+
         } else {
             view.drawNotification("You have to select something!", IconType.ERROR);
         }
@@ -399,14 +386,13 @@ public final class Controller implements ViewObserver {
     public void showCardsClick() {
         CardsDialog.getDialog()
                 .createCardsDialog(Sets.union(model.getCurrentPlayer().getCards(), model.getCommonCards()));
-        // CardsDialog.createCardsDialog(Sets.union(model.getCurrentPlayer().getCards(),
-        // model.getCommonCards()));
     }
 
     @Override
     public void backToMenu() {
         if (model != null) {
             model.endGame();
+            model = null;
         }
         view.switchScene("MENUSCENE");
     }
