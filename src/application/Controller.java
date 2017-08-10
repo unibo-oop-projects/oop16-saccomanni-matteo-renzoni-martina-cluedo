@@ -54,11 +54,13 @@ public final class Controller implements ViewObserver {
     private Model model;
     private final View view;
     private int dado;
+    private final SoundMusic playsound;
 
     /**
      * Constructor.
      */
     private Controller() {
+        this.playsound = new SoundMusic();
         this.model = null;
         this.view = new ViewImpl();
         final File dir = new File(SAVING_DIR_PATH);
@@ -68,7 +70,8 @@ public final class Controller implements ViewObserver {
                 view.drawNotification("Cannot create the folder for saves", IconType.ERROR);
             }
         }
-        PlayMusic.getInstance().play("/sounds/song.wav", true);
+        final BackgroundMusic playmusic = new BackgroundMusic();
+        playmusic.play("/sounds/song.wav");
         dado = 0;
     }
 
@@ -240,13 +243,15 @@ public final class Controller implements ViewObserver {
             }
         }
         if (win) {
-            PlayMusic.getInstance().play("/sounds/win.wav", false);
+            playsound.play("/sounds/win.wav");
+            // PlayMusic.getInstance().play("/sounds/win.wav", false);
             view.drawNotification(model.getCurrentPlayer().getName() + " has accused and wins the game!"
                     + "\nThe killer was Mario " + character + " with the " + weapon + " in the " + room,
                     IconType.WINNER);
             backToMenu();
         } else {
-            PlayMusic.getInstance().play("/sounds/lose.wav", false);
+            playsound.play("/sounds/lose.wav");
+            // PlayMusic.getInstance().play("/sounds/lose.wav", false);
             final String event = model.getCurrentPlayer().getName() + " has accused " + character
                     + " of murder with the " + weapon + " in the " + room + " wrongly and lost the game";
             view.drawNotification(event, IconType.ERROR);
@@ -373,7 +378,8 @@ public final class Controller implements ViewObserver {
         if (model.getPlayers().size() == 1) {
             model.nextTurn();
             view.updateNextPlayerView(model.getCurrentPlayer());
-            PlayMusic.getInstance().play("/sounds/win.wav", false);
+            playsound.play("/sounds/win.wav");
+            // PlayMusic.getInstance().play("/sounds/win.wav", false);
             view.drawNotification(model.getCurrentPlayer().getName() + " wins the game!\n"
                     + "All other players have lost or left the game", IconType.WINNER);
             backToMenu();

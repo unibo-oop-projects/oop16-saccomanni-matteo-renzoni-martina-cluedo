@@ -36,7 +36,6 @@ public final class CloseDialog extends Dialog {
     /**
      * Creation of the pane for the dialog.
      */
-
     public void createCloseDialog() {
 
         final Stage dialog = new Stage();

@@ -45,8 +45,9 @@ public final class MenuScene {
         muteIm.setPreserveRatio(true);
         btnMute.setGraphic(muteIm);
         btnMute.setOnAction(e -> {
-            PlayMusic.getInstance().changeMute();
-            if (PlayMusic.getInstance().isMute()) {
+
+            PlayMusic.changeMute();
+            if (PlayMusic.isMute()) {
                 muteIm.setImage(new Image("images/soundOff.png"));
                 btnMute.setText("PLAY MUSIC");
             } else {
@@ -68,7 +69,7 @@ public final class MenuScene {
 
         btnExit.setOnAction(e -> {
             CloseDialog.getDialog().createCloseDialog();
-            //CloseDialog.createCloseDialog();
+            // CloseDialog.createCloseDialog();
         });
 
         btnNewGame.setOnAction(e -> {
@@ -78,7 +79,6 @@ public final class MenuScene {
         btnLoadGame.setOnAction(e -> {
             observer.uploadClick();
         });
-
 
         btnInstructions.setOnAction(e -> {
             // la view aprirà un file di testo con tutte le istruzioni.

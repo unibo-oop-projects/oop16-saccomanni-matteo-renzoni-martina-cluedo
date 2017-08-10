@@ -36,7 +36,6 @@ public final class SaveDialog extends Dialog {
     /**
      * Creation of the pane for the dialog.
      */
-
     public void createSaveDialog() {
 
         final Stage dialog = new Stage();
