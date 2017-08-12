@@ -6,7 +6,7 @@ import application.BackgroundMusic.BackGroundMusic;
  * Abstract Class that manage the volume of the music.
  */
 public abstract class PlayMusic {
-    private static boolean mute; //DI DEFAULT E' FALSE??
+    private static boolean mute;
     private static BackGroundMusic backgroundMusic;
     /**
      * Constant for mute volume.
