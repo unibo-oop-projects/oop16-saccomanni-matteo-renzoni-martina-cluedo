@@ -1,9 +1,8 @@
+
 package application;
 
 /**
- * Class which contains the main method and represents ther start point of the
- * application.
- *
+ * Start application class with main method.
  */
 public final class Application {
 
@@ -14,7 +13,7 @@ public final class Application {
     }
 
     /**
-     * Start the application.
+     * Application initialization.
      */
     private void startApplication(final String... args) {
         this.controller.init(args);
@@ -24,7 +23,7 @@ public final class Application {
      * Main method of the program.
      * 
      * @param args
-     *            default.
+     *            default parameters.
      */
     public static void main(final String[] args) {
         final Application application = new Application();

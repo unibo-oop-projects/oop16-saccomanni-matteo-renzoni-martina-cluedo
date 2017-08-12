@@ -19,6 +19,7 @@ import javafx.stage.StageStyle;
 import utilities.enumerations.IconType;
 import utilities.enumerations.RoomCard;
 import view.MenuScene;
+import view.View;
 import view.ViewImpl;
 
 /**
@@ -43,6 +44,7 @@ public final class MoveDialog extends Dialog {
      *            dice result.
      */
     public void createChooseDialog(final int dice) {
+        final View view = new ViewImpl();
         final Stage dialog = new Stage();
         dialog.initStyle(StageStyle.UNDECORATED);
         dialog.centerOnScreen();
@@ -102,7 +104,7 @@ public final class MoveDialog extends Dialog {
         rootPane.setCenter(innerPane);
         final Scene scene = new Scene(rootPane);
         scene.getStylesheets().add("/style/style.css");
-        dialog.initOwner(ViewImpl.getPrimaryStage());
+        dialog.initOwner(view.getPrimaryStage());
         dialog.setResizable(false);
         dialog.setScene(scene);
         dialog.initModality(Modality.APPLICATION_MODAL);

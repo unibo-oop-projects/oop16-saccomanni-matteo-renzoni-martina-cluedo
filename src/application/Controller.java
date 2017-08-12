@@ -44,7 +44,7 @@ import view.dialogs.SaveDialog;
 import view.dialogs.UploadDialog;
 
 /**
- * Class Controller. This class use Singleton pattern.
+ * Class Controller. There are all the methods for the union of model and view.
  */
 public final class Controller implements ViewObserver {
 
@@ -81,7 +81,7 @@ public final class Controller implements ViewObserver {
     }
 
     /**
-     * View initialization, it start the GUI.
+     * View initialization to start the user interface.
      * 
      * @param args
      *            parameter to pass at the view
@@ -150,7 +150,7 @@ public final class Controller implements ViewObserver {
                                 + Joiner.on(", ").join(this.model.getCommonCards()));
                     }
                 }
-                this.view.switchScene(model.getPlayers());
+                this.view.switchBoardScene(model.getPlayers());
                 view.updateNextPlayerView(this.model.getCurrentPlayer());
                 view.drawNotification("Now it's the turn of " + model.getCurrentPlayer().getName(), IconType.INFO);
                 BoardScene.showLeftToolbar(this.model.getCurrentPlayer().getType().equals(PlayerType.HUMAN));
@@ -277,7 +277,7 @@ public final class Controller implements ViewObserver {
             view.drawNotification(
                     "Players will play according to the following rounds:\n\n" + Joiner.on("\n").join(characters),
                     IconType.INFO);
-            this.view.switchScene(model.getPlayers());
+            this.view.switchBoardScene(model.getPlayers());
             this.view.updateNextPlayerView(model.getCurrentPlayer());
             view.drawNotification("Now it's the turn of " + model.getCurrentPlayer().getName(), IconType.INFO);
             BoardScene.showLeftToolbar(this.model.getCurrentPlayer().getType().equals(PlayerType.HUMAN));
@@ -290,7 +290,7 @@ public final class Controller implements ViewObserver {
     @Override
     public void giveUp() {
         final CharacterCard currentCharacter = this.model.getCurrentPlayer().getName();
-        view.removePawnPlayer(currentCharacter.toString());
+        view.removePawnPlayer(model.getCurrentPlayer());
         model.removePlayer(model.getCurrentPlayer());
         for (final PlayerInfo p : model.getPlayers()) {
             p.addHistoryEvent(currentCharacter + " left the game. The cards of " + currentCharacter + " were: "

@@ -2,6 +2,8 @@ package view;
 
 import java.util.List;
 import java.util.Map;
+
+import javafx.stage.Stage;
 import model.cards.Card;
 import model.player.PlayerInfo;
 import utilities.enumerations.IconType;
@@ -38,23 +40,15 @@ public interface View {
     void updatePlayerPosition(PlayerInfo p);
 
     /**
-     * Show the list of saved game on screen.
-     * 
-     * @param savedgame
-     *            list of the saved games.
-     */
-    void showSavedGame(List<String> savedgame);
-
-    /**
      * Method that Launch the view application.
      * 
      * @param args
-     *            default args
+     *            default parameters.
      */
     void init(String... args);
 
     /**
-     * Switch the stage to menù scene or set up game scene.
+     * Switch the scene to menu or to the settings.
      * 
      * @param newScene
      *            the new scene to show.
@@ -62,15 +56,16 @@ public interface View {
     void switchScene(String newScene);
 
     /**
-     * Switch the stage to board scene.
+     * Switch the scene to board scene.
      * 
      * @param list
      *            list of players
      */
-    void switchScene(List<PlayerInfo> list);
+    void switchBoardScene(List<PlayerInfo> list);
 
     /**
-     * Update avatar, notes, clues and history for the player in his turn.
+     * Update character image, notes, clues and history in the view for the
+     * player who's turn is it.
      * 
      * @param pAttual
      *            the player which is the turn to update.
@@ -78,20 +73,20 @@ public interface View {
     void updateNextPlayerView(PlayerInfo pAttual);
 
     /**
-     * Update history.
+     * Update history with an event during a turn.
      * 
-     * @param a
+     * @param s
      *            string to add.
      */
-    void updateHistoryCurrentPlayer(String a);
+    void updateHistoryCurrentPlayer(String s);
 
     /**
      * Remove pawn of the current player.
      * 
-     * @param currentPlayer
+     * @param playerInfo
      *            current player to remove his pawn.
      */
-    void removePawnPlayer(String currentPlayer);
+    void removePawnPlayer(PlayerInfo playerInfo);
 
     /**
      * Get notes from view, to update Player informations.
@@ -99,5 +94,12 @@ public interface View {
      * @return the notes of the current player.
      */
     Map<Card, Boolean> getNotes();
+
+    /**
+     * Utility method to get the Stage.
+     * 
+     * @return stage stage to get.
+     */
+    Stage getPrimaryStage();
 
 }

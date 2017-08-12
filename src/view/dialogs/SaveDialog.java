@@ -12,6 +12,7 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 import utilities.enumerations.IconType;
+import view.View;
 import view.ViewImpl;
 
 /**
@@ -37,7 +38,7 @@ public final class SaveDialog extends Dialog {
      * Creation of the pane for the dialog.
      */
     public void createSaveDialog() {
-
+        final View view = new ViewImpl();
         final Stage dialog = new Stage();
         dialog.initStyle(StageStyle.UNDECORATED);
         dialog.centerOnScreen();
@@ -73,7 +74,7 @@ public final class SaveDialog extends Dialog {
             dialog.close();
             Controller.getController().saveClick();
             Controller.getController().backToMenu();
-            Notification.getNotification().drawNotification(ViewImpl.getPrimaryStage(), "Game saved!", IconType.INFO);
+            Notification.getNotification().drawNotification(view.getPrimaryStage(), "Game saved!", IconType.INFO);
         });
 
         btnCancel.setOnAction(e -> {
@@ -82,7 +83,7 @@ public final class SaveDialog extends Dialog {
 
         final Scene scene = new Scene(rootPane);
         scene.getStylesheets().add("/style/style.css");
-        dialog.initOwner(ViewImpl.getPrimaryStage());
+        dialog.initOwner(view.getPrimaryStage());
         dialog.setResizable(false);
         dialog.setScene(scene);
         dialog.initModality(Modality.APPLICATION_MODAL);

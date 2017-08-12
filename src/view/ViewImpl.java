@@ -31,22 +31,12 @@ public class ViewImpl extends Application implements View {
 
     private Map<String, ImageView> playersImage;
 
-    /**
-     * Utility method to set the Stage.
-     * 
-     * @param stage
-     *            stage to set.
-     */
     private static void setPrimaryStage(final Stage stage) {
         ViewImpl.primaryStage = stage;
     }
 
-    /**
-     * Utility method to get the Stage.
-     * 
-     * @return stage stage to get.
-     */
-    public static Stage getPrimaryStage() {
+    @Override
+    public Stage getPrimaryStage() {
         return ViewImpl.primaryStage;
     }
 
@@ -96,7 +86,7 @@ public class ViewImpl extends Application implements View {
     }
 
     @Override
-    public void switchScene(final List<PlayerInfo> l) {
+    public void switchBoardScene(final List<PlayerInfo> l) {
         Parent scene = null;
         playersImage = new HashMap<>();
         scene = BoardScene.createPane(l, playersImage);
@@ -121,15 +111,11 @@ public class ViewImpl extends Application implements View {
     }
 
     @Override
-    public void removePawnPlayer(final String p) {
-        if (playersImage.containsKey(p)) {
-            BoardScene.removePlayerPos(playersImage.get(p));
-            playersImage.remove(p);
+    public void removePawnPlayer(final PlayerInfo p) {
+        if (playersImage.containsKey(p.getName().toString())) {
+            BoardScene.removePlayerPos(playersImage.get(p.getName().toString()));
+            playersImage.remove(p.getName().toString());
         }
-    }
-
-    @Override
-    public void showSavedGame(final List<String> savedgame) {
     }
 
     @Override
@@ -147,7 +133,7 @@ public class ViewImpl extends Application implements View {
     }
 
     @Override
-    public void updateHistoryCurrentPlayer(final String a) {
-        BoardScene.updatePlayerHistory(a);
+    public void updateHistoryCurrentPlayer(final String s) {
+        BoardScene.updatePlayerHistory(s);
     }
 }

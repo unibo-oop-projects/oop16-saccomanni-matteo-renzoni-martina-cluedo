@@ -46,7 +46,7 @@ public class Clues extends ScrollPane {
     }
 
     /**
-     * Set notes when a player in the turn before wrote something.
+     * Set notes.
      * 
      * @param n
      *            notes saved before.
@@ -62,7 +62,7 @@ public class Clues extends ScrollPane {
     }
 
     /**
-     * Get notes from the view.
+     * Get notes.
      * 
      * @return the new map with data.
      */

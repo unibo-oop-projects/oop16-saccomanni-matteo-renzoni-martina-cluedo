@@ -68,7 +68,7 @@ public final class BoardScene {
     }
 
     /**
-     * Method which create the game scene.
+     * Method which create the board scene.
      * 
      * @param l
      *            list of player selected to play.
@@ -207,7 +207,7 @@ public final class BoardScene {
     }
 
     /**
-     * To update the right avatar and match with the right player.
+     * To update the character card showed on screen of current player.
      * 
      * @param path
      *            the path of the image.
@@ -217,7 +217,7 @@ public final class BoardScene {
     }
 
     /**
-     * Sets the name of the current player.
+     * Update the name of the current player.
      * 
      * @param character
      *            the character of current player
@@ -227,8 +227,7 @@ public final class BoardScene {
     }
 
     /**
-     * Method called to update the notes in every turn for the player who is
-     * playing.
+     * Update the notes of the current player.
      * 
      * @param pNotes
      *            Notes of the actual player.
@@ -247,7 +246,7 @@ public final class BoardScene {
     }
 
     /**
-     * To update player position on the board on screen.
+     * Update position of current player.
      * 
      * @param pawnImage
      *            the right pawn associate to the character.
@@ -265,7 +264,7 @@ public final class BoardScene {
     }
 
     /**
-     * Set invisible the pawn of the player after give up or lose of the player.
+     * Set invisible the pawn of players which give up or lose.
      * 
      * @param pawnImage
      *            the image associate at the player removed.
@@ -276,7 +275,7 @@ public final class BoardScene {
     }
 
     /**
-     * Method to update player history during is turn.
+     * Update player history during his turn.
      * 
      * @param s
      *            string to add.
@@ -286,7 +285,7 @@ public final class BoardScene {
     }
 
     /**
-     * Method to refresh the player history when his turn starts.
+     * Set player's history when his turn starts.
      * 
      * @param list
      *            list of events to show.
@@ -297,7 +296,7 @@ public final class BoardScene {
     }
 
     /**
-     * Method to set the text area updated.
+     * Set player's text area updated when a turn starts.
      * 
      * @param notes2
      *            string to set in the text area.
@@ -307,7 +306,7 @@ public final class BoardScene {
     }
 
     /**
-     * method to get the text in the area at the end of the turn.
+     * Get the text in the area at the end of the turn.
      * 
      * @return text in string format.
      */
