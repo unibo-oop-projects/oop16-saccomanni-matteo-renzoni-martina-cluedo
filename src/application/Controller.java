@@ -54,13 +54,9 @@ public final class Controller implements ViewObserver {
     private Model model;
     private final View view;
     private int dado;
-    private final SoundMusic playsound;
+    private final AudioPlayer backgroundMusic;
 
-    /**
-     * Constructor.
-     */
     private Controller() {
-        this.playsound = new SoundMusic();
         this.model = null;
         this.view = new ViewImpl();
         final File dir = new File(SAVING_DIR_PATH);
@@ -70,8 +66,8 @@ public final class Controller implements ViewObserver {
                 view.drawNotification("Cannot create the folder for saves", IconType.ERROR);
             }
         }
-        final BackgroundMusic playmusic = new BackgroundMusic();
-        playmusic.play("/sounds/song.wav");
+        this.backgroundMusic = new AudioPlayer("/sounds/song.wav");
+        this.backgroundMusic.play(true);
         dado = 0;
     }
 
@@ -92,22 +88,6 @@ public final class Controller implements ViewObserver {
      */
     public void init(final String... args) {
         view.init(args);
-    }
-
-    /**
-     * Method which returns the list of saved games.
-     * 
-     * @return list of saved games.
-     */
-    private List<String> savedGameList() {
-        final File dir = new File(SAVING_DIR_PATH);
-        final String[] list = dir.list();
-        if (list != null && list.length > 0) {
-            Arrays.sort(list);
-            return Arrays.asList(list);
-        } else {
-            return new ArrayList<>();
-        }
     }
 
     @Override
@@ -147,15 +127,15 @@ public final class Controller implements ViewObserver {
     public void setupNewGameClick(final Map<CharacterCard, PlayerType> m) {
         if (m.size() < 3) {
             view.drawNotification("You have to select at least 3 characters", IconType.ERROR);
+        } else if (model != null) {
+            view.drawNotification("Game already inizialized", IconType.ERROR);
         } else {
+            try {
+                model = GameInit.getInstance().initGame(m);
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
             if (model != null) {
-                view.drawNotification("Game already inizialized", IconType.ERROR);
-            } else {
-                try {
-                    model = GameInit.getInstance().initGame(m);
-                } catch (IOException e) {
-                    e.printStackTrace();
-                }
                 final List<CharacterCard> characters = this.model.getPlayers().stream().map(player -> player.getName())
                         .collect(Collectors.toList());
                 view.drawNotification(
@@ -170,7 +150,6 @@ public final class Controller implements ViewObserver {
                                 + Joiner.on(", ").join(this.model.getCommonCards()));
                     }
                 }
-
                 this.view.switchScene(model.getPlayers());
                 view.updateNextPlayerView(this.model.getCurrentPlayer());
                 view.drawNotification("Now it's the turn of " + model.getCurrentPlayer().getName(), IconType.INFO);
@@ -220,21 +199,9 @@ public final class Controller implements ViewObserver {
         view.drawNotification("Now it's the turn of " + model.getCurrentPlayer().getName(), IconType.INFO);
         BoardScene.showLeftToolbar(this.model.getCurrentPlayer().getType().equals(PlayerType.HUMAN));
         playGame();
-
     }
 
-    /**
-     * This method check if the card given for the formal accuse are corrects
-     * and show response in view.
-     * 
-     * @param room
-     *            figure the Room where is the Character in the moment of the
-     *            accuse which is supposed to be the solution.
-     * @param weapon
-     *            figure the Weapon which is supposed to be the solution.
-     * @param character
-     *            figure the Character which is supposed to be the killer.
-     */
+    @Override
     public void accuse(final RoomCard room, final WeaponCard weapon, final CharacterCard character) {
         final boolean win = model.checkSolution(new SolutionImpl(character, weapon, room));
         for (final PlayerInfo p : model.getPlayers()) {
@@ -243,15 +210,13 @@ public final class Controller implements ViewObserver {
             }
         }
         if (win) {
-            playsound.play("/sounds/win.wav");
-            // PlayMusic.getInstance().play("/sounds/win.wav", false);
+            new AudioPlayer("/sounds/win.wav").play(false);
             view.drawNotification(model.getCurrentPlayer().getName() + " has accused and wins the game!"
                     + "\nThe killer was Mario " + character + " with the " + weapon + " in the " + room,
                     IconType.WINNER);
             backToMenu();
         } else {
-            playsound.play("/sounds/lose.wav");
-            // PlayMusic.getInstance().play("/sounds/lose.wav", false);
+            new AudioPlayer("/sounds/lose.wav").play(false);
             final String event = model.getCurrentPlayer().getName() + " has accused " + character
                     + " of murder with the " + weapon + " in the " + room + " wrongly and lost the game";
             view.drawNotification(event, IconType.ERROR);
@@ -262,18 +227,7 @@ public final class Controller implements ViewObserver {
         }
     }
 
-    /**
-     * This method check if the card given for the hypothesis are corrects, show
-     * response in view and update history for all the players..
-     * 
-     * @param s
-     *            figure the Room where is the Character in the moment of the
-     *            hypothesis.
-     * @param a
-     *            figure the Weapon on which you want to investigate.
-     * @param p
-     *            figure the Character on which you want to investigate.
-     */
+    @Override
     public void guess(final RoomCard s, final WeaponCard a, final CharacterCard p) {
         String str = "";
         final Solution guess = new SolutionImpl(p, a, s);
@@ -293,39 +247,6 @@ public final class Controller implements ViewObserver {
             }
         }
         addHistoryGuess(guess, sol);
-    }
-
-    private void playGame() {
-        final PlayerInfo pAttual = model.getCurrentPlayer();
-        if (!model.isOver()) {
-            dado = model.rollDices();
-            if (pAttual.getType() == PlayerType.AI) {
-                final RoomCard r = model.getAIManager().chooseDestination(dado);
-                model.movePlayer(r, dado);
-                view.updatePlayerPosition(pAttual);
-                String aiTurnEvents = pAttual.getName() + " finished the turn.\n";
-                if (model.getCurrentPlayer().canSuspect()) {
-                    final Solution suspect = model.getAIManager().generateSuspect();
-                    guess(suspect.getRoom(), suspect.getWeapon(), suspect.getCharacter());
-                    aiTurnEvents += pAttual.getHistory().get(pAttual.getHistory().size() - 1).replaceAll("the.*card",
-                            "a card") + ".\n";
-                    view.drawNotification(aiTurnEvents, IconType.INFO);
-                    if (model.getAIManager().wantToAccuse()) {
-                        final Solution sol = model.getAIManager().giveSolution();
-                        accuse(sol.getRoom(), sol.getWeapon(), sol.getCharacter());
-                    } else {
-                        endTurnClick();
-                    }
-                } else {
-                    endTurnClick();
-                }
-            } else {
-                view.showRooms(dado);
-            }
-        } else {
-            view.drawNotification("Game over", IconType.GAMEOVER);
-            this.quitClick();
-        }
     }
 
     @Override
@@ -378,8 +299,7 @@ public final class Controller implements ViewObserver {
         if (model.getPlayers().size() == 1) {
             model.nextTurn();
             view.updateNextPlayerView(model.getCurrentPlayer());
-            playsound.play("/sounds/win.wav");
-            // PlayMusic.getInstance().play("/sounds/win.wav", false);
+            new AudioPlayer("/sounds/win.wav").play(false);
             view.drawNotification(model.getCurrentPlayer().getName() + " wins the game!\n"
                     + "All other players have lost or left the game", IconType.WINNER);
             backToMenu();
@@ -406,6 +326,55 @@ public final class Controller implements ViewObserver {
     @Override
     public void newGameClick() {
         view.switchScene("SETUPGAME");
+    }
+
+    @Override
+    public AudioPlayer getBackgroundMusic() {
+        return this.backgroundMusic;
+    }
+
+    private void playGame() {
+        final PlayerInfo pAttual = model.getCurrentPlayer();
+        if (!model.isOver()) {
+            dado = model.rollDices();
+            if (pAttual.getType() == PlayerType.AI) {
+                final RoomCard r = model.getAIManager().chooseDestination(dado);
+                model.movePlayer(r, dado);
+                view.updatePlayerPosition(pAttual);
+                String aiTurnEvents = pAttual.getName() + " finished the turn.\n";
+                if (model.getCurrentPlayer().canSuspect()) {
+                    final Solution suspect = model.getAIManager().generateSuspect();
+                    guess(suspect.getRoom(), suspect.getWeapon(), suspect.getCharacter());
+                    aiTurnEvents += pAttual.getHistory().get(pAttual.getHistory().size() - 1).replaceAll("the.*card",
+                            "a card") + ".\n";
+                    view.drawNotification(aiTurnEvents, IconType.INFO);
+                    if (model.getAIManager().wantToAccuse()) {
+                        final Solution sol = model.getAIManager().giveSolution();
+                        accuse(sol.getRoom(), sol.getWeapon(), sol.getCharacter());
+                    } else {
+                        endTurnClick();
+                    }
+                } else {
+                    endTurnClick();
+                }
+            } else {
+                view.showRooms(dado);
+            }
+        } else {
+            view.drawNotification("Game over", IconType.GAMEOVER);
+            this.quitClick();
+        }
+    }
+
+    private List<String> savedGameList() {
+        final File dir = new File(SAVING_DIR_PATH);
+        final String[] list = dir.list();
+        if (list != null && list.length > 0) {
+            Arrays.sort(list);
+            return Arrays.asList(list);
+        } else {
+            return new ArrayList<>();
+        }
     }
 
     private void addHistoryGuess(final Solution guess, final Optional<Pair<PlayerInfo, Card>> result) {

@@ -1,9 +1,11 @@
 package application;
 
 import java.util.Map;
+
 import utilities.enumerations.CharacterCard;
 import utilities.enumerations.PlayerType;
 import utilities.enumerations.RoomCard;
+import utilities.enumerations.WeaponCard;
 
 /**
  * Controller Interface.
@@ -77,7 +79,8 @@ public interface ViewObserver {
     void accuseClick();
 
     /**
-     * Method which switch the scene to the settings scene before the start of a new game.
+     * Method which switch the scene to the settings scene before the start of a
+     * new game.
      */
     void newGameClick();
 
@@ -86,4 +89,38 @@ public interface ViewObserver {
      */
     void backToMenu();
 
+    /**
+     * Returns the background audio music player.
+     * 
+     * @return the background audio music player
+     */
+    AudioPlayer getBackgroundMusic();
+
+    /**
+     * This method check if the card given for the formal accuse are corrects
+     * and show response in view.
+     * 
+     * @param room
+     *            figure the Room where is the Character in the moment of the
+     *            accuse which is supposed to be the solution.
+     * @param weapon
+     *            figure the Weapon which is supposed to be the solution.
+     * @param character
+     *            figure the Character which is supposed to be the killer.
+     */
+    void accuse(RoomCard room, WeaponCard weapon, CharacterCard character);
+
+    /**
+     * This method check if the card given for the hypothesis are corrects, show
+     * response in view and update history for all the players..
+     * 
+     * @param s
+     *            figure the Room where is the Character in the moment of the
+     *            hypothesis.
+     * @param a
+     *            figure the Weapon on which you want to investigate.
+     * @param p
+     *            figure the Character on which you want to investigate.
+     */
+    void guess(RoomCard s, WeaponCard a, CharacterCard p);
 }

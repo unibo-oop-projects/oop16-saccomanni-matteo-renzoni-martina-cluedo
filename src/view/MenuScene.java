@@ -5,7 +5,6 @@ import java.awt.Toolkit;
 import java.io.File;
 import java.io.IOException;
 import application.Controller;
-import application.PlayMusic;
 import application.ViewObserver;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -14,7 +13,6 @@ import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
-import utilities.enumerations.IconType;
 import view.dialogs.CloseDialog;
 
 /**
@@ -48,9 +46,8 @@ public final class MenuScene {
         muteIm.setPreserveRatio(true);
         btnMute.setGraphic(muteIm);
         btnMute.setOnAction(e -> {
-
-            PlayMusic.changeMute();
-            if (PlayMusic.isMute()) {
+            observer.getBackgroundMusic().changeMute();
+            if (observer.getBackgroundMusic().isMute()) {
                 muteIm.setImage(new Image("images/soundOff.png"));
                 btnMute.setText("PLAY MUSIC");
             } else {
@@ -84,14 +81,12 @@ public final class MenuScene {
 
         btnInstructions.setOnAction(e -> {
             try {
-                File f = new File("./res/CLUEDO.pdf");
+                final File f = new File("./res/CLUEDO.pdf");
                 Desktop.getDesktop().open(f);
             } catch (IOException ex) {
-                //View.drawNotification("File not found", IconType.ERROR);
+                ex.printStackTrace();
             }
-
         });
-
         return rootPane;
     }
 }
