@@ -81,7 +81,7 @@ public final class MenuScene {
 
         btnInstructions.setOnAction(e -> {
             try {
-                final File f = new File("./res/CLUEDO.pdf");
+                final File f = new File("./res/clueRules.pdf");
                 Desktop.getDesktop().open(f);
             } catch (IOException ex) {
                 ex.printStackTrace();
