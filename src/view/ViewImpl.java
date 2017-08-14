@@ -15,10 +15,11 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCombination;
 import javafx.stage.Stage;
-import view.board.BoardScene;
 import view.dialogs.MoveDialog;
 import view.dialogs.Notification;
-import view.setupgame.SetUpGameScene;
+import view.scenes.BoardScene;
+import view.scenes.MenuScene;
+import view.scenes.SetUpGameScene;
 
 /**
  * Class which implements the View Interface.

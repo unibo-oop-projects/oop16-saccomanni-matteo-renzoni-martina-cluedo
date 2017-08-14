@@ -36,12 +36,12 @@ import utilities.enumerations.RoomCard;
 import utilities.enumerations.WeaponCard;
 import view.View;
 import view.ViewImpl;
-import view.board.BoardScene;
-import view.board.Clues;
 import view.dialogs.CardsDialog;
 import view.dialogs.GuessAccuseDialog;
 import view.dialogs.SaveDialog;
 import view.dialogs.UploadDialog;
+import view.scenes.BoardScene;
+import view.scenes.Clues;
 
 /**
  * Class Controller. There are all the methods for the union of model and view.

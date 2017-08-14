@@ -18,8 +18,8 @@ import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 import utilities.enumerations.IconType;
 import utilities.enumerations.RoomCard;
-import view.MenuScene;
 import view.ViewImpl;
+import view.scenes.MenuScene;
 
 /**
  * Dialog to choose the room to reach.

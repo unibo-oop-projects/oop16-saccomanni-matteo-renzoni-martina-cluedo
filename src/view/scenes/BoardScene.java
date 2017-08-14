@@ -1,4 +1,4 @@
-package view.board;
+package view.scenes;
 
 import java.awt.Toolkit;
 import java.util.List;

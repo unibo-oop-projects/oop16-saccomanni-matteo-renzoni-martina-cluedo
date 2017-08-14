@@ -23,8 +23,8 @@ import utilities.enumerations.CharacterCard;
 import utilities.enumerations.IconType;
 import utilities.enumerations.RoomCard;
 import utilities.enumerations.WeaponCard;
-import view.MenuScene;
 import view.ViewImpl;
+import view.scenes.MenuScene;
 
 /**
  * Dialog to decide with which card you want to do the guess or the final
