@@ -35,8 +35,13 @@ public class ViewImpl extends Application implements View {
         ViewImpl.primaryStage = stage;
     }
 
-    @Override
-    public Stage getPrimaryStage() {
+
+    /**
+     * Utility method to get the Stage.
+     * 
+     * @return stage stage to get.
+     */
+    public static Stage getPrimaryStage() {
         return ViewImpl.primaryStage;
     }
 
