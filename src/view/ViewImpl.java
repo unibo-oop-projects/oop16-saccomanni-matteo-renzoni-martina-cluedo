@@ -15,10 +15,11 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCombination;
 import javafx.stage.Stage;
-import view.board.BoardScene;
 import view.dialogs.MoveDialog;
 import view.dialogs.Notification;
-import view.setupgame.SetUpGameScene;
+import view.scenes.BoardScene;
+import view.scenes.MenuScene;
+import view.scenes.SetUpGameScene;
 
 /**
  * Class which implements the View Interface.
@@ -35,8 +36,13 @@ public class ViewImpl extends Application implements View {
         ViewImpl.primaryStage = stage;
     }
 
-    @Override
-    public Stage getPrimaryStage() {
+
+    /**
+     * Utility method to get the Stage.
+     * 
+     * @return stage stage to get.
+     */
+    public static Stage getPrimaryStage() {
         return ViewImpl.primaryStage;
     }
 

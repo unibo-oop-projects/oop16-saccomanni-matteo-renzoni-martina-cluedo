@@ -1,4 +1,4 @@
-package view.setupgame;
+package view.scenes;
 
 import java.awt.Toolkit;
 import java.util.HashMap;
@@ -19,7 +19,6 @@ import javafx.scene.layout.GridPane;
 import utilities.Pair;
 import utilities.enumerations.CharacterCard;
 import utilities.enumerations.PlayerType;
-import view.MenuScene;
 
 /**
  * Scene to start a new game where you can choose the Players characteristics.

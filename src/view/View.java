@@ -2,8 +2,6 @@ package view;
 
 import java.util.List;
 import java.util.Map;
-
-import javafx.stage.Stage;
 import model.cards.Card;
 import model.player.PlayerInfo;
 import utilities.enumerations.IconType;
@@ -94,12 +92,4 @@ public interface View {
      * @return the notes of the current player.
      */
     Map<Card, Boolean> getNotes();
-
-    /**
-     * Utility method to get the Stage.
-     * 
-     * @return stage stage to get.
-     */
-    Stage getPrimaryStage();
-
 }

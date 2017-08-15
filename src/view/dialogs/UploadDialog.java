@@ -15,7 +15,6 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 import utilities.enumerations.IconType;
-import view.View;
 import view.ViewImpl;
 
 /**
@@ -49,7 +48,6 @@ public final class UploadDialog extends Dialog {
      */
 
     public void createUploadDialog(final List<String> savedGames) {
-        final View view = new ViewImpl();
         final Stage dialog = new Stage();
         dialog.initStyle(StageStyle.UNDECORATED);
         dialog.centerOnScreen();
@@ -91,7 +89,7 @@ public final class UploadDialog extends Dialog {
 
         final Scene scene = new Scene(rootPane);
         scene.getStylesheets().add("/style/style.css");
-        dialog.initOwner(view.getPrimaryStage());
+        dialog.initOwner(ViewImpl.getPrimaryStage());
         dialog.setResizable(false);
         dialog.setScene(scene);
         dialog.initModality(Modality.APPLICATION_MODAL);

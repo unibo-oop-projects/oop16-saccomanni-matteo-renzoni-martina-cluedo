@@ -1,4 +1,4 @@
-package view.board;
+package view.scenes;
 
 import java.util.HashMap;
 import java.util.Map;

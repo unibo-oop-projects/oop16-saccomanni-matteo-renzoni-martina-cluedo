@@ -1,4 +1,4 @@
-package view;
+package view.scenes;
 
 import java.awt.Desktop;
 import java.awt.Toolkit;

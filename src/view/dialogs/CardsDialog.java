@@ -17,7 +17,6 @@ import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 import model.cards.Card;
 import utilities.enumerations.IconType;
-import view.View;
 import view.ViewImpl;
 
 /**
@@ -43,7 +42,6 @@ public final class CardsDialog extends Dialog {
      *            set of cards associated to a player.
      */
     public void createCardsDialog(final Set<Card> set) {
-        final View view = new ViewImpl();
         final Stage dialog = new Stage();
         dialog.initStyle(StageStyle.UNDECORATED);
         dialog.centerOnScreen();
@@ -88,7 +86,7 @@ public final class CardsDialog extends Dialog {
 
         final Scene scene = new Scene(rootPane);
         scene.getStylesheets().add("/style/style.css");
-        dialog.initOwner(view.getPrimaryStage());
+        dialog.initOwner(ViewImpl.getPrimaryStage());
         dialog.setResizable(false);
         dialog.setScene(scene);
         dialog.initModality(Modality.APPLICATION_MODAL);
