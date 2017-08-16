@@ -7,11 +7,8 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
-import javafx.stage.Modality;
 import javafx.stage.Stage;
-import javafx.stage.StageStyle;
 import utilities.enumerations.IconType;
-import view.ViewImpl;
 
 /**
  * Dialog to close the game.
@@ -37,9 +34,7 @@ public final class CloseDialog extends Dialog {
      * Creation of the pane for the dialog.
      */
     public void createCloseDialog() {
-        final Stage dialog = new Stage();
-        dialog.initStyle(StageStyle.UNDECORATED);
-        dialog.centerOnScreen();
+        final Stage dialog = setStage();
 
         final BorderPane rootPane = new BorderPane();
         rootPane.setPadding(new Insets(getPadding()));
@@ -71,10 +66,7 @@ public final class CloseDialog extends Dialog {
 
         final Scene scene = new Scene(rootPane);
         scene.getStylesheets().add("/style/style.css");
-        dialog.initOwner(ViewImpl.getPrimaryStage());
-        dialog.setResizable(false);
         dialog.setScene(scene);
-        dialog.initModality(Modality.APPLICATION_MODAL);
         dialog.show();
     }
 }

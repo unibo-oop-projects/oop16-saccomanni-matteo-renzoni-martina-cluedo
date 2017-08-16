@@ -8,9 +8,7 @@ import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
-import javafx.stage.Modality;
 import javafx.stage.Stage;
-import javafx.stage.StageStyle;
 import utilities.enumerations.IconType;
 
 /**
@@ -40,10 +38,7 @@ public final class Notification extends Dialog {
      *            notification icon.
      */
     public void drawNotification(final Stage stage, final String content, final IconType icon) {
-
-        final Stage dialog = new Stage();
-        dialog.initStyle(StageStyle.UNDECORATED);
-        dialog.centerOnScreen();
+        final Stage dialog = setStage();
 
         final VBox rootPane = new VBox();
         rootPane.setMinWidth(getMinStageW());
@@ -76,10 +71,8 @@ public final class Notification extends Dialog {
 
         final Scene scene = new Scene(rootPane);
         scene.getStylesheets().add("/style/style.css");
-        dialog.initOwner(stage);
-        dialog.setResizable(false);
         dialog.setScene(scene);
-        dialog.initModality(Modality.APPLICATION_MODAL);
         dialog.showAndWait();
     }
+
 }

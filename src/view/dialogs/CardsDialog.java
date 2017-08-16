@@ -12,12 +12,9 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.GridPane;
-import javafx.stage.Modality;
 import javafx.stage.Stage;
-import javafx.stage.StageStyle;
 import model.cards.Card;
 import utilities.enumerations.IconType;
-import view.ViewImpl;
 
 /**
  * Dialog which show your cards.
@@ -42,10 +39,7 @@ public final class CardsDialog extends Dialog {
      *            set of cards associated to a player.
      */
     public void createCardsDialog(final Set<Card> set) {
-        final Stage dialog = new Stage();
-        dialog.initStyle(StageStyle.UNDECORATED);
-        dialog.centerOnScreen();
-
+        final Stage dialog = setStage();
         final GridPane rootPane = new GridPane();
         rootPane.setAlignment(Pos.CENTER);
         rootPane.setPadding(new Insets(getPadding()));
@@ -86,10 +80,7 @@ public final class CardsDialog extends Dialog {
 
         final Scene scene = new Scene(rootPane);
         scene.getStylesheets().add("/style/style.css");
-        dialog.initOwner(ViewImpl.getPrimaryStage());
-        dialog.setResizable(false);
         dialog.setScene(scene);
-        dialog.initModality(Modality.APPLICATION_MODAL);
         dialog.show();
     }
 }

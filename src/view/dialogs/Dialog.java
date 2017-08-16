@@ -2,6 +2,11 @@ package view.dialogs;
 
 import java.awt.Toolkit;
 
+import javafx.stage.Modality;
+import javafx.stage.Stage;
+import javafx.stage.StageStyle;
+import view.ViewImpl;
+
 /**
  * Interface of Dialog windows.
  *
@@ -54,7 +59,7 @@ public class Dialog {
      * 
      * @return SCREEN_H.
      */
-    public double getScreenH() {
+    protected double getScreenH() {
         return SCREEN_H;
     }
 
@@ -63,7 +68,7 @@ public class Dialog {
      * 
      * @return SCREEN_W.
      */
-    public double getScreenW() {
+    protected double getScreenW() {
         return SCREEN_W;
     }
 
@@ -72,7 +77,7 @@ public class Dialog {
      * 
      * @return COL_W.
      */
-    public int getColW() {
+    protected int getColW() {
         return COL_W;
     }
 
@@ -81,7 +86,7 @@ public class Dialog {
      * 
      * @return PADDING.
      */
-    public int getPadding() {
+    protected int getPadding() {
         return PADDING;
     }
 
@@ -90,7 +95,7 @@ public class Dialog {
      * 
      * @return COMBO_W.
      */
-    public int getComboW() {
+    protected int getComboW() {
         return COMBO_W;
     }
 
@@ -99,7 +104,7 @@ public class Dialog {
      * 
      * @return IMG_H.
      */
-    public double getImgH() {
+    protected double getImgH() {
         return IMG_H;
     }
 
@@ -108,7 +113,7 @@ public class Dialog {
      * 
      * @return STAGE_H.
      */
-    public double getStageH() {
+    protected double getStageH() {
         return STAGE_H;
     }
 
@@ -117,7 +122,7 @@ public class Dialog {
      * 
      * @return MIN_STAGE_W.
      */
-    public double getMinStageW() {
+    protected double getMinStageW() {
         return MIN_STAGE_W;
     }
 
@@ -126,7 +131,7 @@ public class Dialog {
      * 
      * @return MAX_STAGE_W.
      */
-    public double getMaxStageW() {
+    protected double getMaxStageW() {
         return MAX_STAGE_W;
     }
 
@@ -135,7 +140,23 @@ public class Dialog {
      * 
      * @return LABEL_HEIGHT.
      */
-    public int getLabelHeight() {
+    protected int getLabelHeight() {
         return LABEL_HEIGHT;
     }
+
+
+    /**
+     * Method to set the stage in the dialogs to remove redundant code.
+     * @return the stage with settings.
+     */
+    protected Stage setStage() {
+        final Stage stage = new Stage();
+        stage.initStyle(StageStyle.UNDECORATED);
+        stage.centerOnScreen();
+        stage.initOwner(ViewImpl.getPrimaryStage());
+        stage.setResizable(false);
+        stage.initModality(Modality.APPLICATION_MODAL);
+        return stage;
+    }
+
 }

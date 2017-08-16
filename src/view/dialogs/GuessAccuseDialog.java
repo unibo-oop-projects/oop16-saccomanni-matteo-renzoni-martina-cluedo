@@ -15,15 +15,12 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
-import javafx.stage.Modality;
 import javafx.stage.Stage;
-import javafx.stage.StageStyle;
 import model.player.PlayerInfo;
 import utilities.enumerations.CharacterCard;
 import utilities.enumerations.IconType;
 import utilities.enumerations.RoomCard;
 import utilities.enumerations.WeaponCard;
-import view.ViewImpl;
 import view.scenes.MenuScene;
 
 /**
@@ -56,9 +53,7 @@ public final class GuessAccuseDialog extends Dialog {
      *            current player
      */
     public void createGuessAccuseDialog(final boolean b, final PlayerInfo p) {
-        final Stage dialog = new Stage();
-        dialog.initStyle(StageStyle.UNDECORATED);
-        dialog.centerOnScreen();
+        final Stage dialog = setStage();
 
         final BorderPane rootPane = new BorderPane();
         rootPane.setPadding(new Insets(getPadding()));
@@ -181,10 +176,7 @@ public final class GuessAccuseDialog extends Dialog {
 
         final Scene scene = new Scene(rootPane);
         scene.getStylesheets().add("/style/style.css");
-        dialog.initOwner(ViewImpl.getPrimaryStage());
-        dialog.setResizable(false);
         dialog.setScene(scene);
-        dialog.initModality(Modality.APPLICATION_MODAL);
         dialog.show();
     }
 }
