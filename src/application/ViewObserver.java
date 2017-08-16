@@ -24,12 +24,12 @@ public interface ViewObserver {
     /**
      * Quit game and return to the menu scene.
      */
-    void quitClick();
+    void quit();
 
     /**
      * End the turn of a player and set the next one.
      */
-    void endTurnClick();
+    void endTurn();
 
     /**
      * Method which initialize the game with the settings from view.
@@ -37,7 +37,7 @@ public interface ViewObserver {
      * @param m
      *            list of players selected from the view.
      */
-    void setupNewGameClick(Map<CharacterCard, PlayerType> m);
+    void setupNewGame(Map<CharacterCard, PlayerType> m);
 
     /**
      * If a player choose to give up the game, the others can continue playing.
@@ -47,7 +47,7 @@ public interface ViewObserver {
     /**
      * Save a game if it's not finished.
      */
-    void saveClick();
+    void save();
 
     /**
      * Load a game choose from view.
@@ -55,17 +55,17 @@ public interface ViewObserver {
      * @param name
      *            the selected game.
      */
-    void resumeSelectedClick(String name);
+    void resumeSelectedGame(String name);
 
     /**
      * Method which create a dialog to show the cards of the current player.
      */
-    void showCardsClick();
+    void showCards();
 
     /**
      * Method which open a dialog to choose which game you want to resume.
      */
-    void uploadClick();
+    void upload();
 
     /**
      * Method to control if you can do an hypothesis and open the dialog to do it if possible.
@@ -80,7 +80,7 @@ public interface ViewObserver {
     /**
      * Method which switch the scene to starting settings for a new game.
      */
-    void newGameClick();
+    void newGame();
 
     /**
      * Method to go back to the menu scene.

@@ -74,7 +74,7 @@ public final class UploadDialog extends Dialog {
 
         btnOk.setOnAction(e -> {
             dialog.close();
-            Controller.getController().resumeSelectedClick(comboBox.getValue());
+            Controller.getController().resumeSelectedGame(comboBox.getValue());
         });
 
         btnCancel.setOnAction(e -> {

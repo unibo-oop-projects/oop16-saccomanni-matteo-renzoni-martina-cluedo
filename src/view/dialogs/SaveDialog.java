@@ -66,7 +66,7 @@ public final class SaveDialog extends Dialog {
 
         btnSave.setOnAction(e -> {
             dialog.close();
-            Controller.getController().saveClick();
+            Controller.getController().save();
             Controller.getController().backToMenu();
             Notification.getNotification().drawNotification(ViewImpl.getPrimaryStage(), "Game saved!", IconType.INFO);
         });

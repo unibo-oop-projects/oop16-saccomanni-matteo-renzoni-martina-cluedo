@@ -190,17 +190,17 @@ public final class BoardScene {
             observer.accuseClick();
         });
         btnEndTurn.setOnAction(e -> {
-            observer.endTurnClick();
+            observer.endTurn();
         });
         btnGiveUp.setOnAction(e -> {
             observer.giveUp();
         });
         btnQuit.setOnAction(e -> {
-            observer.quitClick();
+            observer.quit();
         });
 
         btnShowCards.setOnAction(e -> {
-            observer.showCardsClick();
+            observer.showCards();
         });
 
         return rootPane;

@@ -72,11 +72,11 @@ public final class MenuScene {
         });
 
         btnNewGame.setOnAction(e -> {
-            observer.newGameClick();
+            observer.newGame();
         });
 
         btnLoadGame.setOnAction(e -> {
-            observer.uploadClick();
+            observer.upload();
         });
 
         btnInstructions.setOnAction(e -> {

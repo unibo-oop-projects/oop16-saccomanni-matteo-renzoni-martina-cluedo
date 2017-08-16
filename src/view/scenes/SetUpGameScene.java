@@ -123,7 +123,7 @@ public final class SetUpGameScene {
                     l.put(chiave, scelteUtente.getY().getValue().equals("HUMAN") ? PlayerType.HUMAN : PlayerType.AI);
                 }
             }
-            observer.setupNewGameClick(l);
+            observer.setupNewGame(l);
         });
 
         btnBack.setOnAction(e -> {

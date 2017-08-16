@@ -91,7 +91,7 @@ public final class Controller implements ViewObserver {
     }
 
     @Override
-    public void uploadClick() {
+    public void upload() {
         if (!savedGameList().isEmpty()) {
             UploadDialog.getDialog().createUploadDialog(savedGameList());
         } else {
@@ -124,7 +124,7 @@ public final class Controller implements ViewObserver {
     }
 
     @Override
-    public void setupNewGameClick(final Map<CharacterCard, PlayerType> m) {
+    public void setupNewGame(final Map<CharacterCard, PlayerType> m) {
         if (m.size() < 3) {
             view.drawNotification("You have to select at least 3 characters", IconType.ERROR);
         } else if (model != null) {
@@ -160,12 +160,12 @@ public final class Controller implements ViewObserver {
     }
 
     @Override
-    public void quitClick() {
+    public void quit() {
         SaveDialog.getDialog().createSaveDialog();
     }
 
     @Override
-    public void saveClick() {
+    public void save() {
         if (this.model.getCurrentPlayer().getType().equals(PlayerType.HUMAN)) {
             this.model.getCurrentPlayer().setClues(Clues.getNotes());
             this.model.getCurrentPlayer().setNotes(BoardScene.getTextArea());
@@ -188,7 +188,7 @@ public final class Controller implements ViewObserver {
     }
 
     @Override
-    public void endTurnClick() {
+    public void endTurn() {
         BoardScene.showLeftToolbar(false);
         if (this.model.getCurrentPlayer().getType().equals(PlayerType.HUMAN)) {
             this.model.getCurrentPlayer().setClues(Clues.getNotes());
@@ -256,7 +256,7 @@ public final class Controller implements ViewObserver {
     }
 
     @Override
-    public void resumeSelectedClick(final String gamename) {
+    public void resumeSelectedGame(final String gamename) {
         if (!gamename.equals("")) {
             try {
                 final InputStream file2 = new FileInputStream(SAVING_DIR_PATH + gamename);
@@ -304,12 +304,12 @@ public final class Controller implements ViewObserver {
                     + "All other players have lost or left the game", IconType.WINNER);
             backToMenu();
         } else {
-            endTurnClick();
+            endTurn();
         }
     }
 
     @Override
-    public void showCardsClick() {
+    public void showCards() {
         CardsDialog.getDialog()
                 .createCardsDialog(Sets.union(model.getCurrentPlayer().getCards(), model.getCommonCards()));
     }
@@ -324,7 +324,7 @@ public final class Controller implements ViewObserver {
     }
 
     @Override
-    public void newGameClick() {
+    public void newGame() {
         view.switchScene("SETUPGAME");
     }
 
@@ -352,17 +352,17 @@ public final class Controller implements ViewObserver {
                         final Solution sol = model.getAIManager().giveSolution();
                         accuse(sol.getRoom(), sol.getWeapon(), sol.getCharacter());
                     } else {
-                        endTurnClick();
+                        endTurn();
                     }
                 } else {
-                    endTurnClick();
+                    endTurn();
                 }
             } else {
                 view.showRooms(dado);
             }
         } else {
             view.drawNotification("Game over", IconType.GAMEOVER);
-            this.quitClick();
+            this.quit();
         }
     }
 
