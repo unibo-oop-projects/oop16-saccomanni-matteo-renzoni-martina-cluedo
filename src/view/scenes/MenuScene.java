@@ -32,8 +32,9 @@ public final class MenuScene {
 
     /**
      * To set AudioPlayer Object.
+     * 
      * @param backgroundMusic
-     *          AudioPlayer object initialized in controller.
+     *            AudioPlayer object initialized in controller.
      */
     public static void setMusic(final AudioPlayer backgroundMusic) {
         music = backgroundMusic;

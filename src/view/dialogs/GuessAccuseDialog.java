@@ -27,13 +27,10 @@ import view.scenes.MenuScene;
  * Dialog to decide with which card you want to do the guess or the final
  * accuse.
  */
-
 public final class GuessAccuseDialog extends Dialog {
 
     private static final GuessAccuseDialog SINGLETON = new GuessAccuseDialog();
-
     private static final int COMBO_W = 170;
-
 
     /**
      * Instance of GuessAccuseDialog.

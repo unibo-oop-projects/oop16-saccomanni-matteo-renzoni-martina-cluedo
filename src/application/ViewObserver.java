@@ -9,7 +9,6 @@ import utilities.enumerations.WeaponCard;
 
 /**
  * Controller Interface.
- *
  */
 public interface ViewObserver {
 
@@ -68,12 +67,14 @@ public interface ViewObserver {
     void upload();
 
     /**
-     * Method to control if you can do an hypothesis and open the dialog to do it if possible.
+     * Method to control if you can do an hypothesis and open the dialog to do
+     * it if possible.
      */
     void guessClick();
 
     /**
-     * Method to control if you can do an accuse and open the dialog to do it if possible.
+     * Method to control if you can do an accuse and open the dialog to do it if
+     * possible.
      */
     void accuseClick();
 

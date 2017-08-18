@@ -17,24 +17,20 @@ import utilities.enumerations.IconType;
 /**
  * Dialog to upload a game.
  */
-
 public final class UploadDialog extends Dialog {
 
     private static final UploadDialog SINGLETON = new UploadDialog();
 
     private static final int COMBO_W = 270;
 
-
     /**
      * Instance of UploadDialog.
      * 
      * @return the instance
      */
-
     public static UploadDialog getDialog() {
         return SINGLETON;
     }
-
 
     /**
      * Creation of the pane for the dialog.
@@ -42,7 +38,6 @@ public final class UploadDialog extends Dialog {
      * @param savedGames
      *            list of saved game.
      */
-
     public void createUploadDialog(final List<String> savedGames) {
         final Stage dialog = setStage();
 

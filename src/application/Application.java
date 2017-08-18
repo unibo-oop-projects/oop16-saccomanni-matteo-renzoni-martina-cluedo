@@ -29,5 +29,4 @@ public final class Application {
         final Application application = new Application();
         application.startApplication(args);
     }
-
 }

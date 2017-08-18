@@ -14,7 +14,6 @@ import utilities.enumerations.IconType;
 /**
  * Class to display informations during the game.
  */
-
 public final class Notification extends Dialog {
 
     private static final Notification SINGLETON = new Notification();
@@ -27,6 +26,7 @@ public final class Notification extends Dialog {
     public static Notification getNotification() {
         return SINGLETON;
     }
+
     /**
      * Draw notification of an information.
      * 
@@ -74,5 +74,4 @@ public final class Notification extends Dialog {
         dialog.setScene(scene);
         dialog.showAndWait();
     }
-
 }

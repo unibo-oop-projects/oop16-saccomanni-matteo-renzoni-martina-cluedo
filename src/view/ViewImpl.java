@@ -6,7 +6,6 @@ import java.util.List;
 import java.util.Map;
 
 import javafx.application.Application;
-import model.cards.Card;
 import model.player.PlayerInfo;
 import utilities.enumerations.IconType;
 import javafx.scene.Parent;
@@ -35,7 +34,6 @@ public class ViewImpl extends Application implements View {
     private static void setPrimaryStage(final Stage stage) {
         ViewImpl.primaryStage = stage;
     }
-
 
     /**
      * Utility method to get the Stage.
@@ -97,11 +95,6 @@ public class ViewImpl extends Application implements View {
         playersImage = new HashMap<>();
         scene = BoardScene.createPane(l, playersImage);
         getPrimaryStage().getScene().setRoot(scene);
-    }
-
-    @Override
-    public Map<Card, Boolean> getNotes() {
-        return BoardScene.getNotes();
     }
 
     @Override

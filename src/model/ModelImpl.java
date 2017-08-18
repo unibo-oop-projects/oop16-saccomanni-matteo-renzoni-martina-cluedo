@@ -56,7 +56,7 @@ public class ModelImpl implements Model {
      * @param commonCards
      *            cards known to all players
      */
-    public ModelImpl(final Board gameBoard, final Solution solution, final List<Player> players, final int curPlayer,
+    ModelImpl(final Board gameBoard, final Solution solution, final List<Player> players, final int curPlayer,
             final Set<Card> commonCards) {
         this.gameBoard = gameBoard;
         this.players = players;

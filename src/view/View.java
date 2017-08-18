@@ -1,8 +1,6 @@
 package view;
 
 import java.util.List;
-import java.util.Map;
-import model.cards.Card;
 import model.player.PlayerInfo;
 import utilities.enumerations.IconType;
 
@@ -85,11 +83,4 @@ public interface View {
      *            current player to remove his pawn.
      */
     void removePawnPlayer(PlayerInfo playerInfo);
-
-    /**
-     * Get notes from view, to update Player informations.
-     * 
-     * @return the notes of the current player.
-     */
-    Map<Card, Boolean> getNotes();
 }

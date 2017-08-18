@@ -13,22 +13,18 @@ import utilities.enumerations.IconType;
 /**
  * Dialog to close the game.
  */
-
 public final class CloseDialog extends Dialog {
 
     private static final CloseDialog SINGLETON = new CloseDialog();
-
 
     /**
      * Instance of CloseDialog.
      * 
      * @return the instance
      */
-
     public static CloseDialog getDialog() {
         return SINGLETON;
     }
-
 
     /**
      * Creation of the pane for the dialog.

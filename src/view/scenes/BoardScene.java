@@ -237,15 +237,6 @@ public final class BoardScene {
     }
 
     /**
-     * Method which take the notes from the view.
-     * 
-     * @return the notes updated from the view by the player.
-     */
-    public static Map<Card, Boolean> getNotes() {
-        return Clues.getNotes();
-    }
-
-    /**
      * Update position of current player.
      * 
      * @param pawnImage

@@ -15,11 +15,9 @@ import view.ViewImpl;
 /**
  * Dialog to save the game.
  */
-
 public final class SaveDialog extends Dialog {
 
     private static final SaveDialog SINGLETON = new SaveDialog();
-
 
     /**
      * Instance of SaveDialog.
@@ -29,7 +27,6 @@ public final class SaveDialog extends Dialog {
     public static SaveDialog getDialog() {
         return SINGLETON;
     }
-
 
     /**
      * Creation of the pane for the dialog.

@@ -8,49 +8,17 @@ import view.ViewImpl;
 
 /**
  * Interface of Dialog windows.
- *
  */
 public class Dialog {
-
-    /**
-     * Screen Percentage dedicated for each columns.
-     */
     private static final int COL_W = 33;
-    /**
-     * Padding between elements.
-     */
     private static final int PADDING = 20;
-    /**
-     * Combo Box width dimension.
-     */
     private static final int COMBO_W = 150;
-    /**
-     * Screen height dimension.
-     */
     private static final double SCREEN_H = Toolkit.getDefaultToolkit().getScreenSize().getHeight();
-    /**
-     * Screen width dimension.
-     */
     private static final double SCREEN_W = Toolkit.getDefaultToolkit().getScreenSize().getWidth();
-    /**
-     * Heigth for images.
-     */
     private static final double IMG_H = SCREEN_H * 0.25;
-    /**
-     * Stage height dimension.
-     */
     private static final double STAGE_H = SCREEN_H * 0.4;
-    /**
-     * Minimum width dimension for the stage.
-     */
     private static final double MIN_STAGE_W = SCREEN_W * 0.25;
-    /**
-     * Maximum width dimension for the stage.
-     */
     private static final double MAX_STAGE_W = SCREEN_W * 0.5;
-    /**
-     * Label height dimension.
-     */
     private static final int LABEL_HEIGHT = 120;
 
     /**
@@ -143,9 +111,9 @@ public class Dialog {
         return LABEL_HEIGHT;
     }
 
-
     /**
      * Method to set the stage in the dialogs to remove redundant code.
+     * 
      * @return the stage with settings.
      */
     protected Stage setStage() {
@@ -157,5 +125,4 @@ public class Dialog {
         stage.initModality(Modality.APPLICATION_MODAL);
         return stage;
     }
-
 }
