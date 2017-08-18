@@ -4,6 +4,8 @@ import java.awt.Desktop;
 import java.awt.Toolkit;
 import java.io.File;
 import java.io.IOException;
+
+import application.AudioPlayer;
 import application.Controller;
 import application.ViewObserver;
 import javafx.geometry.Insets;
@@ -23,8 +25,18 @@ public final class MenuScene {
     private static final double IMAGE_DIMENSION = SCREEN_H * 0.3;
     private static final double BUTTON_DISTANCE = 30;
     private static final double ICON_DIMENSION = 20;
+    private static AudioPlayer music;
 
     private MenuScene() {
+    }
+
+    /**
+     * To set AudioPlayer Object.
+     * @param backgroundMusic
+     *          AudioPlayer object initialized in controller.
+     */
+    public static void setMusic(final AudioPlayer backgroundMusic) {
+        music = backgroundMusic;
     }
 
     /**
@@ -46,8 +58,8 @@ public final class MenuScene {
         muteIm.setPreserveRatio(true);
         btnMute.setGraphic(muteIm);
         btnMute.setOnAction(e -> {
-            observer.getBackgroundMusic().changeMute();
-            if (observer.getBackgroundMusic().isMute()) {
+            music.changeMute();
+            if (music.isMute()) {
                 muteIm.setImage(new Image("images/soundOff.png"));
                 btnMute.setText("PLAY MUSIC");
             } else {

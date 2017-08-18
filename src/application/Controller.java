@@ -42,6 +42,7 @@ import view.dialogs.SaveDialog;
 import view.dialogs.UploadDialog;
 import view.scenes.BoardScene;
 import view.scenes.Clues;
+import view.scenes.MenuScene;
 
 /**
  * Class Controller. There are all the methods for the union of model and view.
@@ -80,6 +81,10 @@ public final class Controller implements ViewObserver {
         return SINGLETON;
     }
 
+    private void setBackgroundMusic() {
+        MenuScene.setMusic(backgroundMusic);
+    }
+
     /**
      * View initialization to start the user interface.
      * 
@@ -87,6 +92,7 @@ public final class Controller implements ViewObserver {
      *            parameter to pass at the view
      */
     public void init(final String... args) {
+        this.setBackgroundMusic();
         view.init(args);
     }
 
@@ -326,11 +332,6 @@ public final class Controller implements ViewObserver {
     @Override
     public void newGame() {
         view.switchScene("SETUPGAME");
-    }
-
-    @Override
-    public AudioPlayer getBackgroundMusic() {
-        return this.backgroundMusic;
     }
 
     private void playGame() {

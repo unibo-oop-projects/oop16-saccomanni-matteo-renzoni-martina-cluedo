@@ -88,13 +88,6 @@ public interface ViewObserver {
     void backToMenu();
 
     /**
-     * Returns the background audio music player.
-     * 
-     * @return the background audio music player
-     */
-    AudioPlayer getBackgroundMusic();
-
-    /**
      * This method check if the card given for the formal accuse are corrects
      * and show response in view.
      * 
