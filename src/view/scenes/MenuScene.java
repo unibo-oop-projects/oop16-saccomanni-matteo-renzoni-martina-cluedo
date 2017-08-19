@@ -3,7 +3,9 @@ package view.scenes;
 import java.awt.Desktop;
 import java.awt.Toolkit;
 import java.io.File;
-import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 
 import application.AudioPlayer;
 import application.Controller;
@@ -94,9 +96,12 @@ public final class MenuScene {
 
         btnInstructions.setOnAction(e -> {
             try {
-                final File f = new File("./res/clueRules.pdf");
-                Desktop.getDesktop().open(f);
-            } catch (IOException ex) {
+                final File tmp = File.createTempFile("clue", ".pdf");
+                tmp.deleteOnExit();
+                Files.copy(MenuScene.class.getResourceAsStream("/clueRules.pdf"), Paths.get(tmp.toURI()),
+                        StandardCopyOption.REPLACE_EXISTING);
+                Desktop.getDesktop().open(tmp);
+            } catch (Exception ex) {
                 ex.printStackTrace();
             }
         });
