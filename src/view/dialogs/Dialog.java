@@ -19,7 +19,6 @@ public class Dialog {
     private static final double STAGE_H = SCREEN_H * 0.4;
     private static final double MIN_STAGE_W = SCREEN_W * 0.25;
     private static final double MAX_STAGE_W = SCREEN_W * 0.5;
-    private static final int LABEL_HEIGHT = 120;
 
     /**
      * Getter for SCREEN_H.
@@ -100,15 +99,6 @@ public class Dialog {
      */
     protected double getMaxStageW() {
         return MAX_STAGE_W;
-    }
-
-    /**
-     * Getter for LABEL_HEIGHT.
-     * 
-     * @return LABEL_HEIGHT.
-     */
-    protected int getLabelHeight() {
-        return LABEL_HEIGHT;
     }
 
     /**

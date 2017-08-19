@@ -24,7 +24,7 @@ import view.scenes.SetUpGameScene;
  * Class which implements the View Interface.
  */
 public class ViewImpl extends Application implements View {
-    private static final String ICON = "images/icon.png";
+    private static final String ICON = "/images/icon.png";
     private static final double SCREEN_H = Toolkit.getDefaultToolkit().getScreenSize().getHeight();
     private static final double SCREEN_W = Toolkit.getDefaultToolkit().getScreenSize().getWidth();
     private static Stage primaryStage;

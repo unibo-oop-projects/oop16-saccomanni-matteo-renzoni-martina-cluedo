@@ -57,7 +57,7 @@ public final class Notification extends Dialog {
         imageIcon.setPreserveRatio(true);
         final Label label = new Label(content);
         label.setWrapText(true);
-        label.setMaxHeight(getLabelHeight());
+        label.setMinHeight(100);
         innerPane.getChildren().add(imageIcon);
         innerPane.getChildren().add(label);
 

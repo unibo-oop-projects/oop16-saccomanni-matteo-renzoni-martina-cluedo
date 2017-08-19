@@ -3,6 +3,7 @@ package view.scenes;
 import java.awt.Desktop;
 import java.awt.Toolkit;
 import java.io.File;
+import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
@@ -26,7 +27,6 @@ public final class MenuScene {
     private static final double SCREEN_H = Toolkit.getDefaultToolkit().getScreenSize().getHeight();
     private static final double IMAGE_DIMENSION = SCREEN_H * 0.3;
     private static final double BUTTON_DISTANCE = 30;
-    private static final double ICON_DIMENSION = 20;
     private static AudioPlayer music;
 
     private MenuScene() {
@@ -56,17 +56,15 @@ public final class MenuScene {
         final Button btnInstructions = new Button("INSTRUCTIONS");
         final Button btnExit = new Button("EXIT");
         final Button btnMute = new Button("MUTE MUSIC");
-        final ImageView muteIm = new ImageView("images/soundOn.png");
-        muteIm.setFitHeight(ICON_DIMENSION);
-        muteIm.setPreserveRatio(true);
+        final ImageView muteIm = new ImageView("/images/soundOn.png");
         btnMute.setGraphic(muteIm);
         btnMute.setOnAction(e -> {
             music.changeMute();
             if (music.isMute()) {
-                muteIm.setImage(new Image("images/soundOff.png"));
+                muteIm.setImage(new Image("/images/soundOff.png"));
                 btnMute.setText("PLAY MUSIC");
             } else {
-                muteIm.setImage(new Image("images/soundOn.png"));
+                muteIm.setImage(new Image("/images/soundOn.png"));
                 btnMute.setText("MUTE MUSIC");
             }
         });
@@ -100,7 +98,13 @@ public final class MenuScene {
                 tmp.deleteOnExit();
                 Files.copy(MenuScene.class.getResourceAsStream("/clueRules.pdf"), Paths.get(tmp.toURI()),
                         StandardCopyOption.REPLACE_EXISTING);
-                Desktop.getDesktop().open(tmp);
+                java.awt.EventQueue.invokeLater(() -> {
+                    try {
+                        Desktop.getDesktop().open(tmp);
+                    } catch (IOException e1) {
+                        e1.printStackTrace();
+                    }
+                });
             } catch (Exception ex) {
                 ex.printStackTrace();
             }
