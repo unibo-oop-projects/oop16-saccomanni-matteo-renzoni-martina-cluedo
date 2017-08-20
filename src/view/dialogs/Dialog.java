@@ -74,8 +74,10 @@ public class Dialog {
     protected double getImgH() {
         return IMG_H;
     }
+
     /**
      * Getter for the dimension of the cards in CardsDialog.
+     * 
      * @return IMG_CARD.
      */
     protected double getImgCard() {
