@@ -60,7 +60,7 @@ public final class CardsDialog extends Dialog {
         for (final Card c : set) {
             final ImageView imgCard = new ImageView();
             imgCard.setPreserveRatio(true);
-            imgCard.setFitHeight(getImgH());
+            imgCard.setFitHeight(getImgCard());
             imgCard.setImage(new Image(c.getImagePath()));
             final Tooltip tooltip = new Tooltip();
             tooltip.setText(c.toString());

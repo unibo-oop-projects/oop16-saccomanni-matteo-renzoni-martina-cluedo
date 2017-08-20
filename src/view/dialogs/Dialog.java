@@ -16,6 +16,7 @@ public class Dialog {
     private static final double SCREEN_H = Toolkit.getDefaultToolkit().getScreenSize().getHeight();
     private static final double SCREEN_W = Toolkit.getDefaultToolkit().getScreenSize().getWidth();
     private static final double IMG_H = SCREEN_H * 0.25;
+    private static final double IMG_CARD = SCREEN_H * 0.20;
     private static final double STAGE_H = SCREEN_H * 0.4;
     private static final double MIN_STAGE_W = SCREEN_W * 0.25;
     private static final double MAX_STAGE_W = SCREEN_W * 0.5;
@@ -72,6 +73,13 @@ public class Dialog {
      */
     protected double getImgH() {
         return IMG_H;
+    }
+    /**
+     * Getter for the dimension of the cards in CardsDialog.
+     * @return IMG_CARD.
+     */
+    protected double getImgCard() {
+        return IMG_CARD;
     }
 
     /**
