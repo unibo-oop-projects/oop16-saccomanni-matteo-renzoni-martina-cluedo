@@ -1,0 +1,135 @@
+Found a 10 line (71 tokens) duplication in the following files: 
+Starting at line 39 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-saccomanni-matteo-renzoni-martina-cluedo/src/view/dialogs/CloseDialog.java
+Starting at line 41 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-saccomanni-matteo-renzoni-martina-cluedo/src/view/dialogs/SaveDialog.java
+
+        final Label title = new Label("Do you really want to exit?");
+        title.getStyleClass().add("title");
+        BorderPane.setAlignment(title, Pos.CENTER);
+        rootPane.setTop(title);
+
+        final HBox buttonsPane = new HBox();
+        buttonsPane.setAlignment(Pos.CENTER);
+        buttonsPane.setSpacing(getPadding());
+        buttonsPane.setPadding(new Insets(getPadding(), 0, 0, 0));
+        final Button btnYes = new Button("YES");
+=====================================================================
+Found a 5 line (60 tokens) duplication in the following files: 
+Starting at line 145 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-saccomanni-matteo-renzoni-martina-cluedo/src/application/Controller.java
+Starting at line 281 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-saccomanni-matteo-renzoni-martina-cluedo/src/application/Controller.java
+
+                final List<CharacterCard> characters = this.model.getPlayers().stream().map(player -> player.getName())
+                        .collect(Collectors.toList());
+                view.drawNotification(
+                        "Players will play according to the following rounds:\n\n" + Joiner.on("\n").join(characters),
+                        IconType.INFO);
+=====================================================================
+Found a 6 line (57 tokens) duplication in the following files: 
+Starting at line 69 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-saccomanni-matteo-renzoni-martina-cluedo/src/tests/model/GameInitTest.java
+Starting at line 89 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-saccomanni-matteo-renzoni-martina-cluedo/src/tests/model/GameInitTest.java
+
+        try {
+            final Map<CharacterCard, PlayerType> players = new HashMap<>();
+            players.put(CharacterCard.GREEN, PlayerType.AI);
+            players.put(CharacterCard.PEACOCK, PlayerType.HUMAN);
+            players.put(CharacterCard.SCARLETT, PlayerType.AI);
+            init.reset();
+=====================================================================
+Found a 16 line (56 tokens) duplication in the following files: 
+Starting at line 69 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-saccomanni-matteo-renzoni-martina-cluedo/src/model/board/SimpleCell.java
+Starting at line 68 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-saccomanni-matteo-renzoni-martina-cluedo/src/model/cards/SolutionImpl.java
+Starting at line 184 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-saccomanni-matteo-renzoni-martina-cluedo/src/model/player/HumanPlayer.java
+
+        result = prime * result + ((coords == null) ? 0 : coords.hashCode());
+        return result;
+    }
+
+    @Override
+    public boolean equals(final Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null) {
+            return false;
+        }
+        if (getClass() != obj.getClass()) {
+            return false;
+        }
+        final SimpleCell other = (SimpleCell) obj;
+=====================================================================
+Found a 4 line (55 tokens) duplication in the following files: 
+Starting at line 175 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-saccomanni-matteo-renzoni-martina-cluedo/src/application/Controller.java
+Starting at line 199 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-saccomanni-matteo-renzoni-martina-cluedo/src/application/Controller.java
+
+        if (this.model.getCurrentPlayer().getType().equals(PlayerType.HUMAN)) {
+            this.model.getCurrentPlayer().setClues(Clues.getNotes());
+            this.model.getCurrentPlayer().setNotes(BoardScene.getTextArea());
+        }
+=====================================================================
+Found a 3 line (53 tokens) duplication in the following files: 
+Starting at line 204 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-saccomanni-matteo-renzoni-martina-cluedo/src/application/Controller.java
+Starting at line 287 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-saccomanni-matteo-renzoni-martina-cluedo/src/application/Controller.java
+
+        view.updateNextPlayerView(model.getCurrentPlayer());
+        view.drawNotification("Now it's the turn of " + model.getCurrentPlayer().getName(), IconType.INFO);
+        BoardScene.showLeftToolbar(this.model.getCurrentPlayer().getType().equals(PlayerType.HUMAN));
+=====================================================================
+Found a 8 line (53 tokens) duplication in the following files: 
+Starting at line 32 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-saccomanni-matteo-renzoni-martina-cluedo/src/view/dialogs/CloseDialog.java
+Starting at line 34 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-saccomanni-matteo-renzoni-martina-cluedo/src/view/dialogs/SaveDialog.java
+
+    public void createCloseDialog() {
+        final Stage dialog = setStage();
+
+        final BorderPane rootPane = new BorderPane();
+        rootPane.setPadding(new Insets(getPadding()));
+        rootPane.setStyle("-fx-background-color: #" + IconType.WINNER.getBackgound() + ";");
+
+        final Label title = new Label("Do you really want to exit?");
+=====================================================================
+Found a 6 line (52 tokens) duplication in the following files: 
+Starting at line 179 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-saccomanni-matteo-renzoni-martina-cluedo/src/application/Controller.java
+Starting at line 64 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-saccomanni-matteo-renzoni-martina-cluedo/src/tests/controller/ControllerTest.java
+
+        this.model.saveGame();
+        String nameFile = "Cluedo_" + Instant.now();
+        nameFile = nameFile.trim();
+        nameFile = nameFile.replace(':', '-');
+        nameFile = nameFile.substring(0, nameFile.lastIndexOf('.'));
+        nameFile = SAVING_DIR_PATH + nameFile;
+=====================================================================
+Found a 8 line (52 tokens) duplication in the following files: 
+Starting at line 32 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-saccomanni-matteo-renzoni-martina-cluedo/src/view/dialogs/CloseDialog.java
+Starting at line 52 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-saccomanni-matteo-renzoni-martina-cluedo/src/view/dialogs/GuessAccuseDialog.java
+Starting at line 42 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-saccomanni-matteo-renzoni-martina-cluedo/src/view/dialogs/MoveDialog.java
+Starting at line 34 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-saccomanni-matteo-renzoni-martina-cluedo/src/view/dialogs/SaveDialog.java
+
+    public void createCloseDialog() {
+        final Stage dialog = setStage();
+
+        final BorderPane rootPane = new BorderPane();
+        rootPane.setPadding(new Insets(getPadding()));
+        rootPane.setStyle("-fx-background-color: #" + IconType.WINNER.getBackgound() + ";");
+
+        final Label title = new Label("Do you really want to exit?");
+=====================================================================
+Found a 15 line (51 tokens) duplication in the following files: 
+Starting at line 51 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-saccomanni-matteo-renzoni-martina-cluedo/src/model/board/Position.java
+Starting at line 70 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-saccomanni-matteo-renzoni-martina-cluedo/src/model/board/SimpleCell.java
+Starting at line 69 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-saccomanni-matteo-renzoni-martina-cluedo/src/model/cards/SolutionImpl.java
+Starting at line 185 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-saccomanni-matteo-renzoni-martina-cluedo/src/model/player/HumanPlayer.java
+
+        return result;
+    }
+
+    @Override
+    public boolean equals(final Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null) {
+            return false;
+        }
+        if (getClass() != obj.getClass()) {
+            return false;
+        }
+        final Position other = (Position) obj;

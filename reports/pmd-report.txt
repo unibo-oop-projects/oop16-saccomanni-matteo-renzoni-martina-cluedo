@@ -1,0 +1,3 @@
+src/model/GameInit.java:109:	Consider simply returning the value vs storing it in local variable 'model'
+src/model/GameInit.java:124:	Consider simply returning the value vs storing it in local variable 'model'
+src/utilities/enumerations/IconType.java:74:	An empty statement (semicolon) not part of a loop
